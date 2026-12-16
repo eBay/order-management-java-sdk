@@ -1,5 +1,11 @@
 # ChangeLog
 
+## 0.4.0 (12/16/2026)
+
+### Breaking changes
+
+- GraphQL custom scalars now have concrete types in the generated Apollo models instead of `Any` (`Object` in Java). `Percentage` is `Int`, `Long` is `Long`, and every other custom scalar, including `Decimal` and `DateTime`, is `String`. For example, `Amount.value` and `AmountInput.value` are now `String`: pass decimal amounts as strings such as `"25.00"`.
+
 ## 0.3.0 (11/26/2026)
 
 ### Breaking changes

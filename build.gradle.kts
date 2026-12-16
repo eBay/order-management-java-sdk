@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "com.ebay"
-version = "0.3.0"
+version = "0.4.0"
 
 java {
     toolchain { languageVersion.set(JavaLanguageVersion.of(17)) }
@@ -103,7 +103,7 @@ publishing {
             from(components["java"])
             groupId = "com.ebay"
             artifactId = "order-management-java-sdk"
-            version = "0.3.0"
+            version = "0.4.0"
         }
     }
 }
