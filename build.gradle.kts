@@ -63,6 +63,18 @@ apollo {
         packageName.set("com.ebay.ordermanagement.generated.graphql")
         srcDir("src/main/graphql")
         // Apollo looks for schema.graphqls and *.graphql in srcDir
+        mapScalarToKotlinString("CountryCode")
+        mapScalarToKotlinString("DateTime")
+        mapScalarToKotlinString("Decimal")
+        mapScalarToKotlinString("Duration")
+        mapScalarToKotlinString("Epid")
+        mapScalarToKotlinString("HttpOrHttpsUrl")
+        mapScalarToKotlinString("HttpsUrl")
+        mapScalarToKotlinString("IdempotencyKey")
+        mapScalarToKotlinString("Invoicee")
+        mapScalarToKotlinLong("Long")
+        mapScalarToKotlinInt("Percentage")
+        mapScalarToKotlinString("Time")
     }
 }
 

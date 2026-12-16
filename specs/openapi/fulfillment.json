@@ -32,15 +32,11 @@
       }
     }
   ],
-  "security": [
-    {}
-  ],
+  "security": [{}],
   "paths": {
     "/order/{orderId}": {
       "get": {
-        "tags": [
-          "order"
-        ],
+        "tags": ["order"],
         "description": "Use this call to retrieve the contents of an order based on its unique identifier, <i>orderId</i>. This value is returned in the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders\" target=\"_blank\">getOrders</a> call's <strong>orders.orderId</strong> field when you search for orders by creation date, modification date, or fulfillment status. Include the optional <strong>fieldGroups</strong> query parameter set to <code>TAX_BREAKDOWN</code> to return a breakdown of the taxes and fees. <br><br> The returned <strong>Order</strong> object contains information you can use to create and process fulfillments, including the following: <ul> <li>Information about the buyer and seller</li> <li>Information about the order's line items</li> <li> The plans for packaging, addressing, and shipping the order</li> <li>The status of payment, packaging, addressing, and shipping the order</li> <li>A summary of monetary amounts specific to the order such as pricing, payments, and shipping costs</li> <li>A summary of applied taxes and fees and, optionally, a breakdown of each </li></ul>",
         "operationId": "getOrder",
         "parameters": [
@@ -62,9 +58,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "TAX_BREAKDOWN"
-              ]
+              "enum": ["TAX_BREAKDOWN"]
             },
             "style": "form",
             "explode": true
@@ -157,9 +151,7 @@
     },
     "/order": {
       "get": {
-        "tags": [
-          "order"
-        ],
+        "tags": ["order"],
         "description": "Use this method to search for and retrieve one or more orders based on their creation date, last modification date, or fulfillment status using the <strong>filter</strong> parameter. You can alternatively specify a list of orders using the <strong>orderIds</strong> parameter. Include the optional <strong>fieldGroups</strong> query parameter set to <code>TAX_BREAKDOWN</code> to return a breakdown of the taxes and fees. By default, when no filters are used this call returns all orders created within the last 90 days. <br><br> The returned <strong>Order</strong> objects contain information you can use to create and process fulfillments, including: <ul> <li>Information about the buyer and seller</li> <li>Information about the order's line items</li> <li>The plans for packaging, addressing and shipping the order</li> <li>The status of payment, packaging, addressing, and shipping the order</li> <li>A summary of monetary amounts specific to the order such as pricing, payments, and shipping costs</li> <li>A summary of applied taxes and fees, and optionally a breakdown of each </li></ul> <br> <span class=\"tablenote\"><strong>Important:</strong> In this call, the <strong>cancelStatus.cancelRequests</strong> array is returned but is always empty. Use the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorder\" target=\"_blank\">getOrder</a> call instead, which returns this array fully populated with information about any cancellation requests.</span>",
         "operationId": "getOrders",
         "parameters": [
@@ -214,9 +206,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "TAX_BREAKDOWN"
-              ]
+              "enum": ["TAX_BREAKDOWN"]
             },
             "style": "form",
             "explode": true
@@ -335,9 +325,7 @@
     },
     "/order/{order_id}/issue_refund": {
       "post": {
-        "tags": [
-          "order"
-        ],
+        "tags": ["order"],
         "summary": "Issues a full or partial refund to a buyer on behalf of the seller.",
         "description": "This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level. The refunds issued through this method are processed asynchronously, so the refund will not show as 'Refunded' right away. A seller will have to make a subsequent getOrder call to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response.",
         "operationId": "issueRefund",
@@ -632,19 +620,14 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.finances",
-              "eBayUser"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.finances", "eBayUser"]
           }
         ]
       }
     },
     "/order/{orderId}/shipping_fulfillment": {
       "get": {
-        "tags": [
-          "shipping_fulfillment"
-        ],
+        "tags": ["shipping_fulfillment"],
         "description": "Use this call to retrieve the contents of all fulfillments currently defined for a specified order based on the order's unique identifier, <strong>orderId</strong>. This value is returned in the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders\" target=\"_blank\">getOrders</a> call's <strong>members.orderId</strong> field when you search for orders by creation date or shipment status.",
         "operationId": "getShippingFulfillments",
         "parameters": [
@@ -721,9 +704,7 @@
         "summary": "Get all shipping fulfillments for an order"
       },
       "post": {
-        "tags": [
-          "shipping_fulfillment"
-        ],
+        "tags": ["shipping_fulfillment"],
         "description": "This method is used by sellers to create a shipping fulfillment for an order.<p>When you group an order's line items into one or more packages, each package requires a corresponding plan for handling, addressing, and shipping; this is shipping fulfillment. For each package, execute this call once to generate the shipping fulfillment associated with that package.</p><p>Use this method when an order is shipped in a single package, or to create multiple packages for the same order, as long as each package contains different line items from that order. Each call creates one shipping fulfillment for the specified order line items and associates that package with its tracking information.</p><p>Before using this method, determine which line items are included in the package. If the package has already shipped, you should provide the date of shipment in the request. If no shipment date is provided, the current date and time is used.</p><p>If the same line item under an order must be shipped across multiple packages, use the <b>createAdditionalShippingFulfillment</b> method for the additional package shipments. That method is intended primarily to support that use case.</p><p>This method can also be used to provide proof of delivery for contested payment disputes. To do so, create a shipping fulfillment and provide shipment tracking information for all line items involved in the dispute. eBay will then pick up this information for the dispute directly.</p>",
         "operationId": "createShippingFulfillment",
         "parameters": [
@@ -894,9 +875,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           }
         ],
         "summary": "Create a shipping fulfillment for an order"
@@ -904,9 +883,7 @@
     },
     "/order/{orderId}/shipping_fulfillment/{fulfillmentId}": {
       "get": {
-        "tags": [
-          "shipping_fulfillment"
-        ],
+        "tags": ["shipping_fulfillment"],
         "description": "Use this call to retrieve the contents of a fulfillment based on its unique identifier, <strong>fulfillmentId</strong> (combined with the associated order's <strong>orderId</strong>). The <strong>fulfillmentId</strong> value was originally generated by the <strong>createShippingFulfillment</strong> call and is returned by the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillments\" target=\"_blank\">getShippingFulfillments</a> call in the <strong>members.fulfillmentId</strong> field.",
         "operationId": "getShippingFulfillment",
         "parameters": [
@@ -1020,9 +997,7 @@
     },
     "/payment_dispute/{payment_dispute_id}": {
       "get": {
-        "tags": [
-          "payment_dispute"
-        ],
+        "tags": ["payment_dispute"],
         "summary": "Get Payment Dispute Details",
         "description": "This method retrieves detailed information on a specific payment dispute. The payment dispute identifier is passed in as path parameter at the end of the call URI.<br><br>Below is a summary of the information that is retrieved:<ul><li>Current status of payment dispute</li><li>Amount of the payment dispute</li><li>Reason the payment dispute was opened</li><li>Order and line items associated with the payment dispute</li><li>Seller response options if an action is currently required on the payment dispute</li><li>Details on the results of the payment dispute if it has been closed</li><li>Details on any evidence that was provided by the seller to fight the payment dispute</li></ul>",
         "operationId": "getPaymentDispute",
@@ -1094,9 +1069,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.payment.dispute"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.payment.dispute"]
           }
         ]
       },
@@ -1114,9 +1087,7 @@
     },
     "/payment_dispute/{payment_dispute_id}/fetch_evidence_content": {
       "get": {
-        "tags": [
-          "payment_dispute"
-        ],
+        "tags": ["payment_dispute"],
         "summary": "Get Payment Dispute Evidence File",
         "description": "This call retrieves a specific evidence file for a payment dispute. The following three identifying parameters are needed in the call URI:<ul><li><strong>payment_dispute_id</strong>: the identifier of the payment dispute. The identifier of each payment dispute is returned in the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries\" target=\"_blank\">getPaymentDisputeSummaries</a> response.</li><li><strong>evidence_id</strong>: the identifier of the evidential file set. The identifier of an evidential file set for a payment dispute is returned under the <strong>evidence</strong> array in the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdispute\" target=\"_blank\">getPaymentDispute</a> response.</li><li><strong>file_id</strong>: the identifier of an evidential file. This file must belong to the evidential file set identified through the <strong>evidence_id</strong> query parameter. The identifier of each evidential file is returned under the <strong>evidence.files</strong> array in the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdispute\" target=\"_blank\">getPaymentDispute</a> response.</li></ul><p>An actual binary file is returned if the call is successful. An error will occur if any of three identifiers are invalid.</p>",
         "operationId": "fetchEvidenceContent",
@@ -1235,9 +1206,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.payment.dispute"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.payment.dispute"]
           }
         ]
       },
@@ -1255,9 +1224,7 @@
     },
     "/payment_dispute/{payment_dispute_id}/activity": {
       "get": {
-        "tags": [
-          "payment_dispute"
-        ],
+        "tags": ["payment_dispute"],
         "summary": "Get Payment Dispute Activity",
         "description": "This method retrieves the activity log for a payment dispute. The identifier of the payment dispute is passed in as a path parameter. The output includes a timestamp for each action of the payment dispute, from creation to resolution, and all steps in between.",
         "operationId": "getActivities",
@@ -1329,9 +1296,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.payment.dispute"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.payment.dispute"]
           }
         ]
       },
@@ -1349,9 +1314,7 @@
     },
     "/payment_dispute_summary": {
       "get": {
-        "tags": [
-          "payment_dispute"
-        ],
+        "tags": ["payment_dispute"],
         "summary": "Search Payment Dispute by Filters",
         "description": "This method is used retrieve one or more payment disputes filed against the seller. These payment disputes can be open or recently closed. The following filter types are available in the request payload to control the payment disputes that are returned:<ul><li>Dispute filed against a specific order (<strong>order_id</strong> parameter is used)</li><li>Dispute(s) filed by a specific buyer (<strong>buyer_username</strong> parameter is used)</li><li>Dispute(s) filed within a specific date range (<strong>open_date_from</strong> and/or <strong>open_date_to</strong> parameters are used)</li><li>Disputes in a specific state (<strong>payment_dispute_status</strong> parameter is used)</li></ul>More than one of these filter types can be used together. See the request payload request fields for more information about how each filter is used.<br><br>If none of the filters are used, all open and recently closed payment disputes are returned.<br><br>Pagination is also available. See the <strong>limit</strong> and <strong>offset</strong> fields for more information on how pagination is used for this method.",
         "operationId": "getPaymentDisputeSummaries",
@@ -1486,9 +1449,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.payment.dispute"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.payment.dispute"]
           }
         ]
       },
@@ -1506,9 +1467,7 @@
     },
     "/payment_dispute/{payment_dispute_id}/contest": {
       "post": {
-        "tags": [
-          "payment_dispute"
-        ],
+        "tags": ["payment_dispute"],
         "summary": "Contest Payment Dispute",
         "description": "This method is used if the seller wishes to contest a payment dispute initiated by the buyer. The unique identifier of the payment dispute is passed in as a path parameter, and unique identifiers for payment disputes can be retrieved with the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries\" target=\"_blank \">getPaymentDisputeSummaries</a> method.<br><br><span class=\"tablenote\"><strong>Note:</strong> Before contesting a payment dispute, the seller must upload all supporting files using the <strong>addEvidence</strong> and <strong>updateEvidence</strong> methods. Once the seller has officially contested the dispute (using <strong>contestPaymentDispute</strong>), the <strong>addEvidence</strong> and <strong>updateEvidence</strong> methods can no longer be used. In the <strong>evidenceRequests</strong> array of the <strong>getPaymentDispute</strong> response, eBay prompts the seller with the type of supporting file(s) that will be needed to contest the payment dispute.</span><br>If a seller decides to contest a payment dispute, that seller should be prepared to provide supporting documents such as proof of delivery, proof of authentication, or other documents. The type of supporting documents that the seller will provide will depend on why the buyer filed the payment dispute.<br><br>The <strong>revision</strong> field in the request payload is required, and the <strong>returnAddress</strong> field should be supplied if the seller is expecting the buyer to return the item. See the Request Payload section for more information on these fields.",
         "operationId": "contestPaymentDispute",
@@ -1624,9 +1583,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.payment.dispute"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.payment.dispute"]
           }
         ]
       },
@@ -1644,9 +1601,7 @@
     },
     "/payment_dispute/{payment_dispute_id}/accept": {
       "post": {
-        "tags": [
-          "payment_dispute"
-        ],
+        "tags": ["payment_dispute"],
         "summary": "Accept Payment Dispute",
         "description": "This method is used if the seller wishes to accept a payment dispute. The unique identifier of the payment dispute is passed in as a path parameter, and unique identifiers for payment disputes can be retrieved with the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries\" target=\"_blank \">getPaymentDisputeSummaries</a> method.<br><br>The <strong>revision</strong> field in the request payload is required, and the <strong>returnAddress</strong> field should be supplied if the seller is expecting the buyer to return the item. See the Request Payload section for more information on theste fields.",
         "operationId": "acceptPaymentDispute",
@@ -1752,9 +1707,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.payment.dispute"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.payment.dispute"]
           }
         ]
       },
@@ -1772,9 +1725,7 @@
     },
     "/payment_dispute/{payment_dispute_id}/upload_evidence_file": {
       "post": {
-        "tags": [
-          "payment_dispute"
-        ],
+        "tags": ["payment_dispute"],
         "summary": "Upload an Evidence File",
         "description": "This method is used to upload an evidence file for a contested payment dispute. The unique identifier of the payment dispute is passed in as a path parameter, and unique identifiers for payment disputes can be retrieved with the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries\" target=\"_blank \">getPaymentDisputeSummaries</a> method.<br><br><span class=\"tablenote\"><strong>Note:</strong> The <strong>uploadEvidenceFile</strong> only uploads an encrypted, binary image file (using <strong>multipart/form-data</strong> HTTP request header), and does not have a JSON-based request payload.<br><br>Use 'file' as the name of the key that you use to upload the image file. The upload will not be successful if a different key name is used.<br><br>The three image formats supported at this time are <strong>.JPEG</strong>, <strong>.JPG</strong>, and <strong>.PNG</strong>.</span><br>After the file is successfully uploaded, the seller will need to grab the <strong>fileId</strong> value in the response payload to add this file to a new evidence set using the <strong>addEvidence</strong> method, or to add this file to an existing evidence set using the <strong>updateEvidence</strong> method.<br><br><div class=\"msgbox_important\"><p class=\"msgbox_importantInDiv\" data-mc-autonum=\"&lt;b&gt;&lt;span style=&quot;color: #dd1e31;&quot; class=&quot;mcFormatColor&quot;&gt;Important! &lt;/span&gt;&lt;/b&gt;\"><span class=\"autonumber\"><span><strong><span style=\"color: #dd1e31;\" class=\"mcFormatColor\">Important!</span></strong></span></span> This method only supports file upload. If <code>PROOF_OF_DELIVERY</code> is requested when contesting a payment dispute, do <strong>not</strong> upload shipment tracking information for proof of order delivery using this method. Instead, use the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment\" target=\"_blank \">createShippingFulfillment</a> to provide tracking information evidence for a dispute. </p></div>",
         "operationId": "uploadEvidenceFile",
@@ -1903,9 +1854,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.payment.dispute"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.payment.dispute"]
           }
         ]
       },
@@ -1923,9 +1872,7 @@
     },
     "/payment_dispute/{payment_dispute_id}/add_evidence": {
       "post": {
-        "tags": [
-          "payment_dispute"
-        ],
+        "tags": ["payment_dispute"],
         "summary": "Add an Evidence File",
         "description": "This method is used by the seller to add one or more evidence files to address a payment dispute initiated by the buyer. The unique identifier of the payment dispute is passed in as a path parameter, and unique identifiers for payment disputes can be retrieved with the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries\" target=\"_blank \">getPaymentDisputeSummaries</a> method.<br><br><span class=\"tablenote\"><strong>Note:</strong> All evidence files should be uploaded using <strong>addEvidence</strong> and <strong>updateEvidence</strong>  before the seller decides to contest the payment dispute. Once the seller has officially contested the dispute (using <strong>contestPaymentDispute</strong> or through My eBay), the <strong>addEvidence</strong> and <strong>updateEvidence</strong> methods can no longer be used. In the <strong>evidenceRequests</strong> array of the <strong>getPaymentDispute</strong> response, eBay prompts the seller with the type of evidence file(s) that will be needed to contest the payment dispute.</span><br><br>The file(s) to add are identified through the <strong>files</strong> array in the request payload.  Adding one or more new evidence files for a payment dispute triggers the creation of an evidence file, and the unique identifier for the new evidence file is automatically generated and returned in the <strong>evidenceId</strong> field of the <strong>addEvidence</strong> response payload upon a successful call.<br><br>The type of evidence being added should be specified in the <strong>evidenceType</strong> field. All files being added (if more than one) should correspond to this evidence type.<br><br>Upon a successful call, an <strong>evidenceId</strong> value is returned in the response. This indicates that a new evidence set has been created for the payment dispute, and this evidence set includes the evidence file(s) that were passed in to the <strong>fileId</strong> array. The <strong>evidenceId</strong> value will be needed if the seller wishes to add to the evidence set by using the <strong>updateEvidence</strong> method, or if they want to retrieve a specific evidence file within the evidence set by using the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-fetchevidencecontent\" target=\"_blank\">fetchEvidenceContent</a> method.",
         "operationId": "addEvidence",
@@ -2081,9 +2028,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.payment.dispute"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.payment.dispute"]
           }
         ]
       },
@@ -2101,9 +2046,7 @@
     },
     "/payment_dispute/{payment_dispute_id}/update_evidence": {
       "post": {
-        "tags": [
-          "payment_dispute"
-        ],
+        "tags": ["payment_dispute"],
         "summary": "Update evidence",
         "description": "This method is used by the seller to update an existing evidence set for a payment dispute with one or more evidence files. The unique identifier of the payment dispute is passed in as a path parameter, and unique identifiers for payment disputes can be retrieved with the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-getpaymentdisputesummaries\" target=\"_blank \">getPaymentDisputeSummaries</a> method.<br><br><span class=\"tablenote\"><strong>Note:</strong> All evidence files should be uploaded using <strong>addEvidence</strong> and <strong>updateEvidence</strong>  before the seller decides to contest the payment dispute. Once the seller has officially contested the dispute (using <strong>contestPaymentDispute</strong> or through My eBay), the <strong>addEvidence</strong> and <strong>updateEvidence</strong> methods can no longer be used. In the <strong>evidenceRequests</strong> array of the <strong>getPaymentDispute</strong> response, eBay prompts the seller with the type of evidence file(s) that will be needed to contest the payment dispute.</span><br>The unique identifier of the evidence set to update is specified through the <strong>evidenceId</strong> field, and the file(s) to add are identified through the <strong>files</strong> array in the request payload. The unique identifier for an evidence file is automatically generated and returned in the <strong>fileId</strong> field of the <strong>uploadEvidence</strong> response payload upon a successful call. Sellers must make sure to capture the <strong>fileId</strong> value for each evidence file that is uploaded with the <strong>uploadEvidence</strong> method.<br><br>The type of evidence being added should be specified in the <strong>evidenceType</strong> field.  All files being added (if more than one) should correspond to this evidence type.<br><br>Upon a successful call, an http status code of <code>204 Success</code> is returned. There is no response payload unless an error occurs. To verify that a new file is a part of the evidence set, the seller can use the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-fetchevidencecontent\" target=\"_blank\">fetchEvidenceContent</a> method, passing in the proper <strong>evidenceId</strong> and <strong>fileId</strong> values.",
         "operationId": "updateEvidence",
@@ -2260,9 +2203,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.payment.dispute"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.payment.dispute"]
           }
         ]
       },
@@ -2280,9 +2221,7 @@
     },
     "/order/{orderId}/shipping_fulfillment/create_additional": {
       "post": {
-        "tags": [
-          "shipping_fulfillment"
-        ],
+        "tags": ["shipping_fulfillment"],
         "summary": "Create an additional shipping fulfillment for an order",
         "description": "This method is used by sellers to add an additional shipping fulfillment for an order shipped in multiple packages. Each call creates one additional shipping fulfillment for the specified order line items and associates that package with its own tracking number and shipping carrier. Use this method when an order is fulfilled across multiple packages and each package needs to be tracked separately, including when the same line item is shipped in more than one package.<p>Before using this method, determine which line items are included in the additional package. If the package has already shipped, provide the shipment date in the request. If no shipment date is provided, the current date and time are used.</p><p>After using <b>createAdditionalShippingFulfillment</b>, do not use <b>createShippingFulfillment</b> unless you intend to replace all previously entered fulfillment information.</p>",
         "operationId": "createAdditionalShippingFulfillment",
@@ -2441,9 +2380,7 @@
         },
         "security": [
           {
-            "api_auth": [
-              "https://api.ebay.com/oauth/api_scope/sell.fulfillment"
-            ]
+            "api_auth": ["https://api.ebay.com/oauth/api_scope/sell.fulfillment"]
           }
         ]
       }
@@ -2453,9 +2390,7 @@
     "schemas": {
       "AcceptPaymentDisputeRequest": {
         "type": "object",
-        "required": [
-          "revision"
-        ],
+        "required": ["revision"],
         "properties": {
           "returnAddress": {
             "description": "This container is used if the seller wishes to provide a return address to the buyer. This container should be used if the seller is requesting that the buyer return the item.",
@@ -2472,10 +2407,7 @@
       "AcknowledgeStatusEnum": {
         "type": "object",
         "description": "This enumerated type is reserved for internal or future use. | - **UNACKNOWLEDGED**: This value is reserved for internal or future use. - **ACKNOWLEDGED**: This value is reserved for internal or future use.",
-        "enum": [
-          "UNACKNOWLEDGED",
-          "ACKNOWLEDGED"
-        ]
+        "enum": ["UNACKNOWLEDGED", "ACKNOWLEDGED"]
       },
       "ActivityEnum": {
         "type": "string",
@@ -2501,20 +2433,11 @@
       "ActorEnum": {
         "type": "string",
         "description": "This enumerated type defines the possible actors that may perform an action on a payment dispute. | - **SELLER**: This enumeration value indicates that the seller was the actor that performed the corresponding activity on the payment dispute. - **BUYER**: This enumeration value indicates that the buyer was the actor that performed the corresponding activity on the payment dispute. - **CS_AGENT**: This enumeration value indicates that eBay customer service was the actor that performed the corresponding activity on the payment dispute. - **SYSTEM**: This enumeration value indicates that the system was the actor that performed the corresponding activity on the payment dispute.",
-        "enum": [
-          "SELLER",
-          "BUYER",
-          "CS_AGENT",
-          "SYSTEM"
-        ]
+        "enum": ["SELLER", "BUYER", "CS_AGENT", "SYSTEM"]
       },
       "AddEvidencePaymentDisputeRequest": {
         "type": "object",
-        "required": [
-          "evidenceType",
-          "files",
-          "lineItems"
-        ],
+        "required": ["evidenceType", "files", "lineItems"],
         "properties": {
           "evidenceType": {
             "description": "This field is used to indicate the type of evidence being provided through one or more evidence files. All evidence files (if more than one) should be associated with the evidence type passed in this field.<br><br>See the <a href=\"/develop/api/sell/fulfillment_api#sell-fulfillment_api-payment_dispute-addevidence.evidencetypeenum\" target=\"_blank \">EvidenceTypeEnum</a> type for the supported evidence types.",
@@ -2544,9 +2467,7 @@
       },
       "AddEvidencePaymentDisputeResponse": {
         "type": "object",
-        "required": [
-          "evidenceId"
-        ],
+        "required": ["evidenceId"],
         "properties": {
           "evidenceId": {
             "type": "string",
@@ -2557,11 +2478,7 @@
       },
       "Address": {
         "type": "object",
-        "required": [
-          "addressLine1",
-          "city",
-          "countryCode"
-        ],
+        "required": ["addressLine1", "city", "countryCode"],
         "properties": {
           "addressLine1": {
             "type": "string",
@@ -2596,10 +2513,7 @@
       },
       "Amount": {
         "type": "object",
-        "required": [
-          "currency",
-          "value"
-        ],
+        "required": ["currency", "value"],
         "properties": {
           "convertedFromCurrency": {
             "description": "A three-letter <a href=\"https://www.iso.org/iso-4217-currency-codes.html\" title=\"https://www.iso.org \" target=\"_blank\">ISO 4217</a> code that indicates the currency of the amount in the <strong>convertedFromValue</strong> field. This value is required or returned only if currency conversion/localization is required and represents the pre-conversion currency.",
@@ -2673,28 +2587,17 @@
       "AppointmentStatusEnum": {
         "type": "string",
         "description": "An enumerated type for the appointment status of tire installation values. | - **ON_HOLD**: The appointment is on hold. - **CONFIRMED**: The appointment has been confirmed. - **CANCELLED**: The appointment has been canceled by the customer. - **FULFILLED**: The appointment has been completed.",
-        "enum": [
-          "ON_HOLD",
-          "CONFIRMED",
-          "CANCELLED",
-          "FULFILLED"
-        ]
+        "enum": ["ON_HOLD", "CONFIRMED", "CANCELLED", "FULFILLED"]
       },
       "AppointmentTypeEnum": {
         "type": "string",
         "description": "An enumerated type for appointment values. | - **TIME_SLOT**: Indicates this appointment has both start and end date-times. - **MACRO**: Indicates this appointment has both start date-time (<strong>appointmentStartTime</strong>) and may have a service provider appointment date (<strong>serviceProviderAppointmentDate</strong>).",
-        "enum": [
-          "TIME_SLOT",
-          "MACRO"
-        ]
+        "enum": ["TIME_SLOT", "MACRO"]
       },
       "AppointmentWindowEnum": {
         "type": "string",
         "description": "An enumerated type for window slot values. | - **MORNING**: Appointment window starts before noon. - **EVENING**: Appointment window starts after noon.",
-        "enum": [
-          "MORNING",
-          "EVENING"
-        ]
+        "enum": ["MORNING", "EVENING"]
       },
       "AuthenticityVerificationReasonEnum": {
         "type": "string",
@@ -2710,20 +2613,11 @@
       "AuthenticityVerificationStatusEnum": {
         "type": "string",
         "description": "This enumerated type defines all possible statuses of an order line item going through an authenticity verification inspection. | - **PENDING**: This enumerated value indicates that the authentication status is PENDING. The item's authenticity is still unknown. - **PASSED**: This enumerated value indicates that the authentication status has PASSED. The item is authentic. - **FAILED**: This enumerated value indicates that the authentication has FAILED. The item's authenticity could not be verified. - **PASSED_WITH_EXCEPTION**: This enumerated value indicates that the authentication status has PASSED_WITH_EXCEPTION. There may be legal reasons or requirements such that the item cannot be labeled authentic.",
-        "enum": [
-          "PENDING",
-          "PASSED",
-          "FAILED",
-          "PASSED_WITH_EXCEPTION"
-        ]
+        "enum": ["PENDING", "PASSED", "FAILED", "PASSED_WITH_EXCEPTION"]
       },
       "Buyer": {
         "type": "object",
-        "required": [
-          "buyerRegistrationAddress",
-          "taxAddress",
-          "username"
-        ],
+        "required": ["buyerRegistrationAddress", "taxAddress", "username"],
         "properties": {
           "buyerRegistrationAddress": {
             "description": "This container is the buyer's contact information that includes the buyer's name, email, phone number, and address.",
@@ -2786,26 +2680,16 @@
       "CancelRequestStateEnum": {
         "type": "string",
         "description": "This enumeration type defines the possible status of an order cancellation request. | - **COMPLETED**: This value indicates that the order cancellation request was successfully processed and completed. - **REJECTED**: This value indicates that the buyer's request to cancel the order has been rejected by the seller. - **REQUESTED**: This value indicates that the buyer has requested that a particular order be cancelled, but the seller has yet to accept or reject the cancellation request.",
-        "enum": [
-          "COMPLETED",
-          "REJECTED",
-          "REQUESTED"
-        ]
+        "enum": ["COMPLETED", "REJECTED", "REQUESTED"]
       },
       "CancelStateEnum": {
         "type": "string",
         "description": "This enumerated type contains a list of the states that can apply to an order with regard to cancellation. | - **CANCELED**: This value indicates the order has been cancelled. - **IN_PROGRESS**: This value indicated that one or more cancellation requests have been made against the order. - **NONE_REQUESTED**: This value indicates that no cancellation requests have been made against the order.",
-        "enum": [
-          "CANCELED",
-          "IN_PROGRESS",
-          "NONE_REQUESTED"
-        ]
+        "enum": ["CANCELED", "IN_PROGRESS", "NONE_REQUESTED"]
       },
       "CancelStatus": {
         "type": "object",
-        "required": [
-          "cancelState"
-        ],
+        "required": ["cancelState"],
         "properties": {
           "cancelledDate": {
             "type": "string",
@@ -2843,23 +2727,16 @@
       "ChargeTypeEnum": {
         "type": "string",
         "description": "This enumeration type contains the type of charges that may be returned under the <strong>charges</strong> array. | - **BUYER_PROTECTION**: This enumeration value indicates that the buyer was charged a Buyer Protection fee. This fee applies only when a buyer purchases an item from a private seller on the eBay UK marketplace and includes both the fee and applicable tax against the fee.",
-        "enum": [
-          "BUYER_PROTECTION"
-        ]
+        "enum": ["BUYER_PROTECTION"]
       },
       "CollectionMethodEnum": {
         "type": "string",
         "description": "This enumerated type defines the collection methods that are used to collect either 'Collect and Remit' sales tax in the US, or 'Good and Services' tax in Australia and New Zealand.<br><br><span class=\"tablenote\"><strong>Note:</strong> Although the <strong>collectionMethod</strong> field is returned for all orders subject to 'Collect and Remit' tax, the <strong>collectionMethod</strong> field and the <strong>CollectionMethodEnum</strong> type are not currently of any practical use, although this field may have use in the future. If and when the logic of this field is changed, this note will be updated and a note will also be added to the Release Notes.</span> | - **INVOICE**: This enumeration value is for future use only and will not currently be returned in the <strong>collectionMethod</strong> field. - **NET**: This enumeration value is always returned in the <strong>collectionMethod</strong> field for 'Collect and Remit' taxes, but the <strong>collectionMethod</strong> field is currently for future use.",
-        "enum": [
-          "INVOICE",
-          "NET"
-        ]
+        "enum": ["INVOICE", "NET"]
       },
       "ContestPaymentDisputeRequest": {
         "type": "object",
-        "required": [
-          "revision"
-        ],
+        "required": ["revision"],
         "properties": {
           "note": {
             "type": "string",
@@ -3295,9 +3172,7 @@
       },
       "DeliveryCost": {
         "type": "object",
-        "required": [
-          "shippingCost"
-        ],
+        "required": ["shippingCost"],
         "properties": {
           "discountAmount": {
             "description": "The amount of any shipping discount that has been applied to the line item. This container is returned only if a shipping discount applies to the line item.",
@@ -3415,11 +3290,7 @@
       "DisputeStateEnum": {
         "type": "string",
         "description": "This enumeration type defines the different states of a payment dispute. | - **OPEN**: This enumeration value indicates the payment dispute is open, but there is no action required by the seller at the present time. - **ACTION_NEEDED**: This enumeration value indicates the payment dispute is open, and the seller is required to take action at the present time. The seller's choices for action are returned in the <strong>availableChoices</strong> array of the <strong>getPaymentDispute</strong> response. The seller should respond by the date/time specified in the <strong>respondByDate</strong> field in the <strong>getPaymentDispute</strong> response. - **CLOSED**: This enumeration value indicates the payment dispute is closed. The reason for the closure of the payment dispute can be viewed in the <strong>resolution.reasonForClosure</strong> field of the <strong>getPaymentDispute</strong> response, and closure date can be found in the <strong>closedDate/<strong> field of the </strong>getPaymentDispute<strong> response.",
-        "enum": [
-          "OPEN",
-          "ACTION_NEEDED",
-          "CLOSED"
-        ]
+        "enum": ["OPEN", "ACTION_NEEDED", "CLOSED"]
       },
       "DisputeSummaryResponse": {
         "type": "object",
@@ -3547,11 +3418,7 @@
       "EbayVaultFulfillmentTypeEnum": {
         "type": "string",
         "description": "This enumeration type specifies which <strong>EbayVaultProgram</strong> has been selected for an order. | - **SELLER_TO_VAULT**: This enumeration type indicates that the seller will ship the order to an authenticator. When using this program, <strong>fulfillmentInstructionsType</strong> will be set to <code>SHIP_TO</code> and the order will be shipped to the authenticator's shipping address. - **VAULT_TO_VAULT**: This enumeration type indicates that eBay will ship the order from an eBay vault to the buyer's vault. - **VAULT_TO_BUYER**: This enumeration type indicates that eBay will ship the order from an eBay vault to the shipping address provided by the buyer.",
-        "enum": [
-          "SELLER_TO_VAULT",
-          "VAULT_TO_VAULT",
-          "VAULT_TO_BUYER"
-        ]
+        "enum": ["SELLER_TO_VAULT", "VAULT_TO_VAULT", "VAULT_TO_BUYER"]
       },
       "EbayVaultProgram": {
         "type": "object",
@@ -3673,16 +3540,12 @@
           "name": {
             "type": "string",
             "description": "The object of the error.",
-            "examples": [
-              "categoryId"
-            ]
+            "examples": ["categoryId"]
           },
           "value": {
             "type": "string",
             "description": "The value of the object.",
-            "examples": [
-              "1234"
-            ]
+            "examples": ["1234"]
           }
         },
         "description": "Used to specify information relevant to the end user/client."
@@ -3747,10 +3610,7 @@
       },
       "ExtendedContact": {
         "type": "object",
-        "required": [
-          "contactAddress",
-          "fullName"
-        ],
+        "required": ["contactAddress", "fullName"],
         "properties": {
           "companyName": {
             "type": "string",
@@ -3791,9 +3651,7 @@
       },
       "FileEvidence": {
         "type": "object",
-        "required": [
-          "fileId"
-        ],
+        "required": ["fileId"],
         "properties": {
           "fileId": {
             "type": "string",
@@ -3852,19 +3710,11 @@
       "FulfillmentInstructionsType": {
         "type": "string",
         "description": "This enumerated type defines the type of fulfillment plan for the seller. | - **SHIP_TO**: Seller ships the item to the buyer's address. - **PREPARE_FOR_PICKUP**: Seller prepares the item for in-store pickup by the buyer. - **DIGITAL**: Item is a digital good delivered electronically (no shipping required). - **SELLER_DEFINED**: Seller handles fulfillment in a seller-defined custom way. - **FULFILLED_BY_EBAY**: eBay handles fulfillment on behalf of the seller.",
-        "enum": [
-          "SHIP_TO",
-          "PREPARE_FOR_PICKUP",
-          "DIGITAL",
-          "SELLER_DEFINED",
-          "FULFILLED_BY_EBAY"
-        ]
+        "enum": ["SHIP_TO", "PREPARE_FOR_PICKUP", "DIGITAL", "SELLER_DEFINED", "FULFILLED_BY_EBAY"]
       },
       "FulfillmentStartInstruction": {
         "type": "object",
-        "required": [
-          "fulfillmentInstructionsType"
-        ],
+        "required": ["fulfillmentInstructionsType"],
         "properties": {
           "appointment": {
             "description": "This container provides information used by the installation provider concerning appointment details selected by the buyer.",
@@ -3948,9 +3798,7 @@
       },
       "IssueRefundRequest": {
         "type": "object",
-        "required": [
-          "reasonForRefund"
-        ],
+        "required": ["reasonForRefund"],
         "properties": {
           "reasonForRefund": {
             "description": "The enumeration value passed in this field indicates the reason for the refund. One of the defined enumeration values in the <strong>ReasonForRefundEnum</strong> type must be used.<br><br>This field is required, and it is highly recommended that sellers use the correct refund reason, especially in the case of a buyer-requested cancellation or 'buyer remorse' return to indicate that there was nothing wrong with the item(s) or with the shipment of the order.<br><br><span class=\"tablenote\"><strong>Note:</strong> If issuing refunds for more than one order line item, keep in mind that the refund reason must be the same for each of the order line items. If the refund reason is different for one or more order line items in an order, the seller would need to make separate <strong>issueRefund</strong> calls, one for each refund reason. </span>",
@@ -4170,11 +4018,7 @@
       },
       "LineItemFulfillmentInstructions": {
         "type": "object",
-        "required": [
-          "guaranteedDelivery",
-          "maxEstimatedDeliveryDate",
-          "minEstimatedDeliveryDate"
-        ],
+        "required": ["guaranteedDelivery", "maxEstimatedDeliveryDate", "minEstimatedDeliveryDate"],
         "properties": {
           "destinationTimeZone": {
             "type": "string",
@@ -4209,17 +4053,11 @@
       "LineItemFulfillmentStatusEnum": {
         "type": "string",
         "description": "The current status of all activity required to complete fulfillment of a line item. | - **FULFILLED**: The line item has been processed, packaged, and shipped. <span class=\"tablenote\"><strong>Note</strong>: A line item is considered fulfilled as soon as any one unit or component of the line item is assigned to a fulfillment.</span> - **IN_PROGRESS**: Applies only to orders with more than one line item. Indicates the seller has begun packaging and shipping one or more line items from the order, but not all line items have been shipped. - **NOT_STARTED**: The seller has not yet begun packaging the line item.",
-        "enum": [
-          "FULFILLED",
-          "IN_PROGRESS",
-          "NOT_STARTED"
-        ]
+        "enum": ["FULFILLED", "IN_PROGRESS", "NOT_STARTED"]
       },
       "LineItemProperties": {
         "type": "object",
-        "required": [
-          "buyerProtection"
-        ],
+        "required": ["buyerProtection"],
         "properties": {
           "buyerProtection": {
             "type": "boolean",
@@ -4238,10 +4076,7 @@
       },
       "LineItemReference": {
         "type": "object",
-        "required": [
-          "lineItemId",
-          "quantity"
-        ],
+        "required": ["lineItemId", "quantity"],
         "properties": {
           "lineItemId": {
             "type": "string",
@@ -4396,18 +4231,12 @@
       "MonetaryTransactionReasonEnum": {
         "type": "string",
         "description": "This enumeration type is a list of reasons why monetary transactions occur with payment disputes. | - **DISPUTE_FEE**: This enumeration value indicates that the monetary transaction was a dispute fee charged to the seller. eBay charges the seller a dispute fee if the seller contests, but loses a payment dispute. - **RECOUP_AMOUNT**: This enumeration value indicates that the monetary transaction involved eBay recouping money from the seller for an amount that was not protected under eBay's seller protection policy after a buyer wins a dispute.",
-        "enum": [
-          "DISPUTE_FEE",
-          "RECOUP_AMOUNT"
-        ]
+        "enum": ["DISPUTE_FEE", "RECOUP_AMOUNT"]
       },
       "MonetaryTransactionTypeEnum": {
         "type": "string",
         "description": "This enumeration type indicates if the monetary transaction was a charge or a credit to the seller. | - **CHARGE**: This enumeration value indicates that the monetary transaction involves eBay recouping money from the Seller. Generally, this is the amount that the seller is liable to pay to eBay after a dispute is lost. - **CREDIT**: This enumeration value indicates that the monetary transaction is a credit to the seller. Generally, a credit may be due back to the seller after a disputed outcome reversal or an appeal.",
-        "enum": [
-          "CHARGE",
-          "CREDIT"
-        ]
+        "enum": ["CHARGE", "CREDIT"]
       },
       "NameValuePair": {
         "type": "object",
@@ -4534,18 +4363,11 @@
       "OrderFulfillmentStatus": {
         "type": "string",
         "description": "This enumerated type defines the current fulfillment status of the order. | - **NOT_STARTED**: No fulfillment has been initiated for this order. - **IN_PROGRESS**: Fulfillment is in progress for one or more line items in this order. - **FULFILLED**: All line items in this order have been fulfilled.",
-        "enum": [
-          "NOT_STARTED",
-          "IN_PROGRESS",
-          "FULFILLED"
-        ]
+        "enum": ["NOT_STARTED", "IN_PROGRESS", "FULFILLED"]
       },
       "OrderLineItems": {
         "type": "object",
-        "required": [
-          "itemId",
-          "lineItemId"
-        ],
+        "required": ["itemId", "lineItemId"],
         "properties": {
           "itemId": {
             "type": "string",
@@ -4561,13 +4383,7 @@
       "OrderPaymentStatusEnum": {
         "type": "string",
         "description": "This enumeration type contains the possible payment states of an order, or in case of a refund request, the possible states of a buyer refund. | - **FAILED**: This enumeration value indicates that buyer payment or refund has failed. - **FULLY_REFUNDED**: This enumeration value indicates that the full amount of the order has been refunded to the buyer. This value is only applicable to return requests or order cancellations. - **PAID**: This enumeration value indicates that the order has been paid in full. Once this PAID value is returned in an order management call, it is safe for the seller to ship the order to the buyer. - **PARTIALLY_REFUNDED**: This enumeration value indicates that a partial amount of the order has been refunded to the buyer. - **PENDING**: This enumeration value indicates that buyer payment or a refund from the seller is in the pending state.",
-        "enum": [
-          "FAILED",
-          "FULLY_REFUNDED",
-          "PAID",
-          "PARTIALLY_REFUNDED",
-          "PENDING"
-        ]
+        "enum": ["FAILED", "FULLY_REFUNDED", "PAID", "PARTIALLY_REFUNDED", "PENDING"]
       },
       "OrderRefund": {
         "type": "object",
@@ -4598,13 +4414,7 @@
       },
       "OrderSearchPagedCollection": {
         "type": "object",
-        "required": [
-          "href",
-          "limit",
-          "offset",
-          "orders",
-          "total"
-        ],
+        "required": ["href", "limit", "offset", "orders", "total"],
         "properties": {
           "href": {
             "type": "string",
@@ -4653,19 +4463,11 @@
       "OutcomeEnum": {
         "type": "string",
         "description": "This enumerated type defines the possible outcomes of a payment dispute. | - **SELLER_LOST**: This enumeration value indicates that the seller contested the payment dispute, but lost to the buyer. - **SELLER_WON**: This enumeration value indicates that the seller contested the payment dispute and won the dispute over the buyer. - **SELLER_ACCEPT**: This enumeration value indicates that the seller accepted the payment dispute, so the dispute never went through an evidence collecting/resolution process.",
-        "enum": [
-          "SELLER_LOST",
-          "SELLER_WON",
-          "SELLER_ACCEPT"
-        ]
+        "enum": ["SELLER_LOST", "SELLER_WON", "SELLER_ACCEPT"]
       },
       "Payment": {
         "type": "object",
-        "required": [
-          "amount",
-          "paymentMethod",
-          "paymentStatus"
-        ],
+        "required": ["amount", "paymentMethod", "paymentStatus"],
         "properties": {
           "amount": {
             "description": "The amount that seller receives for the order via the payment method mentioned in <strong>Payment.paymentMethod</strong>.<br><br><span class=\"tablenote\"><strong>Note:</strong> For orders that are subject to eBay 'Collect and Remit' tax, which includes US state-mandated sales tax, Federal and Provincial Sales Tax in Canada, 'Good and Services' tax in Canada, Australia, and New Zealand, and VAT collected for UK or EU, the 'Collect and Remit' tax amount for the order will be included in this <strong>amount.value</strong> field (and in the <strong>amount.convertedFromValue</strong> field if currency conversion is applicable).<br><br> To determine if 'Collect and Remit' taxes were added into this <strong>totalDueSeller</strong> value, the user can check for the corresponding <strong>lineItems.ebayCollectAndRemitTaxes</strong> and the <strong>lineItems.taxes</strong> containers in the response. If both of these containers appear for one or more line items in the response with the following <strong>taxType</strong> values, the 'Collect and Remit' tax amount that the buyer paid is included in this amount:<ul><li><code>STATE_SALES_TAX</code>: US</li><li><code>PROVINCE_SALES_TAX</code>: Provincial Sales Tax in Canada</li><li><code>GST</code>: Canada, Australia, and New Zealand</li><li><code>VAT</code>: UK and EU countries</li></ul></span>",
@@ -4959,19 +4761,11 @@
       "PaymentStatusEnum": {
         "type": "string",
         "description": "This enumerated type defines all possible order payment states. | - **FAILED**: This enumeration value indicates that the buyer attempted to pay for the order, but the payment has failed. - **PAID**: This enumeration value indicates that the item has been paid in full. Once this PAID value is returned in an order management call, it is safe for the seller to ship the item to the buyer. - **PENDING**: This enumeration value indicates that payment on the order is still in the pending state and has not completed.",
-        "enum": [
-          "FAILED",
-          "PAID",
-          "PENDING"
-        ]
+        "enum": ["FAILED", "PAID", "PENDING"]
       },
       "PaymentSummary": {
         "type": "object",
-        "required": [
-          "payments",
-          "refunds",
-          "totalDueSeller"
-        ],
+        "required": ["payments", "refunds", "totalDueSeller"],
         "properties": {
           "payments": {
             "type": "array",
@@ -5010,9 +4804,7 @@
       },
       "PhoneNumber": {
         "type": "object",
-        "required": [
-          "phoneNumber"
-        ],
+        "required": ["phoneNumber"],
         "properties": {
           "phoneNumber": {
             "type": "string",
@@ -5047,11 +4839,7 @@
       },
       "PricingSummary": {
         "type": "object",
-        "required": [
-          "deliveryCost",
-          "priceSubtotal",
-          "total"
-        ],
+        "required": ["deliveryCost", "priceSubtotal", "total"],
         "properties": {
           "adjustment": {
             "description": "This container shows the total amount of any adjustments that were applied to the cost of the item(s) in the order. This amount does not include shipping, discounts, fixed fees, or taxes.<br><br>This container is only returned if price adjustments were made to the order after the initial transaction/commitment to buy occurred.",
@@ -5135,12 +4923,7 @@
       "ProtectionStatusEnum": {
         "type": "string",
         "description": "This enumerated type defines the values that indicate the level of protection for a seller for an eBay order. Whether or not a seller is fully protected, partially protected, or not protected at all by eBay depends on the eBay category and actions of the buyer and seller. | - **FULLY_PROTECTED**: This enumeration value indicates that the seller is fully protected by eBay for the buyer-initiated payment dispute. - **PARTIALLY_PROTECTED**: This enumeration value indicates that the seller is partially protected by eBay for the buyer-initiated payment dispute. - **NOT_PROTECTED**: This enumeration value indicates that the seller is not protected by eBay for the buyer-initiated payment dispute. - **MANUAL_REVIEW**: This enumeration value indicates that eBay will have to do a manual review to see if the seller is eligible for protection against the buyer-initiated payment dispute.",
-        "enum": [
-          "FULLY_PROTECTED",
-          "PARTIALLY_PROTECTED",
-          "NOT_PROTECTED",
-          "MANUAL_REVIEW"
-        ]
+        "enum": ["FULLY_PROTECTED", "PARTIALLY_PROTECTED", "NOT_PROTECTED", "MANUAL_REVIEW"]
       },
       "RangeValue": {
         "type": "object",
@@ -5183,9 +4966,7 @@
       },
       "Refund": {
         "type": "object",
-        "required": [
-          "refundStatus"
-        ],
+        "required": ["refundStatus"],
         "properties": {
           "refundId": {
             "type": "string",
@@ -5219,19 +5000,12 @@
       "RefundStatusEnum": {
         "type": "string",
         "description": "This enumerated type indicates the degree of completion of a refund being made to the buyer. | - **FAILED**: This enumeration value indicates that the refund process was initiated by the seller, but was not successful. If this value is returned in the <strong>issueRefund</strong> response, it indicates that the <strong>issueRefund</strong> operation was not successful at issuing the buyer refund. Any returned error codes may give more insight on why the operation failed. - **PENDING**: This enumeration value indicates that the refund process has been initiated by the seller, but not yet completed. This value is returned in the <strong>issueRefund</strong> response if the issueRefund operation was successful. Buyer refunds initiated through the <strong>issueRefund</strong> operation are processed asynchronously, so the seller can track the status of the refund by using the getOrder operation. - **REFUNDED**: This enumeration value indicates that the refund has been successfully submitted to the buyer. This value should never be returned in the <strong>issueRefund</strong> response since buyer refunds initiated through the <strong>issueRefund</strong> operation are processed asynchronously.",
-        "enum": [
-          "FAILED",
-          "PENDING",
-          "REFUNDED"
-        ]
+        "enum": ["FAILED", "PENDING", "REFUNDED"]
       },
       "RefundTypeEnum": {
         "type": "object",
         "description": "This enumerated type is reserved for internal or future use. | - **PAYMENT_REFUND**: This value is reserved for internal or future use. - **STORE_CREDIT**: This value is reserved for internal or future use.",
-        "enum": [
-          "PAYMENT_REFUND",
-          "STORE_CREDIT"
-        ]
+        "enum": ["PAYMENT_REFUND", "STORE_CREDIT"]
       },
       "ReturnAddress": {
         "type": "object",
@@ -5288,11 +5062,7 @@
       "SellerDecisionEnum": {
         "type": "string",
         "description": "This enumeration type defines the different options that a seller can take against a payment dispute initiated by a buyer. | - **SELLER_ACCEPT**: This enumeration value indicates that the seller has the option of accepting the payment dispute and agrees to issue a refund to buyer. - **SELLER_ACCEPT_WITH_RETURN**: This enumeration value indicates that the seller has the option of accepting the payment dispute and agrees to issue a refund to buyer as soon as the item is returned to the seller. - **SELLER_CONTEST**: This enumeration value indicates that the seller has the option of contesting the payment dispute.",
-        "enum": [
-          "SELLER_ACCEPT",
-          "SELLER_ACCEPT_WITH_RETURN",
-          "SELLER_CONTEST"
-        ]
+        "enum": ["SELLER_ACCEPT", "SELLER_ACCEPT_WITH_RETURN", "SELLER_CONTEST"]
       },
       "SellerResponseEnum": {
         "type": "string",
@@ -5306,10 +5076,7 @@
       },
       "ShippingFulfillment": {
         "type": "object",
-        "required": [
-          "fulfillmentId",
-          "lineItems"
-        ],
+        "required": ["fulfillmentId", "lineItems"],
         "properties": {
           "fulfillmentId": {
             "type": "string",
@@ -5340,9 +5107,7 @@
       },
       "ShippingFulfillmentDetails": {
         "type": "object",
-        "required": [
-          "lineItems"
-        ],
+        "required": ["lineItems"],
         "properties": {
           "lineItems": {
             "type": "array",
@@ -5369,10 +5134,7 @@
       },
       "ShippingFulfillmentPagedCollection": {
         "type": "object",
-        "required": [
-          "fulfillments",
-          "total"
-        ],
+        "required": ["fulfillments", "total"],
         "properties": {
           "fulfillments": {
             "type": "array",
@@ -5416,11 +5178,7 @@
       },
       "ShippingStep": {
         "type": "object",
-        "required": [
-          "shipTo",
-          "shippingCarrierCode",
-          "shippingServiceCode"
-        ],
+        "required": ["shipTo", "shippingCarrierCode", "shippingServiceCode"],
         "properties": {
           "shippingCarrierCode": {
             "type": "string",
@@ -5458,12 +5216,7 @@
       "SoldFormatEnum": {
         "type": "string",
         "description": "This enumerated type defines the listing formats for which a line item may be sold. | - **AUCTION**: This enumeration value indicates that the line item was purchased through an auction listing. Note that this value will be returned even if the buyer purchases the item through the 'Buy it Now' feature or if the buyer proposes and the seller accepts a 'Best Offer' for the auction item. Both the 'Buy it Now' and 'Best Offer' features get turned off on the listing as soon as the active auction listing has at least one qualifying bid. - **FIXED_PRICE**: This enumeration value indicates that the line item was purchased through a fixed-price listing. Note that this value will be returned whether the buyer purchases the item at the 'Fixed Price' or if the buyer proposes and the seller accepts a 'Best Offer' price. The 'Buy it Now' feature is not applicable to fixed-price listings. With fixed-price listings, buyer may purchase multiple units of the same line item if inventory is available. - **OTHER**: This enumeration value may be returned if the listing type cannot be determined by eBay. - **SECOND_CHANCE_OFFER**: This enumeration value indicates that the line item was purchased through a 'Second Chance Offer'. Sellers can propose a 'Second Chance Offer' to a non-winning bidder on an ended auction listing when either the winning bidder has failed to pay for an item or if the seller has more inventory of the auction item. A seller can create a 'Second Chance Offer' immediately after a listing ends, all the way up to 60 days after the end of the listing. A 'Second Chance Offer' can be proposed through the eBay UI, or the seller also can use the <strong>AddSecondChanceItem</strong> call of the Trading API. Based on the seller's preference, a prospective buyer can have up to seven days to make a decision on purchasing the item.",
-        "enum": [
-          "AUCTION",
-          "FIXED_PRICE",
-          "OTHER",
-          "SECOND_CHANCE_OFFER"
-        ]
+        "enum": ["AUCTION", "FIXED_PRICE", "OTHER", "SECOND_CHANCE_OFFER"]
       },
       "Tax": {
         "type": "object",
@@ -5522,17 +5275,7 @@
       "TaxIdentifierTypeEnum": {
         "type": "string",
         "description": "This enumeration type defines the different tax identification types being used by buyers. This includes Spanish, Italian, and Guatamalan buyers, as well as buyers from other countries using a value-added tax identifier number (VATIN). | - **CODICE_FISCALE**: This value indicates that the <strong>taxpayerId</strong> value is a Codice Fiscale ID, which is an identifier used by the Italian government to identify taxpayers in Italy. - **CURP**: This value indicates that the <strong>taxpayerId</strong> value is a CURP number, which is one identifier used by the Mexican tax authorities (SAT) to identify taxpayers in Mexico. In Spanish, this ID is known as the 'Clave Ãšnica de Registro de PoblaciÃ³n'. - **DNI**: This value indicates that the <strong>taxpayerId</strong> value is a Spanish National Identity Number, which is one identifier used by the Spanish government to identify taxpayers in Spain. In Spanish, this ID is known as the 'Documento nacional de identidad'. The other tax identifier for Spanish residents is the NIE number, or 'Numero de Identidad de Extranjero'. - **NIE**: This value indicates that the <strong>taxpayerId</strong> value is a NIE Number, which is one identifier used by the Spanish government to identify taxpayers in Spain. 'NIE' stands for 'Numero de Identidad de Extranjero'. The other tax identifier for Spanish residents is the DNI number, or 'Documento nacional de identidad'. Spanish residents can also be identified by their Spanish VAT (Value-Added Tax) number, which is also called the 'Numero de Identificacion Fiscal' or NIF. - **NIF**: This value indicates that the <strong>taxpayerId</strong> value is an NIF Number, which is also known as their Spanish VAT (Value-Added Tax) number. 'NIF' stands for 'Numero de Identificacion Fiscal'. Spanish residents can also be identified by their DNI ('Documento nacional de identidad') number or their NIE ('Numero de Identidad de Extranjero') number. - **NIT**: This value indicates that the <strong>taxpayerId</strong> value is a NIT number, which is an identifier used by the Guatemalan government to identify taxpayers in Guatemala. In Spanish, this ID is known as the 'Numero de identificacion tributaria'. - **RFC**: This value indicates taxpayerId value is a RFC number, which is one identifier used by the Mexican tax authorities (SAT) to identify taxpayers in Mexico. In Spanish, this ID is known as the 'Registro Federal de Contribuyentes'. - **RUT**: This value indicates that the <strong>taxpayerId</strong> value is a Tax Registration Number, which is an identifier used by the Chileans government to identify taxpayers in Chile. In Spanish, this ID is known as the 'Rol Ãšnico Tributario'. - **VATIN**: This value indicates that the <strong>taxpayerId</strong> value is a VATIN number, which is the value-added tax identification number for the buyer. This identifier is used for value added tax purposes in many countries, including the countries of the European Union.",
-        "enum": [
-          "CODICE_FISCALE",
-          "CURP",
-          "DNI",
-          "NIE",
-          "NIF",
-          "NIT",
-          "RFC",
-          "RUT",
-          "VATIN"
-        ]
+        "enum": ["CODICE_FISCALE", "CURP", "DNI", "NIE", "NIF", "NIT", "RFC", "RUT", "VATIN"]
       },
       "TaxTypeEnum": {
         "type": "string",
@@ -5569,10 +5312,7 @@
       },
       "UpdateEvidencePaymentDisputeRequest": {
         "type": "object",
-        "required": [
-          "evidenceId",
-          "lineItems"
-        ],
+        "required": ["evidenceId", "lineItems"],
         "properties": {
           "evidenceId": {
             "type": "string",
@@ -5633,44 +5373,32 @@
             "type": "integer",
             "format": "int64",
             "description": "uniquely identifying the error within its Domain.",
-            "examples": [
-              10001
-            ]
+            "examples": [10001]
           },
           "domain": {
             "type": "string",
             "description": "The domain your service/application is in",
-            "examples": [
-              "Selling"
-            ]
+            "examples": ["Selling"]
           },
           "subdomain": {
             "type": "string",
             "description": "Name of the subsystem or subdivision of the domain",
-            "examples": [
-              "Seller Marketing"
-            ]
+            "examples": ["Seller Marketing"]
           },
           "category": {
             "type": "string",
             "description": "The error's type, with allowed values APPLICATION, BUSINESS, or REQUEST",
-            "examples": [
-              "REQUEST"
-            ]
+            "examples": ["REQUEST"]
           },
           "message": {
             "type": "string",
             "description": "A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user's requested locale. Refer to Section 6, Error Message Content and Localization.",
-            "examples": [
-              "Bad Request"
-            ]
+            "examples": ["Bad Request"]
           },
           "longMessage": {
             "type": "string",
             "description": "An expanded version of message that SHOULD be limited to about 100-200 characters.",
-            "examples": [
-              "Bad Request. Invalid Sale Format"
-            ]
+            "examples": ["Bad Request. Invalid Sale Format"]
           },
           "inputRefIds": {
             "type": "array",
@@ -5797,19 +5525,12 @@
             }
           }
         },
-        "required": [
-          "lineItems",
-          "shippingCarrierCode",
-          "trackingNumber"
-        ]
+        "required": ["lineItems", "shippingCarrierCode", "trackingNumber"]
       },
       "PurchaseSourceEnum": {
         "type": "string",
         "description": "This enumerated type defines the sales channel through which the order line item was purchased. | - **EBAY_LIVE**: This enumeration value indicates that the line item was purchased during an eBay Live event. - **CORE**: This enumeration value indicates that the line item was purchased through the standard eBay marketplace flow.",
-        "enum": [
-          "EBAY_LIVE",
-          "CORE"
-        ]
+        "enum": ["EBAY_LIVE", "CORE"]
       },
       "EbayLiveContext": {
         "type": "object",
@@ -5855,10 +5576,7 @@
       "ShippingWindowStatusEnum": {
         "type": "string",
         "description": "This enumerated type defines the current status of the combine-shipping window associated with an order line item. | - **OPEN**: This enumeration value indicates that the combine-shipping window is still active and additional eligible orders might still be added to the group. - **CLOSED**: This enumeration value indicates that the combine-shipping window has ended and no additional orders will be added to the group.",
-        "enum": [
-          "OPEN",
-          "CLOSED"
-        ]
+        "enum": ["OPEN", "CLOSED"]
       }
     },
     "securitySchemes": {

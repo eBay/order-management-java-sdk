@@ -18,7 +18,7 @@ import com.microsoft.kiota.serialization.ValuedEnum;
 import java.util.Objects;
 
 /**
- * The enumeration value in this field gives the current status of the payment dispute.
+ * The enumeration value in this field gives the current status of the payment dispute. The status of a payment dispute partially determines other fields that are returned in the response.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public enum DisputeStateEnum implements ValuedEnum {
