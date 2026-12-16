@@ -22,10 +22,6 @@ inputs:
     description: Also exercise one declared 4xx response per operation
     required: false
     default: 'false'
-  skip-bodyless-content-language:
-    description: Skip optional Content-Language on bodyless GET requests when the HTTP transport cannot send it
-    required: false
-    default: 'false'
 runs:
   using: composite
   steps:
@@ -41,7 +37,6 @@ runs:
         CONTRACT_GRAPHQL_SCHEMA: ${{ inputs.graphql-schema }}
         CONTRACT_ADAPTER: ${{ inputs.adapter-command }}
         CONTRACT_INCLUDE_ERRORS: ${{ inputs.include-errors }}
-        CONTRACT_SKIP_BODYLESS_CONTENT_LANGUAGE: ${{ inputs.skip-bodyless-content-language }}
         CONTRACT_ACTION_PATH: ${{ github.action_path }}
       run: |
         set -euo pipefail
@@ -90,9 +85,6 @@ runs:
         fi
         if [[ "$CONTRACT_INCLUDE_ERRORS" == 'true' ]]; then
           spec_args=(--errors "${spec_args[@]}")
-        fi
-        if [[ "$CONTRACT_SKIP_BODYLESS_CONTENT_LANGUAGE" == 'true' ]]; then
-          spec_args=(--skip-bodyless-content-language "${spec_args[@]}")
         fi
         node "$runner_dir/lib/runner.cjs" \
           "${spec_args[@]}" -- bash -lc "$CONTRACT_ADAPTER"
