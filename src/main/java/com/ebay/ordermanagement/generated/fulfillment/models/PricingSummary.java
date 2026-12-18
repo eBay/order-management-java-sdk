@@ -47,7 +47,7 @@ public class PricingSummary implements AdditionalDataHolder, Parsable {
      */
     private Amount fee;
     /**
-     * This container shows the total amount of all item price discounts (including promotions) that apply to the order and reduce its cost to the buyer. This should be a negative real number. &lt;br&gt;&lt;br&gt;This container is only returned if special discounts are being applied to the order.
+     * This container shows the total amount of all item price discounts that apply to the order and reduce its cost to the buyer. This should be a negative real number. &lt;br&gt;&lt;br&gt;This container is only returned if special discounts are being applied to the order.
      */
     private Amount priceDiscount;
     /**
@@ -136,7 +136,7 @@ public class PricingSummary implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the priceDiscount property value. This container shows the total amount of all item price discounts (including promotions) that apply to the order and reduce its cost to the buyer. This should be a negative real number. &lt;br&gt;&lt;br&gt;This container is only returned if special discounts are being applied to the order.
+     * Gets the priceDiscount property value. This container shows the total amount of all item price discounts that apply to the order and reduce its cost to the buyer. This should be a negative real number. &lt;br&gt;&lt;br&gt;This container is only returned if special discounts are being applied to the order.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -219,7 +219,7 @@ public class PricingSummary implements AdditionalDataHolder, Parsable {
         this.fee = value;
     }
     /**
-     * Sets the priceDiscount property value. This container shows the total amount of all item price discounts (including promotions) that apply to the order and reduce its cost to the buyer. This should be a negative real number. &lt;br&gt;&lt;br&gt;This container is only returned if special discounts are being applied to the order.
+     * Sets the priceDiscount property value. This container shows the total amount of all item price discounts that apply to the order and reduce its cost to the buyer. This should be a negative real number. &lt;br&gt;&lt;br&gt;This container is only returned if special discounts are being applied to the order.
      * @param value Value to set for the priceDiscount property.
      */
     public void setPriceDiscount(@jakarta.annotation.Nullable final Amount value) {

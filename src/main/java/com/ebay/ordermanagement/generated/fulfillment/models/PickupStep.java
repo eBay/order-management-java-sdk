@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used to indicate the merchant&apos;s store where the buyer will pickup their In-Store Pickup order. The &lt;strong&gt;pickupStep&lt;/strong&gt; container is only returned for In-Store Pickup orders. The In-Store Pickup feature is supported in the US, Canada, UK, Germany, and Australia marketplaces.
+ * With the deprecation of the &apos;Buy online, pick up in store&apos; (BOPIS) feature, this type is also deprecated and no longer applicable.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class PickupStep implements AdditionalDataHolder, Parsable {
@@ -31,7 +31,7 @@ public class PickupStep implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * A merchant-defined unique identifier of the merchant&apos;s store where the buyer will pick up their In-Store Pickup order.&lt;br&gt;&lt;br&gt; This field is always returned with the &lt;strong&gt;pickupStep&lt;/strong&gt; container.
+     * With the deprecation of the &apos;Buy online, pick up in store&apos; (BOPIS) feature, this field is also deprecated and should no longer be returned.
      */
     private String merchantLocationKey;
     /**
@@ -69,7 +69,7 @@ public class PickupStep implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the merchantLocationKey property value. A merchant-defined unique identifier of the merchant&apos;s store where the buyer will pick up their In-Store Pickup order.&lt;br&gt;&lt;br&gt; This field is always returned with the &lt;strong&gt;pickupStep&lt;/strong&gt; container.
+     * Gets the merchantLocationKey property value. With the deprecation of the &apos;Buy online, pick up in store&apos; (BOPIS) feature, this field is also deprecated and should no longer be returned.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -93,7 +93,7 @@ public class PickupStep implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the merchantLocationKey property value. A merchant-defined unique identifier of the merchant&apos;s store where the buyer will pick up their In-Store Pickup order.&lt;br&gt;&lt;br&gt; This field is always returned with the &lt;strong&gt;pickupStep&lt;/strong&gt; container.
+     * Sets the merchantLocationKey property value. With the deprecation of the &apos;Buy online, pick up in store&apos; (BOPIS) feature, this field is also deprecated and should no longer be returned.
      * @param value Value to set for the merchantLocationKey property.
      */
     public void setMerchantLocationKey(@jakarta.annotation.Nullable final String value) {

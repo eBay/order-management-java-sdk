@@ -31,7 +31,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * This array contains information about one or more sales promotions or discounts applied to the line item. It is always returned, but will be returned as an empty array if no special sales promotions or discounts apply to the order line item.
+     * This array contains information about one or more discounts applied to the line item. It is always returned, but will be returned as an empty array if no special discounts apply to the order line item.
      */
     private java.util.List<AppliedPromotion> appliedPromotions;
     /**
@@ -47,7 +47,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
      */
     private DeliveryCost deliveryCost;
     /**
-     * The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted through a promotion.
+     * The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted.
      */
     private Amount discountedLineItemCost;
     /**
@@ -83,7 +83,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
      */
     private Amount lineItemCost;
     /**
-     * This container consists of information related to shipping dates and expectations, including the &apos;ship-by date&apos; and expected delivery windows that are based on the seller&apos;s stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made, whether the order is an &lt;em&gt;eBay Guaranteed Delivery&lt;/em&gt; order or a non-guaranteed delivery order.
+     * This container consists of information related to shipping dates and expectations, including the &apos;ship-by date&apos; and expected delivery windows that are based on the seller&apos;s stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made.
      */
     private LineItemFulfillmentInstructions lineItemFulfillmentInstructions;
     /**
@@ -91,7 +91,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
      */
     private LineItemFulfillmentStatusEnum lineItemFulfillmentStatus;
     /**
-     * This is the unique identifier of an eBay order line item. This field is created as soon as there is a commitment to buy from the seller.
+     * This is the unique identifier of an eBay order line item.
      */
     private String lineItemId;
     /**
@@ -103,7 +103,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
      */
     private MarketplaceIdEnum listingMarketplaceId;
     /**
-     * Contains information about the eBay programs, if any, under which the line item was listed.
+     * This container is returned to indicate one or more of the following three things: the line item is eligible for buyer protection, the line item resulted from an accepted Best Offer, and/or the line item was purchased via a clickable ad link.
      */
     private LineItemProperties properties;
     /**
@@ -123,19 +123,19 @@ public class LineItem implements AdditionalDataHolder, Parsable {
      */
     private java.util.List<LineItemRefund> refunds;
     /**
-     * Seller-defined Stock-Keeping Unit (SKU). This inventory identifier must be unique within the seller&apos;s eBay inventory. SKUs are optional when listing in the legacy Trading API system, but SKUs are required when listing items through the Inventory API model.
+     * The seller-defined Stock-Keeping Unit (SKU). SKUs are required for all multiple-SKU listings, but are optional for single-SKU listings created through the &lt;strong&gt;GQL Listing API&lt;/strong&gt; or &lt;strong&gt;Trading API&lt;/strong&gt;. The &lt;strong&gt;Inventory API&lt;/strong&gt; requires SKUs for single and multiple-SKU listings.
      */
     private String sku;
     /**
-     * The eBay listing type of the line item. The most common listing types are &lt;code&gt;AUCTION&lt;/code&gt; and &lt;code&gt;FIXED_PRICE&lt;/code&gt;.
+     * The listing type used to sell the line item. The most common listing types are &lt;code&gt;AUCTION&lt;/code&gt; and &lt;code&gt;FIXED_PRICE&lt;/code&gt;.
      */
     private SoldFormatEnum soldFormat;
     /**
-     * Contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
+     * This array contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
      */
     private java.util.List<Tax> taxes;
     /**
-     * The title of the listing.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.&lt;/span&gt;
+     * The title of the listing that the line item belongs to.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.&lt;/span&gt;
      */
     private String title;
     /**
@@ -143,7 +143,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
      */
     private Amount total;
     /**
-     * An array of aspect name-value pairs that identifies the specific variation of a multi-variation listing. This array can contain multiple name-value pairs, such as &lt;code&gt;color:blue&lt;/code&gt; and &lt;code&gt;size:large&lt;/code&gt;, and will only be returned for orders created from a multiple-variation listing.
+     * An array of aspect name-value pairs that identifies the specific variation of a multiple-variation listing. This array can contain multiple name-value pairs, such as &lt;code&gt;color:blue&lt;/code&gt; and &lt;code&gt;size:large&lt;/code&gt;, and will only be returned for orders created from a multiple-variation listing.
      */
     private java.util.List<NameValuePair> variationAspects;
     /**
@@ -171,7 +171,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the appliedPromotions property value. This array contains information about one or more sales promotions or discounts applied to the line item. It is always returned, but will be returned as an empty array if no special sales promotions or discounts apply to the order line item.
+     * Gets the appliedPromotions property value. This array contains information about one or more discounts applied to the line item. It is always returned, but will be returned as an empty array if no special discounts apply to the order line item.
      * @return a {@link java.util.List<AppliedPromotion>}
      */
     @jakarta.annotation.Nullable
@@ -203,7 +203,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.deliveryCost;
     }
     /**
-     * Gets the discountedLineItemCost property value. The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted through a promotion.
+     * Gets the discountedLineItemCost property value. The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -313,7 +313,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.lineItemCost;
     }
     /**
-     * Gets the lineItemFulfillmentInstructions property value. This container consists of information related to shipping dates and expectations, including the &apos;ship-by date&apos; and expected delivery windows that are based on the seller&apos;s stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made, whether the order is an &lt;em&gt;eBay Guaranteed Delivery&lt;/em&gt; order or a non-guaranteed delivery order.
+     * Gets the lineItemFulfillmentInstructions property value. This container consists of information related to shipping dates and expectations, including the &apos;ship-by date&apos; and expected delivery windows that are based on the seller&apos;s stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made.
      * @return a {@link LineItemFulfillmentInstructions}
      */
     @jakarta.annotation.Nullable
@@ -329,7 +329,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.lineItemFulfillmentStatus;
     }
     /**
-     * Gets the lineItemId property value. This is the unique identifier of an eBay order line item. This field is created as soon as there is a commitment to buy from the seller.
+     * Gets the lineItemId property value. This is the unique identifier of an eBay order line item.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -353,7 +353,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.listingMarketplaceId;
     }
     /**
-     * Gets the properties property value. Contains information about the eBay programs, if any, under which the line item was listed.
+     * Gets the properties property value. This container is returned to indicate one or more of the following three things: the line item is eligible for buyer protection, the line item resulted from an accepted Best Offer, and/or the line item was purchased via a clickable ad link.
      * @return a {@link LineItemProperties}
      */
     @jakarta.annotation.Nullable
@@ -393,7 +393,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.refunds;
     }
     /**
-     * Gets the sku property value. Seller-defined Stock-Keeping Unit (SKU). This inventory identifier must be unique within the seller&apos;s eBay inventory. SKUs are optional when listing in the legacy Trading API system, but SKUs are required when listing items through the Inventory API model.
+     * Gets the sku property value. The seller-defined Stock-Keeping Unit (SKU). SKUs are required for all multiple-SKU listings, but are optional for single-SKU listings created through the &lt;strong&gt;GQL Listing API&lt;/strong&gt; or &lt;strong&gt;Trading API&lt;/strong&gt;. The &lt;strong&gt;Inventory API&lt;/strong&gt; requires SKUs for single and multiple-SKU listings.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -401,7 +401,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.sku;
     }
     /**
-     * Gets the soldFormat property value. The eBay listing type of the line item. The most common listing types are &lt;code&gt;AUCTION&lt;/code&gt; and &lt;code&gt;FIXED_PRICE&lt;/code&gt;.
+     * Gets the soldFormat property value. The listing type used to sell the line item. The most common listing types are &lt;code&gt;AUCTION&lt;/code&gt; and &lt;code&gt;FIXED_PRICE&lt;/code&gt;.
      * @return a {@link SoldFormatEnum}
      */
     @jakarta.annotation.Nullable
@@ -409,7 +409,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.soldFormat;
     }
     /**
-     * Gets the taxes property value. Contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
+     * Gets the taxes property value. This array contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
      * @return a {@link java.util.List<Tax>}
      */
     @jakarta.annotation.Nullable
@@ -417,7 +417,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.taxes;
     }
     /**
-     * Gets the title property value. The title of the listing.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.&lt;/span&gt;
+     * Gets the title property value. The title of the listing that the line item belongs to.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.&lt;/span&gt;
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -433,7 +433,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         return this.total;
     }
     /**
-     * Gets the variationAspects property value. An array of aspect name-value pairs that identifies the specific variation of a multi-variation listing. This array can contain multiple name-value pairs, such as &lt;code&gt;color:blue&lt;/code&gt; and &lt;code&gt;size:large&lt;/code&gt;, and will only be returned for orders created from a multiple-variation listing.
+     * Gets the variationAspects property value. An array of aspect name-value pairs that identifies the specific variation of a multiple-variation listing. This array can contain multiple name-value pairs, such as &lt;code&gt;color:blue&lt;/code&gt; and &lt;code&gt;size:large&lt;/code&gt;, and will only be returned for orders created from a multiple-variation listing.
      * @return a {@link java.util.List<NameValuePair>}
      */
     @jakarta.annotation.Nullable
@@ -485,7 +485,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the appliedPromotions property value. This array contains information about one or more sales promotions or discounts applied to the line item. It is always returned, but will be returned as an empty array if no special sales promotions or discounts apply to the order line item.
+     * Sets the appliedPromotions property value. This array contains information about one or more discounts applied to the line item. It is always returned, but will be returned as an empty array if no special discounts apply to the order line item.
      * @param value Value to set for the appliedPromotions property.
      */
     public void setAppliedPromotions(@jakarta.annotation.Nullable final java.util.List<AppliedPromotion> value) {
@@ -513,7 +513,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         this.deliveryCost = value;
     }
     /**
-     * Sets the discountedLineItemCost property value. The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted through a promotion.
+     * Sets the discountedLineItemCost property value. The cost of the line item after applying any discounts. This container is only returned if the order line item was discounted.
      * @param value Value to set for the discountedLineItemCost property.
      */
     public void setDiscountedLineItemCost(@jakarta.annotation.Nullable final Amount value) {
@@ -576,7 +576,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         this.lineItemCost = value;
     }
     /**
-     * Sets the lineItemFulfillmentInstructions property value. This container consists of information related to shipping dates and expectations, including the &apos;ship-by date&apos; and expected delivery windows that are based on the seller&apos;s stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made, whether the order is an &lt;em&gt;eBay Guaranteed Delivery&lt;/em&gt; order or a non-guaranteed delivery order.
+     * Sets the lineItemFulfillmentInstructions property value. This container consists of information related to shipping dates and expectations, including the &apos;ship-by date&apos; and expected delivery windows that are based on the seller&apos;s stated handling time and the shipping service option that will be used. These fields provide guidance on making sure expected delivery dates are made.
      * @param value Value to set for the lineItemFulfillmentInstructions property.
      */
     public void setLineItemFulfillmentInstructions(@jakarta.annotation.Nullable final LineItemFulfillmentInstructions value) {
@@ -590,7 +590,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         this.lineItemFulfillmentStatus = value;
     }
     /**
-     * Sets the lineItemId property value. This is the unique identifier of an eBay order line item. This field is created as soon as there is a commitment to buy from the seller.
+     * Sets the lineItemId property value. This is the unique identifier of an eBay order line item.
      * @param value Value to set for the lineItemId property.
      */
     public void setLineItemId(@jakarta.annotation.Nullable final String value) {
@@ -611,7 +611,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         this.listingMarketplaceId = value;
     }
     /**
-     * Sets the properties property value. Contains information about the eBay programs, if any, under which the line item was listed.
+     * Sets the properties property value. This container is returned to indicate one or more of the following three things: the line item is eligible for buyer protection, the line item resulted from an accepted Best Offer, and/or the line item was purchased via a clickable ad link.
      * @param value Value to set for the properties property.
      */
     public void setProperties(@jakarta.annotation.Nullable final LineItemProperties value) {
@@ -646,28 +646,28 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         this.refunds = value;
     }
     /**
-     * Sets the sku property value. Seller-defined Stock-Keeping Unit (SKU). This inventory identifier must be unique within the seller&apos;s eBay inventory. SKUs are optional when listing in the legacy Trading API system, but SKUs are required when listing items through the Inventory API model.
+     * Sets the sku property value. The seller-defined Stock-Keeping Unit (SKU). SKUs are required for all multiple-SKU listings, but are optional for single-SKU listings created through the &lt;strong&gt;GQL Listing API&lt;/strong&gt; or &lt;strong&gt;Trading API&lt;/strong&gt;. The &lt;strong&gt;Inventory API&lt;/strong&gt; requires SKUs for single and multiple-SKU listings.
      * @param value Value to set for the sku property.
      */
     public void setSku(@jakarta.annotation.Nullable final String value) {
         this.sku = value;
     }
     /**
-     * Sets the soldFormat property value. The eBay listing type of the line item. The most common listing types are &lt;code&gt;AUCTION&lt;/code&gt; and &lt;code&gt;FIXED_PRICE&lt;/code&gt;.
+     * Sets the soldFormat property value. The listing type used to sell the line item. The most common listing types are &lt;code&gt;AUCTION&lt;/code&gt; and &lt;code&gt;FIXED_PRICE&lt;/code&gt;.
      * @param value Value to set for the soldFormat property.
      */
     public void setSoldFormat(@jakarta.annotation.Nullable final SoldFormatEnum value) {
         this.soldFormat = value;
     }
     /**
-     * Sets the taxes property value. Contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
+     * Sets the taxes property value. This array contains a list of taxes applied to the line item, if any. This array is always returned, but will be returned as empty if no taxes are applicable to the line item.
      * @param value Value to set for the taxes property.
      */
     public void setTaxes(@jakarta.annotation.Nullable final java.util.List<Tax> value) {
         this.taxes = value;
     }
     /**
-     * Sets the title property value. The title of the listing.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.&lt;/span&gt;
+     * Sets the title property value. The title of the listing that the line item belongs to.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; The Item ID value for the listing will be returned in this field instead of the actual title if this particular listing is on-hold due to an eBay policy violation.&lt;/span&gt;
      * @param value Value to set for the title property.
      */
     public void setTitle(@jakarta.annotation.Nullable final String value) {
@@ -681,7 +681,7 @@ public class LineItem implements AdditionalDataHolder, Parsable {
         this.total = value;
     }
     /**
-     * Sets the variationAspects property value. An array of aspect name-value pairs that identifies the specific variation of a multi-variation listing. This array can contain multiple name-value pairs, such as &lt;code&gt;color:blue&lt;/code&gt; and &lt;code&gt;size:large&lt;/code&gt;, and will only be returned for orders created from a multiple-variation listing.
+     * Sets the variationAspects property value. An array of aspect name-value pairs that identifies the specific variation of a multiple-variation listing. This array can contain multiple name-value pairs, such as &lt;code&gt;color:blue&lt;/code&gt; and &lt;code&gt;size:large&lt;/code&gt;, and will only be returned for orders created from a multiple-variation listing.
      * @param value Value to set for the variationAspects property.
      */
     public void setVariationAspects(@jakarta.annotation.Nullable final java.util.List<NameValuePair> value) {

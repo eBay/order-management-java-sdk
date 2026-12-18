@@ -35,7 +35,7 @@ public class ItemLocation implements AdditionalDataHolder, Parsable {
      */
     private CountryCodeEnum countryCode;
     /**
-     * Indicates the geographical location of the item (along with the values in the &lt;strong&gt;countryCode&lt;/strong&gt; and &lt;strong&gt;postalCode&lt;/strong&gt; fields).&lt;br&gt;&lt;br&gt;This field provides city, province, state, or similar information.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.&lt;/span&gt;
+     * This field indicates the geographical location of the item (along with the values in the &lt;strong&gt;countryCode&lt;/strong&gt; and &lt;strong&gt;postalCode&lt;/strong&gt; fields).&lt;br&gt;&lt;br&gt;This field provides city, province, state, or similar information.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.&lt;/span&gt;
      */
     private String location;
     /**
@@ -87,7 +87,7 @@ public class ItemLocation implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the location property value. Indicates the geographical location of the item (along with the values in the &lt;strong&gt;countryCode&lt;/strong&gt; and &lt;strong&gt;postalCode&lt;/strong&gt; fields).&lt;br&gt;&lt;br&gt;This field provides city, province, state, or similar information.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.&lt;/span&gt;
+     * Gets the location property value. This field indicates the geographical location of the item (along with the values in the &lt;strong&gt;countryCode&lt;/strong&gt; and &lt;strong&gt;postalCode&lt;/strong&gt; fields).&lt;br&gt;&lt;br&gt;This field provides city, province, state, or similar information.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.&lt;/span&gt;
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -128,7 +128,7 @@ public class ItemLocation implements AdditionalDataHolder, Parsable {
         this.countryCode = value;
     }
     /**
-     * Sets the location property value. Indicates the geographical location of the item (along with the values in the &lt;strong&gt;countryCode&lt;/strong&gt; and &lt;strong&gt;postalCode&lt;/strong&gt; fields).&lt;br&gt;&lt;br&gt;This field provides city, province, state, or similar information.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.&lt;/span&gt;
+     * Sets the location property value. This field indicates the geographical location of the item (along with the values in the &lt;strong&gt;countryCode&lt;/strong&gt; and &lt;strong&gt;postalCode&lt;/strong&gt; fields).&lt;br&gt;&lt;br&gt;This field provides city, province, state, or similar information.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If the item is shipped from a fulfillment center location through the Multi-Warehouse Program, this field will return the geographical location of the fulfillment center closest to the buyer.&lt;/span&gt;
      * @param value Value to set for the location property.
      */
     public void setLocation(@jakarta.annotation.Nullable final String value) {

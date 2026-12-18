@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used for seller provided shipment tracking information.
+ * This type is used for seller-provided shipment tracking information.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class TrackingInfo implements AdditionalDataHolder, Parsable {

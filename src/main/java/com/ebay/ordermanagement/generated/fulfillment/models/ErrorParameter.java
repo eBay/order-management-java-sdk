@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * Used to specify information relevant to the end user/client.
+ * This type is used to identify an entity that caused or was a part of the error. An example of this would be an invalid eBay category ID for an operation that supports an eBay category ID as a path or query parameter.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ErrorParameter implements AdditionalDataHolder, Parsable {
@@ -31,11 +31,11 @@ public class ErrorParameter implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The object of the error.
+     * The type of entity associated with the error/warning.
      */
     private String name;
     /**
-     * The value of the object.
+     * The corresponding value of the entity associated with the error/warning.
      */
     private String value;
     /**
@@ -74,7 +74,7 @@ public class ErrorParameter implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the name property value. The object of the error.
+     * Gets the name property value. The type of entity associated with the error/warning.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -82,7 +82,7 @@ public class ErrorParameter implements AdditionalDataHolder, Parsable {
         return this.name;
     }
     /**
-     * Gets the value property value. The value of the object.
+     * Gets the value property value. The corresponding value of the entity associated with the error/warning.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -107,14 +107,14 @@ public class ErrorParameter implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the name property value. The object of the error.
+     * Sets the name property value. The type of entity associated with the error/warning.
      * @param value Value to set for the name property.
      */
     public void setName(@jakarta.annotation.Nullable final String value) {
         this.name = value;
     }
     /**
-     * Sets the value property value. The value of the object.
+     * Sets the value property value. The corresponding value of the entity associated with the error/warning.
      * @param value Value to set for the value property.
      */
     public void setValue(@jakarta.annotation.Nullable final String value) {

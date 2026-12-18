@@ -35,7 +35,7 @@ public class LineItemReference implements AdditionalDataHolder, Parsable {
      */
     private String lineItemId;
     /**
-     * This is the number of lineItems associated with the &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber&quot; target=&quot;_blank&quot;&gt;trackingNumber&lt;/a&gt; specified by the seller. This must be a whole number greater than zero (0).&lt;br&gt;&lt;br&gt;&lt;strong&gt;Default:&lt;/strong&gt; 1
+     * This is the number of line items associated with the &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber&quot; target=&quot;_blank&quot;&gt;trackingNumber&lt;/a&gt; specified by the seller.
      */
     private Integer quantity;
     /**
@@ -82,7 +82,7 @@ public class LineItemReference implements AdditionalDataHolder, Parsable {
         return this.lineItemId;
     }
     /**
-     * Gets the quantity property value. This is the number of lineItems associated with the &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber&quot; target=&quot;_blank&quot;&gt;trackingNumber&lt;/a&gt; specified by the seller. This must be a whole number greater than zero (0).&lt;br&gt;&lt;br&gt;&lt;strong&gt;Default:&lt;/strong&gt; 1
+     * Gets the quantity property value. This is the number of line items associated with the &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber&quot; target=&quot;_blank&quot;&gt;trackingNumber&lt;/a&gt; specified by the seller.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -114,7 +114,7 @@ public class LineItemReference implements AdditionalDataHolder, Parsable {
         this.lineItemId = value;
     }
     /**
-     * Sets the quantity property value. This is the number of lineItems associated with the &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber&quot; target=&quot;_blank&quot;&gt;trackingNumber&lt;/a&gt; specified by the seller. This must be a whole number greater than zero (0).&lt;br&gt;&lt;br&gt;&lt;strong&gt;Default:&lt;/strong&gt; 1
+     * Sets the quantity property value. This is the number of line items associated with the &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-createshippingfulfillment.shippingfulfillmentdetails.trackingnumber&quot; target=&quot;_blank&quot;&gt;trackingNumber&lt;/a&gt; specified by the seller.
      * @param value Value to set for the quantity property.
      */
     public void setQuantity(@jakarta.annotation.Nullable final Integer value) {

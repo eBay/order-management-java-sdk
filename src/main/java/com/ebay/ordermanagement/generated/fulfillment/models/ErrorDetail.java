@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * An instance of an error or warning as defined by COS/ETS standard&apos;s ErrorData - https://github.corp.ebay.com/commerceos/cos-error-and-exceptions/blob/v3.0.0/error-and-exception-handling.md#5-binding-errors-to-a-service-response. It corresponds to Java implementation - https://github.corp.ebay.com/commerceos/cos-error/blob/master/src/main/java/com/ebay/cos/raptor/error/v3/ErrorDetailV3.java
+ * This type is used to provide details on an error or warning that occurred after a call to an API operation.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ErrorDetail implements AdditionalDataHolder, Parsable {
@@ -31,39 +31,39 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The error&apos;s type, with allowed values APPLICATION, BUSINESS, or REQUEST
+     * This field indicates whether the error is an application error, a request error, or a business logic error.
      */
     private String category;
     /**
-     * The domain your service/application is in
+     * The name for the primary domain where the error occurred.
      */
     private String domain;
     /**
-     * uniquely identifying the error within its Domain.
+     * The unique identifier of the error.
      */
     private Long errorId;
     /**
-     * Identifies specific request elements associated with the error, if any. inputRefId&apos;s response is format specific. For XML, use XPath notation. For JSON, use JSONPath notation.
+     * An array of one or more request elements most closely associated with the error.
      */
     private java.util.List<String> inputRefIds;
     /**
-     * An expanded version of message that SHOULD be limited to about 100-200 characters.
+     * The long version of the error message.
      */
     private String longMessage;
     /**
-     * A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user&apos;s requested locale. Refer to Section 6, Error Message Content and Localization.
+     * The error message, which often contains information on how to correct the problem.
      */
     private String message;
     /**
-     * Identifies specific response elements associated with the error, if any. Path format is the same as inputRefId.
+     * An array of one or more response elements most closely associated with the error.
      */
     private java.util.List<String> outputRefIds;
     /**
-     * Used to specify information relevant to the end user/client.
+     * An array of name/value pairs that describe details of the error condition.
      */
     private java.util.List<ErrorParameter> parameters;
     /**
-     * Name of the subsystem or subdivision of the domain
+     * The name for the subdomain where the error occurred.
      */
     private String subdomain;
     /**
@@ -91,7 +91,7 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the category property value. The error&apos;s type, with allowed values APPLICATION, BUSINESS, or REQUEST
+     * Gets the category property value. This field indicates whether the error is an application error, a request error, or a business logic error.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -99,7 +99,7 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         return this.category;
     }
     /**
-     * Gets the domain property value. The domain your service/application is in
+     * Gets the domain property value. The name for the primary domain where the error occurred.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -107,7 +107,7 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         return this.domain;
     }
     /**
-     * Gets the errorId property value. uniquely identifying the error within its Domain.
+     * Gets the errorId property value. The unique identifier of the error.
      * @return a {@link Long}
      */
     @jakarta.annotation.Nullable
@@ -133,7 +133,7 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the inputRefIds property value. Identifies specific request elements associated with the error, if any. inputRefId&apos;s response is format specific. For XML, use XPath notation. For JSON, use JSONPath notation.
+     * Gets the inputRefIds property value. An array of one or more request elements most closely associated with the error.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -141,7 +141,7 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         return this.inputRefIds;
     }
     /**
-     * Gets the longMessage property value. An expanded version of message that SHOULD be limited to about 100-200 characters.
+     * Gets the longMessage property value. The long version of the error message.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -149,7 +149,7 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         return this.longMessage;
     }
     /**
-     * Gets the message property value. A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user&apos;s requested locale. Refer to Section 6, Error Message Content and Localization.
+     * Gets the message property value. The error message, which often contains information on how to correct the problem.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -157,7 +157,7 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         return this.message;
     }
     /**
-     * Gets the outputRefIds property value. Identifies specific response elements associated with the error, if any. Path format is the same as inputRefId.
+     * Gets the outputRefIds property value. An array of one or more response elements most closely associated with the error.
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -165,7 +165,7 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         return this.outputRefIds;
     }
     /**
-     * Gets the parameters property value. Used to specify information relevant to the end user/client.
+     * Gets the parameters property value. An array of name/value pairs that describe details of the error condition.
      * @return a {@link java.util.List<ErrorParameter>}
      */
     @jakarta.annotation.Nullable
@@ -173,7 +173,7 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         return this.parameters;
     }
     /**
-     * Gets the subdomain property value. Name of the subsystem or subdivision of the domain
+     * Gets the subdomain property value. The name for the subdomain where the error occurred.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -205,63 +205,63 @@ public class ErrorDetail implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the category property value. The error&apos;s type, with allowed values APPLICATION, BUSINESS, or REQUEST
+     * Sets the category property value. This field indicates whether the error is an application error, a request error, or a business logic error.
      * @param value Value to set for the category property.
      */
     public void setCategory(@jakarta.annotation.Nullable final String value) {
         this.category = value;
     }
     /**
-     * Sets the domain property value. The domain your service/application is in
+     * Sets the domain property value. The name for the primary domain where the error occurred.
      * @param value Value to set for the domain property.
      */
     public void setDomain(@jakarta.annotation.Nullable final String value) {
         this.domain = value;
     }
     /**
-     * Sets the errorId property value. uniquely identifying the error within its Domain.
+     * Sets the errorId property value. The unique identifier of the error.
      * @param value Value to set for the errorId property.
      */
     public void setErrorId(@jakarta.annotation.Nullable final Long value) {
         this.errorId = value;
     }
     /**
-     * Sets the inputRefIds property value. Identifies specific request elements associated with the error, if any. inputRefId&apos;s response is format specific. For XML, use XPath notation. For JSON, use JSONPath notation.
+     * Sets the inputRefIds property value. An array of one or more request elements most closely associated with the error.
      * @param value Value to set for the inputRefIds property.
      */
     public void setInputRefIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.inputRefIds = value;
     }
     /**
-     * Sets the longMessage property value. An expanded version of message that SHOULD be limited to about 100-200 characters.
+     * Sets the longMessage property value. The long version of the error message.
      * @param value Value to set for the longMessage property.
      */
     public void setLongMessage(@jakarta.annotation.Nullable final String value) {
         this.longMessage = value;
     }
     /**
-     * Sets the message property value. A device agnostic message that is end user and app developer friendly. It should explain what the error or warning is, and how it can be fixed (in a general sense). The value MUST be limited to 50 or fewer characters. If applicable, it must also be localized in the end user&apos;s requested locale. Refer to Section 6, Error Message Content and Localization.
+     * Sets the message property value. The error message, which often contains information on how to correct the problem.
      * @param value Value to set for the message property.
      */
     public void setMessage(@jakarta.annotation.Nullable final String value) {
         this.message = value;
     }
     /**
-     * Sets the outputRefIds property value. Identifies specific response elements associated with the error, if any. Path format is the same as inputRefId.
+     * Sets the outputRefIds property value. An array of one or more response elements most closely associated with the error.
      * @param value Value to set for the outputRefIds property.
      */
     public void setOutputRefIds(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.outputRefIds = value;
     }
     /**
-     * Sets the parameters property value. Used to specify information relevant to the end user/client.
+     * Sets the parameters property value. An array of name/value pairs that describe details of the error condition.
      * @param value Value to set for the parameters property.
      */
     public void setParameters(@jakarta.annotation.Nullable final java.util.List<ErrorParameter> value) {
         this.parameters = value;
     }
     /**
-     * Sets the subdomain property value. Name of the subsystem or subdivision of the domain
+     * Sets the subdomain property value. The name for the subdomain where the error occurred.
      * @param value Value to set for the subdomain property.
      */
     public void setSubdomain(@jakarta.annotation.Nullable final String value) {

@@ -51,11 +51,11 @@ public class PaymentDispute implements AdditionalDataHolder, Parsable {
      */
     private String closedDate;
     /**
-     * This container shows any evidence that has been provided by the seller to contest the payment dispute. Evidence may include shipment tracking information, proof of authentication documentation, image(s) to proof that an item is as described, or financial documentation/invoice.&lt;br&gt;&lt;br&gt;This container is only returned if the seller has provided at least one document used as evidence against the payment dispute.
+     * This array shows details on evidence that has been provided by the seller to contest/address the payment dispute. An evidence file may include shipment tracking information, proof of authentication documentation, image(s) to prove that an item is as described, or financial documentation/invoice.
      */
     private java.util.List<DisputeEvidence> evidence;
     /**
-     * This container is returned if one or more evidence documents are being requested from the seller.
+     * This array is returned if one or more evidence documents are being requested from the seller.
      */
     private java.util.List<EvidenceRequest> evidenceRequests;
     /**
@@ -67,7 +67,7 @@ public class PaymentDispute implements AdditionalDataHolder, Parsable {
      */
     private java.util.List<MonetaryTransaction> monetaryTransactions;
     /**
-     * This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.&lt;br&gt;&lt;br&gt;This field is limited to 1000 characters.
+     * This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.&lt;br&gt;&lt;br&gt;&lt;strong&gt;Max Length&lt;/strong&gt;: 1000 characters.
      */
     private String note;
     /**
@@ -175,7 +175,7 @@ public class PaymentDispute implements AdditionalDataHolder, Parsable {
         return this.closedDate;
     }
     /**
-     * Gets the evidence property value. This container shows any evidence that has been provided by the seller to contest the payment dispute. Evidence may include shipment tracking information, proof of authentication documentation, image(s) to proof that an item is as described, or financial documentation/invoice.&lt;br&gt;&lt;br&gt;This container is only returned if the seller has provided at least one document used as evidence against the payment dispute.
+     * Gets the evidence property value. This array shows details on evidence that has been provided by the seller to contest/address the payment dispute. An evidence file may include shipment tracking information, proof of authentication documentation, image(s) to prove that an item is as described, or financial documentation/invoice.
      * @return a {@link java.util.List<DisputeEvidence>}
      */
     @jakarta.annotation.Nullable
@@ -183,7 +183,7 @@ public class PaymentDispute implements AdditionalDataHolder, Parsable {
         return this.evidence;
     }
     /**
-     * Gets the evidenceRequests property value. This container is returned if one or more evidence documents are being requested from the seller.
+     * Gets the evidenceRequests property value. This array is returned if one or more evidence documents are being requested from the seller.
      * @return a {@link java.util.List<EvidenceRequest>}
      */
     @jakarta.annotation.Nullable
@@ -236,7 +236,7 @@ public class PaymentDispute implements AdditionalDataHolder, Parsable {
         return this.monetaryTransactions;
     }
     /**
-     * Gets the note property value. This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.&lt;br&gt;&lt;br&gt;This field is limited to 1000 characters.
+     * Gets the note property value. This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.&lt;br&gt;&lt;br&gt;&lt;strong&gt;Max Length&lt;/strong&gt;: 1000 characters.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -394,14 +394,14 @@ public class PaymentDispute implements AdditionalDataHolder, Parsable {
         this.closedDate = value;
     }
     /**
-     * Sets the evidence property value. This container shows any evidence that has been provided by the seller to contest the payment dispute. Evidence may include shipment tracking information, proof of authentication documentation, image(s) to proof that an item is as described, or financial documentation/invoice.&lt;br&gt;&lt;br&gt;This container is only returned if the seller has provided at least one document used as evidence against the payment dispute.
+     * Sets the evidence property value. This array shows details on evidence that has been provided by the seller to contest/address the payment dispute. An evidence file may include shipment tracking information, proof of authentication documentation, image(s) to prove that an item is as described, or financial documentation/invoice.
      * @param value Value to set for the evidence property.
      */
     public void setEvidence(@jakarta.annotation.Nullable final java.util.List<DisputeEvidence> value) {
         this.evidence = value;
     }
     /**
-     * Sets the evidenceRequests property value. This container is returned if one or more evidence documents are being requested from the seller.
+     * Sets the evidenceRequests property value. This array is returned if one or more evidence documents are being requested from the seller.
      * @param value Value to set for the evidenceRequests property.
      */
     public void setEvidenceRequests(@jakarta.annotation.Nullable final java.util.List<EvidenceRequest> value) {
@@ -422,7 +422,7 @@ public class PaymentDispute implements AdditionalDataHolder, Parsable {
         this.monetaryTransactions = value;
     }
     /**
-     * Sets the note property value. This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.&lt;br&gt;&lt;br&gt;This field is limited to 1000 characters.
+     * Sets the note property value. This field shows information that the seller provides about the dispute, such as the basis for the dispute, any relevant evidence, tracking numbers, and so forth.&lt;br&gt;&lt;br&gt;&lt;strong&gt;Max Length&lt;/strong&gt;: 1000 characters.
      * @param value Value to set for the note property.
      */
     public void setNote(@jakarta.annotation.Nullable final String value) {

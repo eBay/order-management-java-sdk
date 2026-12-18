@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This is the base type of the issueRefund response payload. As long as the issueRefund method does not trigger an error, a response payload will be returned.
+ * This is the base type of the &lt;strong&gt;issueRefund&lt;/strong&gt; response payload. As long as the issueRefund method does not trigger an error, a response payload will be returned.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class Refund implements AdditionalDataHolder, Parsable {
@@ -31,7 +31,7 @@ public class Refund implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The unique identifier of the order refund. This value is returned unless the refund operation fails (refundStatus value shows FAILED). This identifier can be used to track the status of the refund through a getOrder or getOrders call. For order-level refunds, check the paymentSummary.refunds.refundId field in the getOrder/getOrders response, and for line item level refunds, check the lineItems.refunds.refundId field(s) in the getOrder/getOrders response.
+     * The unique identifier of the order refund. This value is returned unless the refund operation fails (refundStatus value shows FAILED). This identifier can be used to track the status of the refund through a &lt;strong&gt;getOrder&lt;/strong&gt; or &lt;strong&gt;getOrders&lt;/strong&gt; method. For order-level refunds, check the paymentSummary.refunds.refundId field in the getOrder/getOrders response, and for line item level refunds, check the lineItems.refunds.refundId field(s) in the getOrder/getOrders response.
      */
     private String refundId;
     /**
@@ -74,7 +74,7 @@ public class Refund implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the refundId property value. The unique identifier of the order refund. This value is returned unless the refund operation fails (refundStatus value shows FAILED). This identifier can be used to track the status of the refund through a getOrder or getOrders call. For order-level refunds, check the paymentSummary.refunds.refundId field in the getOrder/getOrders response, and for line item level refunds, check the lineItems.refunds.refundId field(s) in the getOrder/getOrders response.
+     * Gets the refundId property value. The unique identifier of the order refund. This value is returned unless the refund operation fails (refundStatus value shows FAILED). This identifier can be used to track the status of the refund through a &lt;strong&gt;getOrder&lt;/strong&gt; or &lt;strong&gt;getOrders&lt;/strong&gt; method. For order-level refunds, check the paymentSummary.refunds.refundId field in the getOrder/getOrders response, and for line item level refunds, check the lineItems.refunds.refundId field(s) in the getOrder/getOrders response.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -107,7 +107,7 @@ public class Refund implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the refundId property value. The unique identifier of the order refund. This value is returned unless the refund operation fails (refundStatus value shows FAILED). This identifier can be used to track the status of the refund through a getOrder or getOrders call. For order-level refunds, check the paymentSummary.refunds.refundId field in the getOrder/getOrders response, and for line item level refunds, check the lineItems.refunds.refundId field(s) in the getOrder/getOrders response.
+     * Sets the refundId property value. The unique identifier of the order refund. This value is returned unless the refund operation fails (refundStatus value shows FAILED). This identifier can be used to track the status of the refund through a &lt;strong&gt;getOrder&lt;/strong&gt; or &lt;strong&gt;getOrders&lt;/strong&gt; method. For order-level refunds, check the paymentSummary.refunds.refundId field in the getOrder/getOrders response, and for line item level refunds, check the lineItems.refunds.refundId field(s) in the getOrder/getOrders response.
      * @param value Value to set for the refundId property.
      */
     public void setRefundId(@jakarta.annotation.Nullable final String value) {

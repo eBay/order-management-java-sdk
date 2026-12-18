@@ -36,15 +36,15 @@ public class FulfillmentStartInstruction implements AdditionalDataHolder, Parsab
      */
     private AppointmentDetails appointment;
     /**
-     * This field is reserved for internal or future use. &lt;!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. --&gt;
+     * This field is reserved for internal or future use.
      */
     private String destinationTimeZone;
     /**
-     * This field is only returned if its value is &lt;code&gt;true&lt;/code&gt; and indicates that the fulfillment will be shipped via eBay&apos;s Global Shipping Program, eBay International Shipping, or the Authenticity Guarantee service program. &lt;br&gt;&lt;br&gt;For more information, see the &lt;a href=&quot;https://www.ebay.com/help/selling/shipping-items/setting-shipping-options/global-shipping-program?id=4646 &quot; target=&quot;_blank&quot;&gt;Global Shipping Program&lt;/a&gt; help topic.
+     * This field is only returned if its value is &lt;code&gt;true&lt;/code&gt; and indicates that the order will be shipped to the buyer by the eBay International Shipping partner, by the Authenticity Guarantee partner, or by the PSA Vault partner.
      */
     private Boolean ebaySupportedFulfillment;
     /**
-     * This container is only returned if the value of &lt;strong&gt;ebaySupportedFulfillment&lt;/strong&gt; field is &lt;code&gt;true&lt;/code&gt;. &lt;br&gt;&lt;br&gt;This is the final destination address for a Global Shipping Program shipment or an eBay International Shipping shipment, which is usually the recipient&apos;s home. Sellers should not ship directly to this address; instead they should ship this package to their international shipping provider&apos;s domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.&lt;br&gt;&lt;br&gt;For more information, see &lt;a href=&quot;/api-docs/user-guides/static/trading-user-guide/global-shipping-addressing.html&quot; target=&quot;_blank&quot;&gt;Addressing Shipments&lt;/a&gt;.&lt;p&gt; &lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; For Authenticity Guarantee program shipment, this is the address of the authenticator&apos;s warehouse. The authenticator is responsible for delivery to the buyer shipping address.&lt;/span&gt;&lt;/p&gt;
+     * This container is only returned if the value of &lt;strong&gt;ebaySupportedFulfillment&lt;/strong&gt; field is &lt;code&gt;true&lt;/code&gt;. &lt;br&gt;&lt;br&gt;This is the final destination address for an eBay International Shipping shipment, which is usually the buyer&apos;s home. Sellers should not ship directly to this address; instead they should ship this package to their international shipping provider&apos;s domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.&lt;p&gt; &lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; For Authenticity Guarantee program shipment, this is the address of the authenticator&apos;s warehouse. The authenticator is responsible for delivery to the buyer&apos;s shipping address.&lt;/span&gt;&lt;/p&gt;
      */
     private Address finalDestinationAddress;
     /**
@@ -60,11 +60,11 @@ public class FulfillmentStartInstruction implements AdditionalDataHolder, Parsab
      */
     private OffsetDateTime minEstimatedDeliveryDate;
     /**
-     * This container is only returned for In-Store Pickup orders, and it indicates the specific merchant&apos;s store where the buyer will pick up the order. The In-Store Pickup feature is supported in the US, Canada, UK, Germany, and Australia marketplaces.
+     * With the deprecation of the &apos;Buy online, pick up in store&apos; (BOPIS) feature, this container is also deprecated and should no longer be returned.
      */
     private PickupStep pickupStep;
     /**
-     * This container consists of shipping information for this fulfillment, including the shipping carrier, the shipping service option, and the shipment destination. This container is not returned if the value of the &lt;strong&gt;fulfillmentInstructionsType&lt;/strong&gt; field is &lt;code&gt;DIGITAL&lt;/code&gt;, or for In-Store Pickup orders. &lt;br&gt;&lt;br&gt; For Click and Collect orders, the shipping destination will be a brick-and-mortar store where the buyer will pick up the order.
+     * This container consists of shipping information for this fulfillment, including the shipping carrier, the shipping service option, and the shipment destination. This container is not returned if the value of the &lt;strong&gt;fulfillmentInstructionsType&lt;/strong&gt; field is &lt;code&gt;DIGITAL&lt;/code&gt; or &lt;code&gt;PREPARE_FOR_PICKUP&lt;/code&gt;.
      */
     private ShippingStep shippingStep;
     /**
@@ -100,7 +100,7 @@ public class FulfillmentStartInstruction implements AdditionalDataHolder, Parsab
         return this.appointment;
     }
     /**
-     * Gets the destinationTimeZone property value. This field is reserved for internal or future use. &lt;!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. --&gt;
+     * Gets the destinationTimeZone property value. This field is reserved for internal or future use.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -108,7 +108,7 @@ public class FulfillmentStartInstruction implements AdditionalDataHolder, Parsab
         return this.destinationTimeZone;
     }
     /**
-     * Gets the ebaySupportedFulfillment property value. This field is only returned if its value is &lt;code&gt;true&lt;/code&gt; and indicates that the fulfillment will be shipped via eBay&apos;s Global Shipping Program, eBay International Shipping, or the Authenticity Guarantee service program. &lt;br&gt;&lt;br&gt;For more information, see the &lt;a href=&quot;https://www.ebay.com/help/selling/shipping-items/setting-shipping-options/global-shipping-program?id=4646 &quot; target=&quot;_blank&quot;&gt;Global Shipping Program&lt;/a&gt; help topic.
+     * Gets the ebaySupportedFulfillment property value. This field is only returned if its value is &lt;code&gt;true&lt;/code&gt; and indicates that the order will be shipped to the buyer by the eBay International Shipping partner, by the Authenticity Guarantee partner, or by the PSA Vault partner.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -134,7 +134,7 @@ public class FulfillmentStartInstruction implements AdditionalDataHolder, Parsab
         return deserializerMap;
     }
     /**
-     * Gets the finalDestinationAddress property value. This container is only returned if the value of &lt;strong&gt;ebaySupportedFulfillment&lt;/strong&gt; field is &lt;code&gt;true&lt;/code&gt;. &lt;br&gt;&lt;br&gt;This is the final destination address for a Global Shipping Program shipment or an eBay International Shipping shipment, which is usually the recipient&apos;s home. Sellers should not ship directly to this address; instead they should ship this package to their international shipping provider&apos;s domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.&lt;br&gt;&lt;br&gt;For more information, see &lt;a href=&quot;/api-docs/user-guides/static/trading-user-guide/global-shipping-addressing.html&quot; target=&quot;_blank&quot;&gt;Addressing Shipments&lt;/a&gt;.&lt;p&gt; &lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; For Authenticity Guarantee program shipment, this is the address of the authenticator&apos;s warehouse. The authenticator is responsible for delivery to the buyer shipping address.&lt;/span&gt;&lt;/p&gt;
+     * Gets the finalDestinationAddress property value. This container is only returned if the value of &lt;strong&gt;ebaySupportedFulfillment&lt;/strong&gt; field is &lt;code&gt;true&lt;/code&gt;. &lt;br&gt;&lt;br&gt;This is the final destination address for an eBay International Shipping shipment, which is usually the buyer&apos;s home. Sellers should not ship directly to this address; instead they should ship this package to their international shipping provider&apos;s domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.&lt;p&gt; &lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; For Authenticity Guarantee program shipment, this is the address of the authenticator&apos;s warehouse. The authenticator is responsible for delivery to the buyer&apos;s shipping address.&lt;/span&gt;&lt;/p&gt;
      * @return a {@link Address}
      */
     @jakarta.annotation.Nullable
@@ -166,7 +166,7 @@ public class FulfillmentStartInstruction implements AdditionalDataHolder, Parsab
         return this.minEstimatedDeliveryDate;
     }
     /**
-     * Gets the pickupStep property value. This container is only returned for In-Store Pickup orders, and it indicates the specific merchant&apos;s store where the buyer will pick up the order. The In-Store Pickup feature is supported in the US, Canada, UK, Germany, and Australia marketplaces.
+     * Gets the pickupStep property value. With the deprecation of the &apos;Buy online, pick up in store&apos; (BOPIS) feature, this container is also deprecated and should no longer be returned.
      * @return a {@link PickupStep}
      */
     @jakarta.annotation.Nullable
@@ -174,7 +174,7 @@ public class FulfillmentStartInstruction implements AdditionalDataHolder, Parsab
         return this.pickupStep;
     }
     /**
-     * Gets the shippingStep property value. This container consists of shipping information for this fulfillment, including the shipping carrier, the shipping service option, and the shipment destination. This container is not returned if the value of the &lt;strong&gt;fulfillmentInstructionsType&lt;/strong&gt; field is &lt;code&gt;DIGITAL&lt;/code&gt;, or for In-Store Pickup orders. &lt;br&gt;&lt;br&gt; For Click and Collect orders, the shipping destination will be a brick-and-mortar store where the buyer will pick up the order.
+     * Gets the shippingStep property value. This container consists of shipping information for this fulfillment, including the shipping carrier, the shipping service option, and the shipment destination. This container is not returned if the value of the &lt;strong&gt;fulfillmentInstructionsType&lt;/strong&gt; field is &lt;code&gt;DIGITAL&lt;/code&gt; or &lt;code&gt;PREPARE_FOR_PICKUP&lt;/code&gt;.
      * @return a {@link ShippingStep}
      */
     @jakarta.annotation.Nullable
@@ -213,21 +213,21 @@ public class FulfillmentStartInstruction implements AdditionalDataHolder, Parsab
         this.appointment = value;
     }
     /**
-     * Sets the destinationTimeZone property value. This field is reserved for internal or future use. &lt;!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. --&gt;
+     * Sets the destinationTimeZone property value. This field is reserved for internal or future use.
      * @param value Value to set for the destinationTimeZone property.
      */
     public void setDestinationTimeZone(@jakarta.annotation.Nullable final String value) {
         this.destinationTimeZone = value;
     }
     /**
-     * Sets the ebaySupportedFulfillment property value. This field is only returned if its value is &lt;code&gt;true&lt;/code&gt; and indicates that the fulfillment will be shipped via eBay&apos;s Global Shipping Program, eBay International Shipping, or the Authenticity Guarantee service program. &lt;br&gt;&lt;br&gt;For more information, see the &lt;a href=&quot;https://www.ebay.com/help/selling/shipping-items/setting-shipping-options/global-shipping-program?id=4646 &quot; target=&quot;_blank&quot;&gt;Global Shipping Program&lt;/a&gt; help topic.
+     * Sets the ebaySupportedFulfillment property value. This field is only returned if its value is &lt;code&gt;true&lt;/code&gt; and indicates that the order will be shipped to the buyer by the eBay International Shipping partner, by the Authenticity Guarantee partner, or by the PSA Vault partner.
      * @param value Value to set for the ebaySupportedFulfillment property.
      */
     public void setEbaySupportedFulfillment(@jakarta.annotation.Nullable final Boolean value) {
         this.ebaySupportedFulfillment = value;
     }
     /**
-     * Sets the finalDestinationAddress property value. This container is only returned if the value of &lt;strong&gt;ebaySupportedFulfillment&lt;/strong&gt; field is &lt;code&gt;true&lt;/code&gt;. &lt;br&gt;&lt;br&gt;This is the final destination address for a Global Shipping Program shipment or an eBay International Shipping shipment, which is usually the recipient&apos;s home. Sellers should not ship directly to this address; instead they should ship this package to their international shipping provider&apos;s domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.&lt;br&gt;&lt;br&gt;For more information, see &lt;a href=&quot;/api-docs/user-guides/static/trading-user-guide/global-shipping-addressing.html&quot; target=&quot;_blank&quot;&gt;Addressing Shipments&lt;/a&gt;.&lt;p&gt; &lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; For Authenticity Guarantee program shipment, this is the address of the authenticator&apos;s warehouse. The authenticator is responsible for delivery to the buyer shipping address.&lt;/span&gt;&lt;/p&gt;
+     * Sets the finalDestinationAddress property value. This container is only returned if the value of &lt;strong&gt;ebaySupportedFulfillment&lt;/strong&gt; field is &lt;code&gt;true&lt;/code&gt;. &lt;br&gt;&lt;br&gt;This is the final destination address for an eBay International Shipping shipment, which is usually the buyer&apos;s home. Sellers should not ship directly to this address; instead they should ship this package to their international shipping provider&apos;s domestic warehouse. The international shipping provider is responsible for delivery to the final destination address.&lt;p&gt; &lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; For Authenticity Guarantee program shipment, this is the address of the authenticator&apos;s warehouse. The authenticator is responsible for delivery to the buyer&apos;s shipping address.&lt;/span&gt;&lt;/p&gt;
      * @param value Value to set for the finalDestinationAddress property.
      */
     public void setFinalDestinationAddress(@jakarta.annotation.Nullable final Address value) {
@@ -255,14 +255,14 @@ public class FulfillmentStartInstruction implements AdditionalDataHolder, Parsab
         this.minEstimatedDeliveryDate = value;
     }
     /**
-     * Sets the pickupStep property value. This container is only returned for In-Store Pickup orders, and it indicates the specific merchant&apos;s store where the buyer will pick up the order. The In-Store Pickup feature is supported in the US, Canada, UK, Germany, and Australia marketplaces.
+     * Sets the pickupStep property value. With the deprecation of the &apos;Buy online, pick up in store&apos; (BOPIS) feature, this container is also deprecated and should no longer be returned.
      * @param value Value to set for the pickupStep property.
      */
     public void setPickupStep(@jakarta.annotation.Nullable final PickupStep value) {
         this.pickupStep = value;
     }
     /**
-     * Sets the shippingStep property value. This container consists of shipping information for this fulfillment, including the shipping carrier, the shipping service option, and the shipment destination. This container is not returned if the value of the &lt;strong&gt;fulfillmentInstructionsType&lt;/strong&gt; field is &lt;code&gt;DIGITAL&lt;/code&gt;, or for In-Store Pickup orders. &lt;br&gt;&lt;br&gt; For Click and Collect orders, the shipping destination will be a brick-and-mortar store where the buyer will pick up the order.
+     * Sets the shippingStep property value. This container consists of shipping information for this fulfillment, including the shipping carrier, the shipping service option, and the shipment destination. This container is not returned if the value of the &lt;strong&gt;fulfillmentInstructionsType&lt;/strong&gt; field is &lt;code&gt;DIGITAL&lt;/code&gt; or &lt;code&gt;PREPARE_FOR_PICKUP&lt;/code&gt;.
      * @param value Value to set for the shippingStep property.
      */
     public void setShippingStep(@jakarta.annotation.Nullable final ShippingStep value) {

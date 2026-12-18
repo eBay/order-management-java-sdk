@@ -44,7 +44,7 @@ public class AppointmentDetails implements AdditionalDataHolder, Parsable {
      */
     private AppointmentStatusEnum appointmentStatus;
     /**
-     * The type of appointment. &lt;code&gt;MACRO&lt;/code&gt; appointments only have a start time (not bounded with end time). &lt;code&gt;TIME_SLOT&lt;/code&gt; appointments have a period (both start time and end time). Required for tire installation.
+     * The type of appointment. &lt;code&gt;MACRO&lt;/code&gt; appointments only have a start time (not bounded with end time). &lt;code&gt;TIME_SLOT&lt;/code&gt; appointments have a period (both start time and end time).
      */
     private AppointmentTypeEnum appointmentType;
     /**
@@ -104,7 +104,7 @@ public class AppointmentDetails implements AdditionalDataHolder, Parsable {
         return this.appointmentStatus;
     }
     /**
-     * Gets the appointmentType property value. The type of appointment. &lt;code&gt;MACRO&lt;/code&gt; appointments only have a start time (not bounded with end time). &lt;code&gt;TIME_SLOT&lt;/code&gt; appointments have a period (both start time and end time). Required for tire installation.
+     * Gets the appointmentType property value. The type of appointment. &lt;code&gt;MACRO&lt;/code&gt; appointments only have a start time (not bounded with end time). &lt;code&gt;TIME_SLOT&lt;/code&gt; appointments have a period (both start time and end time).
      * @return a {@link AppointmentTypeEnum}
      */
     @jakarta.annotation.Nullable
@@ -185,7 +185,7 @@ public class AppointmentDetails implements AdditionalDataHolder, Parsable {
         this.appointmentStatus = value;
     }
     /**
-     * Sets the appointmentType property value. The type of appointment. &lt;code&gt;MACRO&lt;/code&gt; appointments only have a start time (not bounded with end time). &lt;code&gt;TIME_SLOT&lt;/code&gt; appointments have a period (both start time and end time). Required for tire installation.
+     * Sets the appointmentType property value. The type of appointment. &lt;code&gt;MACRO&lt;/code&gt; appointments only have a start time (not bounded with end time). &lt;code&gt;TIME_SLOT&lt;/code&gt; appointments have a period (both start time and end time).
      * @param value Value to set for the appointmentType property.
      */
     public void setAppointmentType(@jakarta.annotation.Nullable final AppointmentTypeEnum value) {

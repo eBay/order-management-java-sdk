@@ -43,7 +43,7 @@ public class Program implements AdditionalDataHolder, Parsable {
      */
     private EbayShipping ebayShipping;
     /**
-     * This field provides information about the eBay vault program that has been selected for an order. This is returned only for those items that are eligible for the eBay Vault Program.
+     * This field provides information about the PSA vault (formerly called eBay Vault) program that has been selected for an order. This is returned only for those items that are eligible for the PSA Vault Program.
      */
     private EbayVaultProgram ebayVault;
     /**
@@ -99,7 +99,7 @@ public class Program implements AdditionalDataHolder, Parsable {
         return this.ebayShipping;
     }
     /**
-     * Gets the ebayVault property value. This field provides information about the eBay vault program that has been selected for an order. This is returned only for those items that are eligible for the eBay Vault Program.
+     * Gets the ebayVault property value. This field provides information about the PSA vault (formerly called eBay Vault) program that has been selected for an order. This is returned only for those items that are eligible for the PSA Vault Program.
      * @return a {@link EbayVaultProgram}
      */
     @jakarta.annotation.Nullable
@@ -170,7 +170,7 @@ public class Program implements AdditionalDataHolder, Parsable {
         this.ebayShipping = value;
     }
     /**
-     * Sets the ebayVault property value. This field provides information about the eBay vault program that has been selected for an order. This is returned only for those items that are eligible for the eBay Vault Program.
+     * Sets the ebayVault property value. This field provides information about the PSA vault (formerly called eBay Vault) program that has been selected for an order. This is returned only for those items that are eligible for the PSA Vault Program.
      * @param value Value to set for the ebayVault property.
      */
     public void setEbayVault(@jakarta.annotation.Nullable final EbayVaultProgram value) {

@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type contains the details for creating an additional shipping fulfillment for an order that is being shipped in multiple packages.
+ * This type contains the details for creating an additional shipping fulfillment for an order that is being shipped in multiple packages. The additional shipping fulfillment is always created as a new fulfillment that coexists with the existing fulfillments for the order.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ShippingTrackingDetails implements AdditionalDataHolder, Parsable {

@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * The base type used by the request payload of the issueRefund method.
+ * The base type used by the request payload of the &lt;strong&gt;issueRefund&lt;/strong&gt; method.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class IssueRefundRequest implements AdditionalDataHolder, Parsable {
@@ -31,7 +31,7 @@ public class IssueRefundRequest implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * This free-text field allows the seller to clarify why the refund is being issued to the buyer. Max Length: 1000
+     * This free-text field allows the seller to clarify why the refund is being issued to the buyer. &lt;br&gt;&lt;br&gt;&lt;strong&gt;Max Length&lt;/strong&gt;: 1000
      */
     private String comment;
     /**
@@ -43,7 +43,7 @@ public class IssueRefundRequest implements AdditionalDataHolder, Parsable {
      */
     private ReasonForRefundEnum reasonForRefund;
     /**
-     * The refundItems array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+     * The &lt;strong&gt;refundItems&lt;/strong&gt; array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the &lt;strong&gt;orderLevelRefundAmount&lt;/strong&gt; container to specify the amount of the refund for the entire order.
      */
     private java.util.List<RefundItem> refundItems;
     /**
@@ -71,7 +71,7 @@ public class IssueRefundRequest implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the comment property value. This free-text field allows the seller to clarify why the refund is being issued to the buyer. Max Length: 1000
+     * Gets the comment property value. This free-text field allows the seller to clarify why the refund is being issued to the buyer. &lt;br&gt;&lt;br&gt;&lt;strong&gt;Max Length&lt;/strong&gt;: 1000
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -108,7 +108,7 @@ public class IssueRefundRequest implements AdditionalDataHolder, Parsable {
         return this.reasonForRefund;
     }
     /**
-     * Gets the refundItems property value. The refundItems array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+     * Gets the refundItems property value. The &lt;strong&gt;refundItems&lt;/strong&gt; array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the &lt;strong&gt;orderLevelRefundAmount&lt;/strong&gt; container to specify the amount of the refund for the entire order.
      * @return a {@link java.util.List<RefundItem>}
      */
     @jakarta.annotation.Nullable
@@ -135,7 +135,7 @@ public class IssueRefundRequest implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the comment property value. This free-text field allows the seller to clarify why the refund is being issued to the buyer. Max Length: 1000
+     * Sets the comment property value. This free-text field allows the seller to clarify why the refund is being issued to the buyer. &lt;br&gt;&lt;br&gt;&lt;strong&gt;Max Length&lt;/strong&gt;: 1000
      * @param value Value to set for the comment property.
      */
     public void setComment(@jakarta.annotation.Nullable final String value) {
@@ -156,7 +156,7 @@ public class IssueRefundRequest implements AdditionalDataHolder, Parsable {
         this.reasonForRefund = value;
     }
     /**
-     * Sets the refundItems property value. The refundItems array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+     * Sets the refundItems property value. The &lt;strong&gt;refundItems&lt;/strong&gt; array is only required if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the &lt;strong&gt;orderLevelRefundAmount&lt;/strong&gt; container to specify the amount of the refund for the entire order.
      * @param value Value to set for the refundItems property.
      */
     public void setRefundItems(@jakarta.annotation.Nullable final java.util.List<RefundItem> value) {

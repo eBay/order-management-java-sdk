@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type contains the specifications for processing the fulfillment of a line item, including the handling window and the delivery window. These fields provide guidance for &lt;i&gt;eBay Guaranteed Delivery&lt;/i&gt; as well as for non-guaranteed delivery.
+ * This type contains the specifications for processing the fulfillment of a line item, including the handling window and the delivery window.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class LineItemFulfillmentInstructions implements AdditionalDataHolder, Parsable {
@@ -32,11 +32,11 @@ public class LineItemFulfillmentInstructions implements AdditionalDataHolder, Pa
      */
     private Map<String, Object> additionalData;
     /**
-     * This field is reserved for internal or future use. &lt;!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. --&gt;
+     * This field is reserved for internal or future use.
      */
     private String destinationTimeZone;
     /**
-     * Although this field is still returned, it can be ignored since eBay Guaranteed Delivery is no longer a supported feature on any marketplace. This field may get removed from the schema in the future.
+     * This field is deprecated along with the eBay Guaranteed Delivery program. If this is still returned, it can be ignored.
      */
     private Boolean guaranteedDelivery;
     /**
@@ -52,7 +52,7 @@ public class LineItemFulfillmentInstructions implements AdditionalDataHolder, Pa
      */
     private OffsetDateTime shipByDate;
     /**
-     * This field is reserved for internal or future use. &lt;!-- Source time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Ship by date is calculated relative to this time zone. --&gt;
+     * This field is reserved for internal or future use.
      */
     private String sourceTimeZone;
     /**
@@ -80,7 +80,7 @@ public class LineItemFulfillmentInstructions implements AdditionalDataHolder, Pa
         return this.additionalData;
     }
     /**
-     * Gets the destinationTimeZone property value. This field is reserved for internal or future use. &lt;!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. --&gt;
+     * Gets the destinationTimeZone property value. This field is reserved for internal or future use.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -103,7 +103,7 @@ public class LineItemFulfillmentInstructions implements AdditionalDataHolder, Pa
         return deserializerMap;
     }
     /**
-     * Gets the guaranteedDelivery property value. Although this field is still returned, it can be ignored since eBay Guaranteed Delivery is no longer a supported feature on any marketplace. This field may get removed from the schema in the future.
+     * Gets the guaranteedDelivery property value. This field is deprecated along with the eBay Guaranteed Delivery program. If this is still returned, it can be ignored.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -135,7 +135,7 @@ public class LineItemFulfillmentInstructions implements AdditionalDataHolder, Pa
         return this.shipByDate;
     }
     /**
-     * Gets the sourceTimeZone property value. This field is reserved for internal or future use. &lt;!-- Source time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Ship by date is calculated relative to this time zone. --&gt;
+     * Gets the sourceTimeZone property value. This field is reserved for internal or future use.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -164,14 +164,14 @@ public class LineItemFulfillmentInstructions implements AdditionalDataHolder, Pa
         this.additionalData = value;
     }
     /**
-     * Sets the destinationTimeZone property value. This field is reserved for internal or future use. &lt;!-- Destination time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Delivery dates are calculated relative to this time zone. --&gt;
+     * Sets the destinationTimeZone property value. This field is reserved for internal or future use.
      * @param value Value to set for the destinationTimeZone property.
      */
     public void setDestinationTimeZone(@jakarta.annotation.Nullable final String value) {
         this.destinationTimeZone = value;
     }
     /**
-     * Sets the guaranteedDelivery property value. Although this field is still returned, it can be ignored since eBay Guaranteed Delivery is no longer a supported feature on any marketplace. This field may get removed from the schema in the future.
+     * Sets the guaranteedDelivery property value. This field is deprecated along with the eBay Guaranteed Delivery program. If this is still returned, it can be ignored.
      * @param value Value to set for the guaranteedDelivery property.
      */
     public void setGuaranteedDelivery(@jakarta.annotation.Nullable final Boolean value) {
@@ -199,7 +199,7 @@ public class LineItemFulfillmentInstructions implements AdditionalDataHolder, Pa
         this.shipByDate = value;
     }
     /**
-     * Sets the sourceTimeZone property value. This field is reserved for internal or future use. &lt;!-- Source time zone. This is time zone id from Olson database. Example: America/Los_Angeles. Ship by date is calculated relative to this time zone. --&gt;
+     * Sets the sourceTimeZone property value. This field is reserved for internal or future use.
      * @param value Value to set for the sourceTimeZone property.
      */
     public void setSourceTimeZone(@jakarta.annotation.Nullable final String value) {

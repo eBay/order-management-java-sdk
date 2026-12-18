@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type contains information about a sales promotion that is applied to a line item.
+ * This type contains information about an seller-created discount that is applied to a line item.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AppliedPromotion implements AdditionalDataHolder, Parsable {
@@ -31,15 +31,15 @@ public class AppliedPromotion implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * A description of the applied sales promotion.
+     * A description of the seller-created discount .
      */
     private String description;
     /**
-     * The monetary amount of the sales promotion.
+     * The monetary amount of the discount that the buyer will receive.
      */
     private Amount discountAmount;
     /**
-     * An eBay-generated unique identifier of the sales promotion.&lt;br&gt;&lt;br&gt; Multiple types of sales promotions are available to eBay Store owners, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Sales promotions can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API&apos;s &lt;strong&gt;createItemPromotion&lt;/strong&gt; method.
+     * An eBay-generated unique identifier of the seller-created discount.&lt;br&gt;&lt;br&gt; Multiple types of discounts are available to eBay sellers, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Discounts can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API&apos;s &lt;strong&gt;createItemPromotion&lt;/strong&gt; method.
      */
     private String promotionId;
     /**
@@ -67,7 +67,7 @@ public class AppliedPromotion implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the description property value. A description of the applied sales promotion.
+     * Gets the description property value. A description of the seller-created discount .
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -75,7 +75,7 @@ public class AppliedPromotion implements AdditionalDataHolder, Parsable {
         return this.description;
     }
     /**
-     * Gets the discountAmount property value. The monetary amount of the sales promotion.
+     * Gets the discountAmount property value. The monetary amount of the discount that the buyer will receive.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -95,7 +95,7 @@ public class AppliedPromotion implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the promotionId property value. An eBay-generated unique identifier of the sales promotion.&lt;br&gt;&lt;br&gt; Multiple types of sales promotions are available to eBay Store owners, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Sales promotions can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API&apos;s &lt;strong&gt;createItemPromotion&lt;/strong&gt; method.
+     * Gets the promotionId property value. An eBay-generated unique identifier of the seller-created discount.&lt;br&gt;&lt;br&gt; Multiple types of discounts are available to eBay sellers, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Discounts can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API&apos;s &lt;strong&gt;createItemPromotion&lt;/strong&gt; method.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -121,21 +121,21 @@ public class AppliedPromotion implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the description property value. A description of the applied sales promotion.
+     * Sets the description property value. A description of the seller-created discount .
      * @param value Value to set for the description property.
      */
     public void setDescription(@jakarta.annotation.Nullable final String value) {
         this.description = value;
     }
     /**
-     * Sets the discountAmount property value. The monetary amount of the sales promotion.
+     * Sets the discountAmount property value. The monetary amount of the discount that the buyer will receive.
      * @param value Value to set for the discountAmount property.
      */
     public void setDiscountAmount(@jakarta.annotation.Nullable final Amount value) {
         this.discountAmount = value;
     }
     /**
-     * Sets the promotionId property value. An eBay-generated unique identifier of the sales promotion.&lt;br&gt;&lt;br&gt; Multiple types of sales promotions are available to eBay Store owners, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Sales promotions can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API&apos;s &lt;strong&gt;createItemPromotion&lt;/strong&gt; method.
+     * Sets the promotionId property value. An eBay-generated unique identifier of the seller-created discount.&lt;br&gt;&lt;br&gt; Multiple types of discounts are available to eBay sellers, including order size/volume discounts, shipping discounts, special coupons, and price markdowns. Discounts can be managed through the Marketing tab of Seller Hub in My eBay or by using the Marketing API&apos;s &lt;strong&gt;createItemPromotion&lt;/strong&gt; method.
      * @param value Value to set for the promotionId property.
      */
     public void setPromotionId(@jakarta.annotation.Nullable final String value) {

@@ -32,7 +32,7 @@ public class Order implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * This container consists of information about the order&apos;s buyer. At this time, only the buyer&apos;s eBay user ID is returned, but it&apos;s possible that more buyer information can be added to this container in the future.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this field. Instead, an immutable user ID will be returned in its place. For more information, please refer to &lt;a href=&quot;/api-docs/static/data-handling-update.html&quot; target=&quot;_blank&quot;&gt;Data Handling Compliance&lt;/a&gt;. &lt;/span&gt;
+     * This container consists of information about the order&apos;s buyer. &lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this container. Instead, an immutable user ID will be returned in its place. For more information, please refer to &lt;a href=&quot;/api-docs/static/data-handling-update.html&quot; target=&quot;_blank&quot;&gt;Data Handling Compliance&lt;/a&gt;. &lt;/span&gt;
      */
     private Buyer buyer;
     /**
@@ -52,11 +52,11 @@ public class Order implements AdditionalDataHolder, Parsable {
      */
     private Boolean ebayCollectAndRemitTax;
     /**
-     * This array contains a list of one or more &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment&quot; target=&quot;_blank&quot;&gt;getShippingFulfillment&lt;/a&gt; call URIs that can be used to retrieve shipping fulfillments that have been set up for the order.
+     * This array contains a list of one or more &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment&quot; target=&quot;_blank&quot;&gt;getShippingFulfillment&lt;/a&gt; call URIs that can be used to retrieve shipping fulfillments that have been set up for the order. An order can have more than one fulfillment, so this array can contain multiple URIs (for example, when additional fulfillments were created with &lt;strong&gt;createAdditionalShippingFulfillment&lt;/strong&gt;).
      */
     private java.util.List<String> fulfillmentHrefs;
     /**
-     * This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer&apos;s and seller&apos;s eBay account preferences, the listing parameters, and the buyer&apos;s checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Although this container is presented as an array, it currently returns only one set of fulfillment specifications. Additional array members will be supported in future functionality.&lt;/span&gt;
+     * This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer&apos;s and seller&apos;s eBay account preferences, the listing parameters, and the buyer&apos;s checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Although this container is presented as an array, it currently returns only one set of fulfillment specifications.&lt;/span&gt;
      */
     private java.util.List<FulfillmentStartInstruction> fulfillmentStartInstructions;
     /**
@@ -88,11 +88,11 @@ public class Order implements AdditionalDataHolder, Parsable {
      */
     private PricingSummary pricingSummary;
     /**
-     * This container is returned for orders that are eligible for eBay&apos;s Authenticity Guarantee service. The seller ships Authenticity Guarantee service items to the authentication partner instead of the buyer. The authenticator address is found in the &lt;code&gt;fulfillmentStartInstructions.shippingStep.shipTo&lt;/code&gt; container. If the item is successfully authenticated, the authenticator will ship the item to the buyer.
+     * This container is returned for orders that are eligible for different eBay programs/features such as Authenticity Guarantee, eBay-managed shipping, PSA Vault, or eBay International Shipping.
      */
     private Program program;
     /**
-     * An eBay-generated identifier that is used to identify and manage orders through the Selling Manager and Selling Manager Pro tools. This order identifier can also be found on the Orders grid page and in the Sales Record pages in Seller Hub. A &lt;strong&gt;salesRecordReference&lt;/strong&gt; number is only generated and returned at the order level, and not at the order line item level.&lt;br&gt;&lt;br&gt; In cases where the seller does not have a Selling Manager or Selling Manager Pro subscription nor access to Seller Hub, this field may not be returned.
+     * This field is deprecated. It was historically used in conjunction with Selling Manager Pro tool, but this tool was replaced with Seller Hub. If this field is returned with an order, it has no practical use and can be ignored.
      */
     private String salesRecordReference;
     /**
@@ -132,7 +132,7 @@ public class Order implements AdditionalDataHolder, Parsable {
         return this.additionalData;
     }
     /**
-     * Gets the buyer property value. This container consists of information about the order&apos;s buyer. At this time, only the buyer&apos;s eBay user ID is returned, but it&apos;s possible that more buyer information can be added to this container in the future.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this field. Instead, an immutable user ID will be returned in its place. For more information, please refer to &lt;a href=&quot;/api-docs/static/data-handling-update.html&quot; target=&quot;_blank&quot;&gt;Data Handling Compliance&lt;/a&gt;. &lt;/span&gt;
+     * Gets the buyer property value. This container consists of information about the order&apos;s buyer. &lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this container. Instead, an immutable user ID will be returned in its place. For more information, please refer to &lt;a href=&quot;/api-docs/static/data-handling-update.html&quot; target=&quot;_blank&quot;&gt;Data Handling Compliance&lt;/a&gt;. &lt;/span&gt;
      * @return a {@link Buyer}
      */
     @jakarta.annotation.Nullable
@@ -200,7 +200,7 @@ public class Order implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the fulfillmentHrefs property value. This array contains a list of one or more &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment&quot; target=&quot;_blank&quot;&gt;getShippingFulfillment&lt;/a&gt; call URIs that can be used to retrieve shipping fulfillments that have been set up for the order.
+     * Gets the fulfillmentHrefs property value. This array contains a list of one or more &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment&quot; target=&quot;_blank&quot;&gt;getShippingFulfillment&lt;/a&gt; call URIs that can be used to retrieve shipping fulfillments that have been set up for the order. An order can have more than one fulfillment, so this array can contain multiple URIs (for example, when additional fulfillments were created with &lt;strong&gt;createAdditionalShippingFulfillment&lt;/strong&gt;).
      * @return a {@link java.util.List<String>}
      */
     @jakarta.annotation.Nullable
@@ -208,7 +208,7 @@ public class Order implements AdditionalDataHolder, Parsable {
         return this.fulfillmentHrefs;
     }
     /**
-     * Gets the fulfillmentStartInstructions property value. This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer&apos;s and seller&apos;s eBay account preferences, the listing parameters, and the buyer&apos;s checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Although this container is presented as an array, it currently returns only one set of fulfillment specifications. Additional array members will be supported in future functionality.&lt;/span&gt;
+     * Gets the fulfillmentStartInstructions property value. This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer&apos;s and seller&apos;s eBay account preferences, the listing parameters, and the buyer&apos;s checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Although this container is presented as an array, it currently returns only one set of fulfillment specifications.&lt;/span&gt;
      * @return a {@link java.util.List<FulfillmentStartInstruction>}
      */
     @jakarta.annotation.Nullable
@@ -272,7 +272,7 @@ public class Order implements AdditionalDataHolder, Parsable {
         return this.pricingSummary;
     }
     /**
-     * Gets the program property value. This container is returned for orders that are eligible for eBay&apos;s Authenticity Guarantee service. The seller ships Authenticity Guarantee service items to the authentication partner instead of the buyer. The authenticator address is found in the &lt;code&gt;fulfillmentStartInstructions.shippingStep.shipTo&lt;/code&gt; container. If the item is successfully authenticated, the authenticator will ship the item to the buyer.
+     * Gets the program property value. This container is returned for orders that are eligible for different eBay programs/features such as Authenticity Guarantee, eBay-managed shipping, PSA Vault, or eBay International Shipping.
      * @return a {@link Program}
      */
     @jakarta.annotation.Nullable
@@ -280,7 +280,7 @@ public class Order implements AdditionalDataHolder, Parsable {
         return this.program;
     }
     /**
-     * Gets the salesRecordReference property value. An eBay-generated identifier that is used to identify and manage orders through the Selling Manager and Selling Manager Pro tools. This order identifier can also be found on the Orders grid page and in the Sales Record pages in Seller Hub. A &lt;strong&gt;salesRecordReference&lt;/strong&gt; number is only generated and returned at the order level, and not at the order line item level.&lt;br&gt;&lt;br&gt; In cases where the seller does not have a Selling Manager or Selling Manager Pro subscription nor access to Seller Hub, this field may not be returned.
+     * Gets the salesRecordReference property value. This field is deprecated. It was historically used in conjunction with Selling Manager Pro tool, but this tool was replaced with Seller Hub. If this field is returned with an order, it has no practical use and can be ignored.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -346,7 +346,7 @@ public class Order implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the buyer property value. This container consists of information about the order&apos;s buyer. At this time, only the buyer&apos;s eBay user ID is returned, but it&apos;s possible that more buyer information can be added to this container in the future.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this field. Instead, an immutable user ID will be returned in its place. For more information, please refer to &lt;a href=&quot;/api-docs/static/data-handling-update.html&quot; target=&quot;_blank&quot;&gt;Data Handling Compliance&lt;/a&gt;. &lt;/span&gt;
+     * Sets the buyer property value. This container consists of information about the order&apos;s buyer. &lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Effective September 26, 2025, select developers will no longer receive username data for U.S. users through this container. Instead, an immutable user ID will be returned in its place. For more information, please refer to &lt;a href=&quot;/api-docs/static/data-handling-update.html&quot; target=&quot;_blank&quot;&gt;Data Handling Compliance&lt;/a&gt;. &lt;/span&gt;
      * @param value Value to set for the buyer property.
      */
     public void setBuyer(@jakarta.annotation.Nullable final Buyer value) {
@@ -381,14 +381,14 @@ public class Order implements AdditionalDataHolder, Parsable {
         this.ebayCollectAndRemitTax = value;
     }
     /**
-     * Sets the fulfillmentHrefs property value. This array contains a list of one or more &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment&quot; target=&quot;_blank&quot;&gt;getShippingFulfillment&lt;/a&gt; call URIs that can be used to retrieve shipping fulfillments that have been set up for the order.
+     * Sets the fulfillmentHrefs property value. This array contains a list of one or more &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillment&quot; target=&quot;_blank&quot;&gt;getShippingFulfillment&lt;/a&gt; call URIs that can be used to retrieve shipping fulfillments that have been set up for the order. An order can have more than one fulfillment, so this array can contain multiple URIs (for example, when additional fulfillments were created with &lt;strong&gt;createAdditionalShippingFulfillment&lt;/strong&gt;).
      * @param value Value to set for the fulfillmentHrefs property.
      */
     public void setFulfillmentHrefs(@jakarta.annotation.Nullable final java.util.List<String> value) {
         this.fulfillmentHrefs = value;
     }
     /**
-     * Sets the fulfillmentStartInstructions property value. This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer&apos;s and seller&apos;s eBay account preferences, the listing parameters, and the buyer&apos;s checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Although this container is presented as an array, it currently returns only one set of fulfillment specifications. Additional array members will be supported in future functionality.&lt;/span&gt;
+     * Sets the fulfillmentStartInstructions property value. This container consists of a set of specifications for fulfilling the order, including the type of fulfillment, shipping carrier and service, shipping address, and estimated delivery window. These instructions are derived from the buyer&apos;s and seller&apos;s eBay account preferences, the listing parameters, and the buyer&apos;s checkout selections. The seller can use them as a starting point for packaging, addressing, and shipping the order.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; Although this container is presented as an array, it currently returns only one set of fulfillment specifications.&lt;/span&gt;
      * @param value Value to set for the fulfillmentStartInstructions property.
      */
     public void setFulfillmentStartInstructions(@jakarta.annotation.Nullable final java.util.List<FulfillmentStartInstruction> value) {
@@ -444,14 +444,14 @@ public class Order implements AdditionalDataHolder, Parsable {
         this.pricingSummary = value;
     }
     /**
-     * Sets the program property value. This container is returned for orders that are eligible for eBay&apos;s Authenticity Guarantee service. The seller ships Authenticity Guarantee service items to the authentication partner instead of the buyer. The authenticator address is found in the &lt;code&gt;fulfillmentStartInstructions.shippingStep.shipTo&lt;/code&gt; container. If the item is successfully authenticated, the authenticator will ship the item to the buyer.
+     * Sets the program property value. This container is returned for orders that are eligible for different eBay programs/features such as Authenticity Guarantee, eBay-managed shipping, PSA Vault, or eBay International Shipping.
      * @param value Value to set for the program property.
      */
     public void setProgram(@jakarta.annotation.Nullable final Program value) {
         this.program = value;
     }
     /**
-     * Sets the salesRecordReference property value. An eBay-generated identifier that is used to identify and manage orders through the Selling Manager and Selling Manager Pro tools. This order identifier can also be found on the Orders grid page and in the Sales Record pages in Seller Hub. A &lt;strong&gt;salesRecordReference&lt;/strong&gt; number is only generated and returned at the order level, and not at the order line item level.&lt;br&gt;&lt;br&gt; In cases where the seller does not have a Selling Manager or Selling Manager Pro subscription nor access to Seller Hub, this field may not be returned.
+     * Sets the salesRecordReference property value. This field is deprecated. It was historically used in conjunction with Selling Manager Pro tool, but this tool was replaced with Seller Hub. If this field is returned with an order, it has no practical use and can be ignored.
      * @param value Value to set for the salesRecordReference property.
      */
     public void setSalesRecordReference(@jakarta.annotation.Nullable final String value) {
