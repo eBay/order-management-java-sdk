@@ -47,7 +47,7 @@ public class DeliveryCost implements AdditionalDataHolder, Parsable {
      */
     private Amount shippingCost;
     /**
-     * This field shows the fee due to eBay&apos;s international shipping provider for a line item that is being shipped through the Global Shipping Program.&lt;br&gt;&lt;br&gt;This container is only returned for line items being shipped internationally through the Global Shipping Program, which is currently only supported in the US and UK marketplaces.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; The value returned for this field will always be &lt;code&gt;0.0&lt;/code&gt; for line items sold in the UK marketplace.&lt;/span&gt;
+     * This field shows the fee due to eBay&apos;s international shipping partner for a line item that is being shipped through the eBay International Shipping (eIS) program.&lt;br&gt;&lt;br&gt;This container is only returned for line items being shipped internationally through the eIS program, which is available for eligible sellers in the US, CA, UK, and DE.
      */
     private Amount shippingIntermediationFee;
     /**
@@ -121,7 +121,7 @@ public class DeliveryCost implements AdditionalDataHolder, Parsable {
         return this.shippingCost;
     }
     /**
-     * Gets the shippingIntermediationFee property value. This field shows the fee due to eBay&apos;s international shipping provider for a line item that is being shipped through the Global Shipping Program.&lt;br&gt;&lt;br&gt;This container is only returned for line items being shipped internationally through the Global Shipping Program, which is currently only supported in the US and UK marketplaces.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; The value returned for this field will always be &lt;code&gt;0.0&lt;/code&gt; for line items sold in the UK marketplace.&lt;/span&gt;
+     * Gets the shippingIntermediationFee property value. This field shows the fee due to eBay&apos;s international shipping partner for a line item that is being shipped through the eBay International Shipping (eIS) program.&lt;br&gt;&lt;br&gt;This container is only returned for line items being shipped internationally through the eIS program, which is available for eligible sellers in the US, CA, UK, and DE.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -177,7 +177,7 @@ public class DeliveryCost implements AdditionalDataHolder, Parsable {
         this.shippingCost = value;
     }
     /**
-     * Sets the shippingIntermediationFee property value. This field shows the fee due to eBay&apos;s international shipping provider for a line item that is being shipped through the Global Shipping Program.&lt;br&gt;&lt;br&gt;This container is only returned for line items being shipped internationally through the Global Shipping Program, which is currently only supported in the US and UK marketplaces.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; The value returned for this field will always be &lt;code&gt;0.0&lt;/code&gt; for line items sold in the UK marketplace.&lt;/span&gt;
+     * Sets the shippingIntermediationFee property value. This field shows the fee due to eBay&apos;s international shipping partner for a line item that is being shipped through the eBay International Shipping (eIS) program.&lt;br&gt;&lt;br&gt;This container is only returned for line items being shipped internationally through the eIS program, which is available for eligible sellers in the US, CA, UK, and DE.
      * @param value Value to set for the shippingIntermediationFee property.
      */
     public void setShippingIntermediationFee(@jakarta.annotation.Nullable final Amount value) {

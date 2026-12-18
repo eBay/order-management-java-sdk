@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type contains the specifications for the entire collection of shipping fulfillments that are associated with the order specified by a &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-shipping_fulfillment-getshippingfulfillments&quot; target=&quot;_blank&quot;&gt;getShippingFulfillments&lt;/a&gt; call. The &lt;strong&gt;fulfillments&lt;/strong&gt; container returns an array of all the fulfillments in the collection.
+ * This type contains the details on all fulfillments associated with the specified order.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ShippingFulfillmentPagedCollection implements AdditionalDataHolder, Parsable {
@@ -31,23 +31,23 @@ public class ShippingFulfillmentPagedCollection implements AdditionalDataHolder,
      */
     private Map<String, Object> additionalData;
     /**
-     * This array contains one or more fulfillments required for the order that was specified in method endpoint.
+     * This array contains one or more fulfillments associated with the order specified in the path parameter. This is the full list of fulfillments for the order, so it contains multiple fulfillment records if the seller has used &lt;strong&gt;createAdditionalShippingFulfillment&lt;/strong&gt; to create additional fulfillments.
      */
     private java.util.List<ShippingFulfillment> fulfillments;
     /**
-     * Maximum number of fulfillments returned per page.
+     * The maximum number of fulfillments that can be returned per page of results.
      */
     private Integer limit;
     /**
-     * URI of the next page of results, if one exists.
+     * The URI of the next page of results, if one exists.
      */
     private String next;
     /**
-     * Number of fulfillments skipped before this page.
+     * The number of fulfillments to skip before rendering this page.
      */
     private Integer offset;
     /**
-     * URI of the previous page of results, if one exists.
+     * The URI of the previous page of results, if one exists.
      */
     private String prev;
     /**
@@ -99,7 +99,7 @@ public class ShippingFulfillmentPagedCollection implements AdditionalDataHolder,
         return deserializerMap;
     }
     /**
-     * Gets the fulfillments property value. This array contains one or more fulfillments required for the order that was specified in method endpoint.
+     * Gets the fulfillments property value. This array contains one or more fulfillments associated with the order specified in the path parameter. This is the full list of fulfillments for the order, so it contains multiple fulfillment records if the seller has used &lt;strong&gt;createAdditionalShippingFulfillment&lt;/strong&gt; to create additional fulfillments.
      * @return a {@link java.util.List<ShippingFulfillment>}
      */
     @jakarta.annotation.Nullable
@@ -107,7 +107,7 @@ public class ShippingFulfillmentPagedCollection implements AdditionalDataHolder,
         return this.fulfillments;
     }
     /**
-     * Gets the limit property value. Maximum number of fulfillments returned per page.
+     * Gets the limit property value. The maximum number of fulfillments that can be returned per page of results.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -115,7 +115,7 @@ public class ShippingFulfillmentPagedCollection implements AdditionalDataHolder,
         return this.limit;
     }
     /**
-     * Gets the next property value. URI of the next page of results, if one exists.
+     * Gets the next property value. The URI of the next page of results, if one exists.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -123,7 +123,7 @@ public class ShippingFulfillmentPagedCollection implements AdditionalDataHolder,
         return this.next;
     }
     /**
-     * Gets the offset property value. Number of fulfillments skipped before this page.
+     * Gets the offset property value. The number of fulfillments to skip before rendering this page.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
@@ -131,7 +131,7 @@ public class ShippingFulfillmentPagedCollection implements AdditionalDataHolder,
         return this.offset;
     }
     /**
-     * Gets the prev property value. URI of the previous page of results, if one exists.
+     * Gets the prev property value. The URI of the previous page of results, if one exists.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -177,35 +177,35 @@ public class ShippingFulfillmentPagedCollection implements AdditionalDataHolder,
         this.additionalData = value;
     }
     /**
-     * Sets the fulfillments property value. This array contains one or more fulfillments required for the order that was specified in method endpoint.
+     * Sets the fulfillments property value. This array contains one or more fulfillments associated with the order specified in the path parameter. This is the full list of fulfillments for the order, so it contains multiple fulfillment records if the seller has used &lt;strong&gt;createAdditionalShippingFulfillment&lt;/strong&gt; to create additional fulfillments.
      * @param value Value to set for the fulfillments property.
      */
     public void setFulfillments(@jakarta.annotation.Nullable final java.util.List<ShippingFulfillment> value) {
         this.fulfillments = value;
     }
     /**
-     * Sets the limit property value. Maximum number of fulfillments returned per page.
+     * Sets the limit property value. The maximum number of fulfillments that can be returned per page of results.
      * @param value Value to set for the limit property.
      */
     public void setLimit(@jakarta.annotation.Nullable final Integer value) {
         this.limit = value;
     }
     /**
-     * Sets the next property value. URI of the next page of results, if one exists.
+     * Sets the next property value. The URI of the next page of results, if one exists.
      * @param value Value to set for the next property.
      */
     public void setNext(@jakarta.annotation.Nullable final String value) {
         this.next = value;
     }
     /**
-     * Sets the offset property value. Number of fulfillments skipped before this page.
+     * Sets the offset property value. The number of fulfillments to skip before rendering this page.
      * @param value Value to set for the offset property.
      */
     public void setOffset(@jakarta.annotation.Nullable final Integer value) {
         this.offset = value;
     }
     /**
-     * Sets the prev property value. URI of the previous page of results, if one exists.
+     * Sets the prev property value. The URI of the previous page of results, if one exists.
      * @param value Value to set for the prev property.
      */
     public void setPrev(@jakarta.annotation.Nullable final String value) {

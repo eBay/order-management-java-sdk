@@ -690,6 +690,20 @@ union ApproveReturnOutput =
   | ReturnNotFoundError
 
 """
+This type indicates that the item is returned because the item arrived later than expected. Displays as **Arrived Late**.
+"""
+type ArrivedLate implements ReturnReason {
+  """
+  A machine-readable reason code: `ARRIVED_LATE`.
+  """
+  code: String!
+  """
+  A human-readable description of the return reason.
+  """
+  displayText: String!
+}
+
+"""
 This input type defines the payload for the **attachReturnShipmentLabel** mutation is used to attach label for the return shipment.
 """
 input AttachReturnShipmentLabelInput {
@@ -1190,6 +1204,11 @@ enum BidStatus {
   """
   WINNING
 }
+
+"""
+Contains string representation of a 64-bit signed integer.
+"""
+scalar BigIntAsString
 
 """
 This type is used to provide a bulk data transfer threshold evaluation for a region, metric type, policy framework, and aggregation window.
@@ -2013,7 +2032,7 @@ This type is used for a successful **buyerNegotiationHistory** query. This type 
 """
 type BuyerNegotiationHistorySuccess {
   """
-  This object returns item-level buckets, with each element representing one negotiated item and its matching negotiations (latest offer per thread). This includes list of negotiation threads associated with the item and the offers exchanged within each negotiation.
+  This object returns item-level buckets, with each element representing one negotiated item and its matching negotiations (latest offer per thread). This includes the list of negotiation threads associated with the item. Each thread returns only its latest offer, not the full history of offers and counter-offers exchanged within the negotiation.
   """
   itemNegotiations: [ItemNegotiation!]!
   """
@@ -5429,7 +5448,7 @@ input CreateListingFulfillmentTermsInput {
   """
   digitalDeliverySupported: Boolean = false
   """
-  This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+  This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
 
   **Default**: false
   """
@@ -5508,6 +5527,13 @@ input CreateListingInput {
   This field allows the user to provide a client-side idempotency key to help avoid duplicate listings when a **createListing** mutation is retried after a system failure. It must be 32 characters long, contain only hexadecimal characters (0–9 and A–F), and be unique for the seller across all eBay marketplaces.
   """
   idempotencyKey: IdempotencyKey!
+  """
+  This boolean indicates whether the listing is tracked by SKU.
+  - If `true`, the SKU is used for inventory tracking and can be used in place of the eBay Item ID in other API calls that support SKU as an input field. The SKU must be unique across active listings and cannot be reused until the existing listing has ended.
+  - If `false`, the listing is tracked by eBay Item ID, even when a SKU is provided. This allows the same SKU to be used for multiple listings.
+  **Default**: true
+  """
+  inventoryTrackingBySku: Boolean = true
   """
   An array of one or more purchasable items. A single-SKU listing will only have one item object, while a multiple-SKU listing will have numerous item objects. Each item object will have price, quantity, and global product identifiers if applicable. Item objects within multiple-SKU listings will show unique traits that differentiate them from the rest of the variations within the listing.
 
@@ -5970,7 +5996,7 @@ input CreateListingPackageWeightInput {
 }
 
 """
-This type is used to provide various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This type also has a **businessPolicyId** field that is used to associate a payment business policy with the listing.
+This type is used to provide various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This type also has a **businessPolicyId** field that is used to associate a payment business policy with the listing.
 """
 input CreateListingPaymentTermsInput {
   """
@@ -5978,7 +6004,9 @@ input CreateListingPaymentTermsInput {
   """
   businessPolicyId: ID
   """
-  This field should be included and set to `true` if the seller wishes to require immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
+  **Deprecated**: Immediate payment is no longer a seller setting, and this field no longer controls payment routing. eBay now determines whether immediate payment is required for each transaction type. For example, standard fixed-price listings and Motors listings with a deposit route buyers directly to checkout, while valid Commit to Buy cases (such as Freight, or Motors listings without a deposit request) continue to route to Commit to Buy. Any value submitted in this field is ignored.
+
+  If this field is submitted, the call still succeeds, and a warning is returned in the **warnings** array with the warning code `LSTNG_IMMEDIATE_PAY_DEPRECATED` and the message "Immediate pay is deprecated. eBay automatically determines whether immediate payment is required, and any provided value is ignored." This field will be retired in a future release and applications should stop sending this field.
 
   **Note**: This field is not applicable if the seller is using business policies.
 
@@ -6653,7 +6681,7 @@ input CreateListingTermsInput {
   """
   mappingReferenceId: String
   """
-  This object is used to provide various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies.
+  This object is used to provide various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies.
   """
   paymentTerms: CreateListingPaymentTermsInput
   """
@@ -8564,7 +8592,10 @@ type EbayLiabilityAccount implements FundAccount {
 }
 
 """
-This type represents a purchase that originated from an eBay Live event (a livestream shopping broadcast). When an item commitment's **purchaseSource** field resolves to this type, it indicates the buyer completed the purchase while watching an eBay Live stream. This is the eBay Live purchase indicator exposed on the commitment graph.
+This type represents a purchase that originated from an eBay Live event (a livestream shopping broadcast).
+When an item commitment's **purchaseSource** field resolves to this type, it indicates the buyer completed
+the purchase while watching an eBay Live stream. This is the eBay Live purchase indicator exposed on the
+commitment graph.
 """
 type EbayLiveSource implements PurchaseSource {
   """
@@ -8595,6 +8626,30 @@ type EbayRevenueAccount implements FundAccount {
   The unique identifier of the account used for fund transfers.
   """
   identifier: ID!
+}
+
+"""
+eBay's own VAT/tax registration reference, shown to the seller when eBay collects and remits tax on their behalf.
+"""
+type EbayTaxReference {
+  """
+  The kind of eBay tax registration identifier. Known values:
+  - ABN: eBay Australia tax number
+  - GST: eBay Jersey tax number
+  - IOSS: EU or UK Import One-Stop Shop number
+  - IRD: eBay New Zealand tax number
+  - OSS: eBay Germany VAT ID used for OSS
+  - SST: eBay Malaysia tax number
+  - DDG: Digital/destination tax reference used for Malaysia, Belarus, or Kazakhstan
+  - VOEC: eBay Norway tax number
+  - VAT: eBay Belarus tax number
+  - VAT_ID: eBay France VAT ID
+  """
+  name: String!
+  """
+  eBay's VAT/tax registration identifier.
+  """
+  value: String!
 }
 
 """
@@ -9152,7 +9207,7 @@ type FulfillmentTerms {
   """
   freeShippingAvailable: Boolean
   """
-  This field can be included and set to `true` if the seller wishes to use eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay UK marketplace. eBay US has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+  This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
   """
   globalShippingSupported: Boolean
   """
@@ -9712,13 +9767,17 @@ type ItemCommitment {
   """
   purchaseQuote: [PurchaseQuote!]
   """
-  The purchase source associated with this item commitment, capturing the event or channel context from which it was purchased. This is the field that exposes the **eBay Live indicator** on the item commitment.
+  The purchase source associated with this item commitment, capturing the event or channel context from
+  which it was purchased. This is the field that exposes the **eBay Live indicator** on the item commitment.
 
-  This field returns `null` when the item commitment did not originate from a recognized special purchase source (for example, a standard Buy It Now or auction purchase, with no live-event context).
+  **Optional**: Returns `null` when the item commitment did not originate from a recognized special purchase
+  source (for example, a standard Buy It Now or auction purchase, with no live-event context).
 
-  When the item commitment originated from an eBay Live event, this field resolves to `EbayLiveSource`, which callers can detect via `__typename` to know the item commitment was placed during an eBay Live stream.
+  When the item commitment originated from an eBay Live event, this field resolves to `EbayLiveSource`,
+  which callers can detect via `__typename` to know the item commitment was placed during an eBay Live stream.
 
-  No additional scope is required to retrieve this field beyond what is already required to retrieve the parent `ItemCommitment`.
+  **OAuth scopes**: No additional scope is required beyond what is already required to retrieve the
+  parent `ItemCommitment`.
   """
   purchaseSource: PurchaseSource
   """
@@ -10676,7 +10735,7 @@ type ItemNegotiation {
   """
   item: Item!
   """
-  This object specifies the list of negotiation threads for the item. Each negotiation exposes the latest offer per thread. Negotiations are ordered by most-recent activity in descending order.
+  This object specifies the list of negotiation threads for the item. Each negotiation exposes only the latest offer per thread (in both `latestOffer` and `offers`); earlier offers in the thread are not returned. Negotiations are ordered by most-recent activity in descending order.
   """
   negotiations: [Negotiation!]!
 }
@@ -11463,11 +11522,11 @@ type ListingIdsExceedMaxError implements SellerListingSearchInputError {
 }
 
 """
-This error type is returned when the number of listing IDs provided for the **sellerListings** query exceeds the maximum allowed limit.
+This error type is returned when more than one listing ID is provided in the **listings** array of the **sellerListings** query. Only one listing ID is allowed per call (**maxAllowed** = 1). The request is rejected before any listing lookup, so no **ListingsSuccess** payload is returned. The error code returned is `LSTNG_LISTING_IDS_TOO_MANY`. To resolve, submit one listing ID per call, or use the **sellerListingSearch** query to retrieve multiple listings.
 """
 type ListingIdsMaxLimitError implements BusinessError {
   """
-  Technical description of the error for developers and debugging purposes.
+  The unique identifier of the error. For this error type, the value is `LSTNG_LISTING_IDS_TOO_MANY`.
   """
   errorCode: String!
   """
@@ -12615,7 +12674,7 @@ type ListingTerms {
   """
   listingFulfillmentTerms: FulfillmentTerms
   """
-  This object provides payment terms for a listing, including immediate payment requirement, accepted offline payment methods, and motor vehicle deposit details.
+  This object provides payment terms for a listing, including accepted offline payment methods and motor vehicle deposit details.
   """
   listingPaymentTerms: PaymentTerms
   """
@@ -12631,7 +12690,7 @@ type ListingTerms {
   """
   lotSize: Int
   """
-  This object provides various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information.
+  This object provides various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information.
   """
   paymentTerms: PaymentTermsPolicy @deprecated(reason: "use listingPaymentTerms")
   """
@@ -13819,11 +13878,15 @@ type Mutation {
     @authorize(scopes: ["https://api.ebay.com/oauth/api_scope/sell.inquiry"])
   """
   This mutation is used to perform a bulk update of price and quantity for multiple fixed price items for a single-SKU or multi-SKU listing. In the output, the operation returns the corresponding item in the successes list for items that were updated and the failure list for items where issues occurred during the update. The operation returns either the updated listing details or error information if the update fails. This field only returns null under exceptional circumstances, such as when an execution error is raised.
+
+  **Note:** This mutation does not currently support listings that were created through the Inventory API. Attempting to perform this operation on an Inventory API-created listing will return the `LSTNG_INVENTORY_LISTINGS_NOT_EDITABLE` error. To revise, relist, or end such listings, continue using the Inventory API (for example, **bulkUpdatePriceQuantity**, Inventory Item, and Offer operations). Note that the Inventory API remains a fully supported path and is not being deprecated with the Trading API.
   """
   bulkUpdateInventory(input: BulkUpdateInventoryInput!): BulkUpdateInventoryOutput
     @authorize(scopes: ["https://api.ebay.com/oauth/api_scope/sell.listing"])
   """
   This mutation creates a new eBay listing with the specified product and terms details. The listing becomes visible to buyers once created, unless a future start time is specified. This field only returns null under exceptional circumstances, such as when an execution error is raised.
+
+  **Note**: The **immediatePay** field in **listingTerms.paymentTerms** is deprecated. If it is submitted, the value is ignored, the call still succeeds, and a deprecation warning (`LSTNG_IMMEDIATE_PAY_DEPRECATED`) is returned in the **warnings** array. See the **immediatePay** field description for details.
   """
   createListing(input: CreateListingInput!): CreateListingOutput
     @authorize(scopes: ["https://api.ebay.com/oauth/api_scope/sell.listing"])
@@ -13841,6 +13904,10 @@ type Mutation {
     @authorize(scopes: ["https://api.ebay.com/oauth/api_scope/sell.listing"])
   """
   This mutation is used to relist an ended eBay listing. Either the listing ID or the SKU value must be specified to identify the listing to be relisted. It is possible to relist a listing without making any changes to the listing at all, but any updates to the listing are allowed if desired. Regardless of whether changes are made or not, the relisted item will be treated as a new listing and will get a new **listingId** value. The new listing will also be subject to any applicable listing-related fees. The operation returns either the details of the newly created listing or error information if the relisting fails. This field only returns null under exceptional circumstances, such as when an execution error is raised.
+
+  **Note:** This mutation does not currently support listings that were created through the Inventory API. Attempting to perform this operation on an Inventory API-created listing will return the `LSTNG_INVENTORY_LISTINGS_NOT_EDITABLE` error. To revise, relist, or end such listings, continue using the Inventory API (for example, **bulkUpdatePriceQuantity**, Inventory Item, and Offer operations). Note that the Inventory API remains a fully supported path and is not being deprecated with the Trading API.
+
+  **Note**: The **immediatePay** field in **listingTerms.paymentTerms** is deprecated. If it is submitted, the value is ignored, the call still succeeds, and a deprecation warning (`LSTNG_IMMEDIATE_PAY_DEPRECATED`) is returned in the **warnings** array. See the **immediatePay** field description for details.
   """
   relistListing(input: RelistListingInput!): RelistListingOutput
     @authorize(scopes: ["https://api.ebay.com/oauth/api_scope/sell.listing"])
@@ -13851,6 +13918,10 @@ type Mutation {
      - With most collection fields (arrays), complete replacement is performed, which means that existing values not included will be removed from the listing. The exceptions to these rules include the **variationDetails**, **items**, and **itemCompatibilities** arrays. More information is provided in the descriptions for those arrays.
      - An individual field should only be provided if the seller wants to modify the setting/value for that field.
      - To remove/disable an optional field/feature, include that field and set it to null or leave empty as appropriate. More information is provided in the descriptions for those optional fields.
+
+  **Note:** This mutation does not currently support listings that were created through the Inventory API. Attempting to perform this operation on an Inventory API-created listing will return the `LSTNG_INVENTORY_LISTINGS_NOT_EDITABLE` error. To revise, relist, or end such listings, continue using the Inventory API (for example, **bulkUpdatePriceQuantity**, Inventory Item, and Offer operations). Note that the Inventory API remains a fully supported path and is not being deprecated with the Trading API.
+
+  **Note**: The **immediatePay** field in **listingTerms.paymentTerms** is deprecated. If it is submitted, the value is ignored, the call still succeeds, and a deprecation warning (`LSTNG_IMMEDIATE_PAY_DEPRECATED`) is returned in the **warnings** array. See the **immediatePay** field description for details.
   """
   updateListing(input: UpdateListingInput!): UpdateListingOutput
     @authorize(scopes: ["https://api.ebay.com/oauth/api_scope/sell.listing"])
@@ -14178,11 +14249,11 @@ type NegotiateOnReturnAction implements ReturnAction {
 }
 
 """
-This type represents the complete negotiation conversation between participants. Each negotiation contains the full, chronological sequence of offers and counter-offers exchanged between buyer and seller.
+This type represents a negotiation conversation between a buyer and a seller for an item or a bundle of items. The offers returned depend on the query used. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, each negotiation thread returns only its latest offer; the full chronological sequence of offers and counter-offers is not returned.
 """
 type Negotiation {
   """
-  This object provides details on the most recent offer.
+  This object provides details on the most recent offer in this negotiation thread. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, this is the offer that reflects the current state of the thread.
   """
   latestOffer: NegotiationOfferDetails!
   """
@@ -14197,7 +14268,9 @@ type Negotiation {
   """
   offerCapabilities: [NegotiationOfferCapabilities!]!
   """
-  The list of all offers exchanged in this negotiation, ordered chronologically from oldest to newest. This field shows the full progression of the negotiation over time.
+  The list of offers returned for this negotiation. For the **sellerNegotiationHistory** and **buyerNegotiationHistory** queries, this list contains only the latest offer in the thread (the same offer returned in `latestOffer`); earlier offers and counter-offers in the thread are not returned.
+
+  **Example**: If a thread consists of a buyer offer, a seller counteroffer, and a second buyer counteroffer, only the second buyer counteroffer is returned.
   """
   offers: [NegotiationOfferDetails!]!
   """
@@ -15502,7 +15575,9 @@ type OrderConfirmed implements Labeled {
 }
 
 """
-The final physical destination of a shipped line item, used by sellers for compliance (e.g. VAT determination, local regulations). Contains only the fields needed to identify the destination jurisdiction.
+The final physical destination of a shipped line item,
+used by sellers for compliance (e.g. VAT determination, local regulations).
+Contains only the fields needed to identify the destination jurisdiction.
 """
 type OrderDestinationAddress {
   """
@@ -16369,7 +16444,8 @@ type OrderLineItem {
   """
   createdAt: DateTime!
   """
-  The final destination address for multi-leg shipments. This field is only populated for multi-leg shipment use cases. Do not use this field to determine privacy or visibility behavior.
+  The final destination address for multi-leg shipments. This field is only populated for multi-leg shipment use cases.
+  Do not use this field to determine privacy or visibility behavior.
   """
   finalDestinationAddress: OrderDestinationAddress
   """
@@ -16417,13 +16493,17 @@ type OrderLineItem {
   """
   purchaseMarketplace: Marketplace!
   """
-  The purchase source associated with this line item, capturing the event or channel context from which it was purchased. This is the field that exposes the **eBay Live indicator** on the order line item.
+  The purchase source associated with this line item, capturing the event or channel context from which
+  it was purchased. This is the field that exposes the **eBay Live indicator** on the order line item.
 
-  This field returns `null` when the line item did not originate from a recognized special purchase source (for example, a standard Buy It Now or auction purchase, with no live-event context).
+  **Optional**: Returns `null` when the line item did not originate from a recognized special purchase
+  source (for example, a standard Buy It Now or auction purchase, with no live-event context).
 
-  When the line item originated from an eBay Live event, this field resolves to `EbayLiveSource`, which callers can detect via `__typename` to know the order was placed during an eBay Live stream.
+  When the line item originated from an eBay Live event, this field resolves to `EbayLiveSource`,
+  which callers can detect via `__typename` to know the order was placed during an eBay Live stream.
 
-  No additional scope is required to retrieve this field beyond what is already required to retrieve the parent `OrderLineItem` (none, when accessed through the public `orderLineItems` query).
+  **OAuth scopes**: No additional scope is required beyond what is already required to retrieve the
+  parent `OrderLineItem` (none, when accessed through the public `orderLineItems` query).
   """
   purchaseSource: PurchaseSource
   """
@@ -17347,6 +17427,12 @@ type OrderTaxes {
   """
   eBayCollectAndRemitTax: Boolean!
   """
+  eBay's own VAT/tax registration reference for this order's jurisdiction, returned only when eBay collects and remits tax
+  on the seller's behalf. This is eBay's tax registration identifier, not the buyer's or seller's own tax ID. Only
+  visible to the seller; always null for buyers.
+  """
+  ebayTaxReference: EbayTaxReference
+  """
   This object shows the buyer's tax address on file with eBay, and can be used by the seller for tax purposes
   """
   taxAddress: PurchaseAddress
@@ -17521,6 +17607,43 @@ type OutOfStockCancellation implements ContractCancellationReason {
 }
 
 """
+A type representing Overall User Feedback Rating Summary for the given feedback type based on the given time duration.
+"""
+type OverallUserFeedbackRatingSummary {
+  """
+  Percentage of positive feedback received out of total positive + negative feedback received, with neutral excluded from the denominator.
+  Formula: positiveFeedbackReceivedCount / (positiveFeedbackReceivedCount + negativeFeedbackReceivedCount) * 100.
+  Supported for all UserFeedbackTimeDuration values: DAYS_7, DAYS_30, DAYS_90, DAYS_180, DAYS_365, and LIFETIME.
+  - Returns null when positiveFeedbackReceivedCount or negativeFeedbackReceivedCount is null, or when both are 0 (user has no positive or negative feedback received).
+  - Returns 0.0 when positiveFeedbackReceivedCount is 0 and negativeFeedbackReceivedCount is greater than 0.
+  - Returns 100.0 when negativeFeedbackReceivedCount is 0 and positiveFeedbackReceivedCount is greater than 0.
+  - The value lies between 0.0 and 100.0, rounded to 1 decimal place. Example: 99.2.
+  """
+  positiveFeedbackReceivedPercentNeutralExcluded: Float
+    @authorize(
+      scopes: [
+        "https://api.ebay.com/oauth/api_scope/commerce.feedback.readonly"
+        "https://api.ebay.com/oauth/api_scope/commerce.feedback"
+      ]
+    )
+  """
+  Score for the given summary type based on the given time duration.
+  Supported for all UserFeedbackTimeDuration values: DAYS_7, DAYS_30, DAYS_90, DAYS_180, DAYS_365, and LIFETIME.
+  - Returns null when no score data is available for the requested time duration
+  - Returns null when there is an internal server error while retrieving the score data for the requested time duration.
+  - Returns 0 when the user exists in the system but their computed score is 0.
+  - The score can be a negative integer value.
+  """
+  score: Long
+    @authorize(
+      scopes: [
+        "https://api.ebay.com/oauth/api_scope/commerce.feedback.readonly"
+        "https://api.ebay.com/oauth/api_scope/commerce.feedback"
+      ]
+    )
+}
+
+"""
 This type is used to override the shipping costs for shipping service options defined in the fulfillment business policy being used for the listing. The shipping costs provided will only affect the listing and will not update the fulfillment business policy.
 """
 type OverrideShippingOptions {
@@ -17549,35 +17672,52 @@ This type represents the physical location where the seller must drop off the pa
 """
 type PackageDropOffPoint implements LogisticsPoint {
   """
-  The full street address of the package drop-off location, including address lines, city, state or province, country, and postal code. This field is returned as `null` if the address is not available.
-
+  The full street address of the package drop-off location, including address lines, city,
+  state or province, country, and postal code.
+  This field is returned as `null` if the address is not available.
   **Note**: The `addressId` sub-field within the returned `PurchaseAddress` object is not accessible in the public API.
   """
   address: PurchaseAddress
   """
-  The user-friendly display name of the package drop-off location. This is the name of the store, post office, or carrier facility where the seller should drop off the package (for example, `USPS Post Office`, `UPS Store`).
+  The user-friendly display name of the package drop-off location.
+  This is the name of the store, post office, or carrier facility where the seller should drop off the package
+  (for example, `USPS Post Office`, `UPS Store`).
   """
   name: String!
   """
-  The functional role of this drop-off point in the logistics flow. For package drop-off locations, the `id` value is `STORE_ADDRESS`, indicating a retail or carrier store address.
+  The functional role of this drop-off point in the logistics flow.
+  For package drop-off locations, the `id` value is `STORE_ADDRESS`, indicating a retail or carrier store address.
   """
   type: DisplayableId!
 }
 
 """
-This type conveys details of a package drop-off logistics step involved in a fulfillment plan. This step is used when the seller is required to physically drop off the package at a designated location such as a post office, retail store, or authorized carrier drop-off point, as part of an intermediated shipping fulfillment. This step appears in both `logisticsPlanSteps` (the intended plan) and `logisticsExecutionSteps` (the actual execution) within the `logistics` field of an order.
+This type conveys details of a package drop-off logistics step involved in a fulfillment plan.
+This step is used when the seller is required to physically drop off the package
+at a designated location such as a post office, retail store, or authorized carrier drop-off point,
+as part of an intermediated shipping fulfillment.
+This step appears in both `logisticsPlanSteps` (the intended plan) and `logisticsExecutionSteps`
+(the actual execution) within the `logistics` field of an order.
 """
 type PackageDropOffStep implements LogisticsStep {
   """
-  This object shows details of the designated package drop-off location, including its user-friendly name, functional type (for example, `STORE_ADDRESS`), and full street address. The returned type implements the `LogisticsPoint` interface and resolves to `PackageDropOffPoint` for package drop-off orders.
+  This object shows details of the designated package drop-off location, including its user-friendly name,
+  functional type (for example, `STORE_ADDRESS`), and full street address.
+  The returned type implements the `LogisticsPoint` interface and resolves to `PackageDropOffPoint`
+  for package drop-off orders.
   """
   dropOffLocation: LogisticsPoint!
   """
-  This object shows the user-friendly description and unique identifier of the party responsible for performing this package drop-off step. For package drop-off orders, the `id` value is `SELLER`, indicating the seller drops off the package. This field is returned as `null` if the handler information is not available.
+  This object shows the user-friendly description and unique identifier of the party responsible
+  for performing this package drop-off step.
+  For package drop-off orders, the `id` value is `SELLER`, indicating the seller drops off the package.
+  This field is returned as `null` if the handler information is not available.
   """
   handler: DisplayableId
   """
-  This object shows the user-friendly description and unique identifier of the drop-off method used in this logistics step. For package drop-off orders, the `id` value is `DROP_OFF` and the `displayName` is `DROP_OFF`.
+  This object shows the user-friendly description and unique identifier of the drop-off method
+  used in this logistics step.
+  For package drop-off orders, the `id` value is `DROP_OFF` and the `displayName` is `DROP_OFF`.
   """
   methodName: DisplayableId!
 }
@@ -18309,9 +18449,7 @@ type PaymentTerms {
   """
   businessPolicy: BusinessPolicy
   """
-  This field is set to `true` if the seller requires immediate payment for fixed price listings and auction listings where the 'Buy it Now' option is used.
-
-  **Default**: false
+  **Deprecated**: Immediate payment is no longer a seller setting, but is determined by eBay based on listing type and purchase scenario. The value in this field should not be considered and is subject to removal at a later date.
   """
   immediatePay: Boolean
   """
@@ -18331,7 +18469,7 @@ type PaymentTerms {
 }
 
 """
-This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including immediate payment requirement, accepted offline payment methods, and motor vehicle deposit details.
+This union type is used by the **PaymentTerms** and **BusinessPolicy** type to display payment terms for a listing, including accepted offline payment methods and motor vehicle deposit details.
 """
 union PaymentTermsPolicy = BusinessPolicy | PaymentTerms
 
@@ -19683,6 +19821,20 @@ type PurchaseAddress {
 }
 
 """
+This type indicates that the buyer is returning the item by exercising their legal right to withdraw from the purchase contract. Displays as **Right of Withdrawal**
+"""
+type PurchaseContractWithdrawal implements ReturnReason {
+  """
+  A machine-readable reason code: `WITHDRAW_FROM_PURCHASE_CONTRACT`.
+  """
+  code: String!
+  """
+  A human-readable description of the return reason.
+  """
+  displayText: String!
+}
+
+"""
 This type is used to indicate that the purchase contract was initiated through an auction listing with a winning bidder.
 """
 type PurchaseFlowAuction implements Labeled {
@@ -20774,9 +20926,12 @@ input PurchaseQuoteTotalsInput {
 }
 
 """
-This interface identifies the originating event or channel through which an item commitment (or order line item) was purchased.
+This interface identifies the originating event or channel through which an item commitment (or order line
+item) was purchased.
 
-The concrete implementing type is available via `__typename` (for example, `EbayLiveSource` for purchases made during an eBay Live event). Additional source types may be added in the future; clients should handle unrecognized `__typename` values gracefully.
+The concrete implementing type is available via `__typename` (for example, `EbayLiveSource` for purchases
+made during an eBay Live event). Additional source types may be added in the future; clients should
+handle unrecognized `__typename` values gracefully.
 """
 interface PurchaseSource {
   """
@@ -20969,6 +21124,8 @@ type Query {
   """
   The **buyerNegotiationHistory** query can be used to retrieve the buyer perspective of the user's negotiation history, such as negotiations for items a buyer is trying to purchase. Upon success, this query returns the **latest offer per negotiation thread**, grouped by item and sorted by most-recent activity in descending order. The **BuyerNegotiationHistoryInput** request object is required. With no **filters** included in this request object, information from the last 90 days will be returned. To further limit the result set, add optional **filters** to the request object.
 
+  **Note**: This query does not return the full history of offers and counter-offers within a negotiation thread. Only the latest offer is returned for each thread (in both `latestOffer` and `offers`).
+
   **Note**: The following default filters will be applied if **filters** are not provided in the **BuyerNegotiationHistoryInput** object:
   - Time window: last `90 days` by most-recent activity (if both **activeAfter** and **activeBefore** are omitted)
   - Status: `ACTIONABLE`
@@ -20984,6 +21141,8 @@ type Query {
     )
   """
   The **sellerNegotiationHistory** query can be used to retrieve the seller perspective of the user's negotiation history, such as negotiations on items a seller has listed. Upon success, this query returns the **latest offer per negotiation thread**, grouped by item and sorted by most-recent activity in descending order. The **SellerNegotiationHistoryInput** request object is required. With no **filters** included in this request object, information from the last 90 days will be returned for the seller. To further limit the result set, add optional **filters** to the request object.
+
+  **Note**: This query does not return the full history of offers and counter-offers within a negotiation thread. Only the latest offer is returned for each thread (in both `latestOffer` and `offers`).
 
   **Note**: The following default filters will be applied if the **SellerNegotiationHistoryInput** object is omitted:
   - Time window: last `90 days` by most-recent activity
@@ -21120,6 +21279,8 @@ type Query {
     @authorize(scopes: ["https://api.ebay.com/oauth/api_scope/sell.return.preference"])
   """
   This query can be used by a seller to retrieve the details of a listing specified by its **listingId** value. The user using the query **must** be the seller associated with the listing.
+
+  **Note**: Only one listing ID may be provided per **sellerListings** call. If more than one listing ID is submitted, a **ListingIdsMaxLimitError** (`LSTNG_LISTING_IDS_TOO_MANY`) is returned. To retrieve multiple listings, use the **sellerListingSearch** query or make multiple **sellerListings** calls.
   """
   sellerListings(input: SellerListingsInput!): SellerListingsOutput
     @authorize(
@@ -22419,7 +22580,7 @@ input RelistListingFulfillmentTermsInput {
   """
   digitalDeliverySupported: Boolean
   """
-  This field can be included if the seller wishes to enable or disable eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+  This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
   """
   globalShippingSupported: Boolean
   """
@@ -22500,6 +22661,13 @@ input RelistListingInput {
   **Note**: The **idempotencyKey** value, if set for the ended listing, does not carry over to the relisted listing. To use this field for the relist request, provide a new value.
   """
   idempotencyKey: IdempotencyKey
+  """
+  This boolean indicates whether the listing is tracked by SKU.
+  - If `true`, the SKU is used for inventory tracking and can be used in place of the eBay Item ID in other API calls that support SKU as an input field. The SKU must be unique across active listings and cannot be reused until the existing listing has ended.
+  - If `false`, the listing is tracked by eBay Item ID, even when a SKU is provided. This allows the same SKU to be used for multiple listings.
+  - If omitted, the inventory tracking setting from the ended listing is preserved.
+  """
+  inventoryTrackingBySku: Boolean
   """
   This object is used to identify the listing to be relisted. The listing can either be identified with the **listingId** or the SKU value if defined in the ended listing.
   """
@@ -22986,7 +23154,7 @@ input RelistListingPackageWeightInput {
 }
 
 """
-This type is used to modify various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing.
+This type is used to modify various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing.
 """
 input RelistListingPaymentTermsInput {
   """
@@ -22994,7 +23162,9 @@ input RelistListingPaymentTermsInput {
   """
   businessPolicyId: ID
   """
-  This field is included to enable or disable the immediate payment requirement for fixed price listings and auction listings where the 'Buy it Now' option is used.
+  **Deprecated**: Immediate payment is no longer a seller setting, and this field no longer controls payment routing. eBay now determines whether immediate payment is required for each transaction type. For example, standard fixed-price listings and Motors listings with a deposit route buyers directly to checkout, while valid Commit to Buy cases (such as Freight, or Motors listings without a deposit request) continue to route to Commit to Buy. Any value submitted in this field is ignored.
+
+  If this field is submitted, the call still succeeds, and a warning is returned in the **warnings** array with the warning code `LSTNG_IMMEDIATE_PAY_DEPRECATED` and the message "Immediate pay is deprecated. eBay automatically determines whether immediate payment is required, and any provided value is ignored." This field will be retired in a future release and applications should stop sending this field.
 
   **Note**: This field is not applicable if the seller is using business policies.
   """
@@ -23684,7 +23854,7 @@ input RelistListingTermsInput {
   """
   mappingReferenceId: String
   """
-  This object is used to modify payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies.
+  This object is used to modify payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies.
   """
   paymentTerms: RelistListingPaymentTermsInput
   """
@@ -23791,6 +23961,14 @@ input RelistListingVariationsInput {
   """
   imagesVaryByTrait: RelistListingVariationImagesVaryByTraitInput
   """
+  This array is used to rename existing variation traits (such as `Size`) in place, without having to delete and recreate the variations or resend the full set of variation traits and values. Each array member identifies an existing trait through the **name** field and provides the new trait name through the **newName** field. For example, a trait named `Size` can be renamed to `EU Size`.
+
+  **Note**: This field cannot be used in the same request as `variationTraits`.
+
+  **Maximum number of trait renames**: 5
+  """
+  variationTraitRenames: [RelistListingVariationTraitRenameInput!]
+  """
   This array provides the names of the varying traits and the available values for each of these traits. For example, one trait might be `Color`, and all of the available colors would be specified in the corresponding **values** array. Another trait might be `Size`, and all of the available sizes would be specified in the corresponding **values** array. If the multiple-SKU listing has two varying traits such as `Color` and `Size`, each variation would have a different combination of each of these traits, such as a `Large, Red` shirt.
 
   The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method of the **Taxonomy API** can be used to retrieve aspects that are optional, recommended or required for a specific category. The  [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method in the **Taxonomy API** works similarly but is processed asynchronously and provides optional, recommended or required aspects every leaf category on an eBay marketplace. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method can be paired up with the **Taxonomy SDK** to help maintain an up-to-date list of aspects for each leaf category.
@@ -23802,6 +23980,26 @@ input RelistListingVariationsInput {
   **Maximum length of each trait name and value**: 65 characters
   """
   variationTraits: [NameValuesPairInput!]
+}
+
+"""
+This type is used to identify an existing variation trait by its name and rename it through the **newName** field.
+"""
+input RelistListingVariationTraitRenameInput {
+  """
+  Existing variation trait name to match on the listing.
+
+  **Maximum length**: 65 characters
+  """
+  name: String!
+  """
+  The new name for the trait. For example, if the existing trait **name** is `Size`, this value could be `EU Size`.
+
+  **Note**: Specify this field to rename the trait. If it is omitted, the trait name is not changed.
+
+  **Maximum length**: 65 characters
+  """
+  newName: String
 }
 
 """
@@ -25468,6 +25666,10 @@ This enumerated type provides values for the reason of a return. Available value
 """
 enum ReturnReasonInput {
   """
+  This enum value indicates that the item is being returned because the item arrived later than expected.
+  """
+  ARRIVED_LATE
+  """
   This enum value indicates that the item is being returned because it is counterfeit.
   """
   COUNTERFEIT
@@ -25515,6 +25717,10 @@ enum ReturnReasonInput {
   This enum value indicates that the customer did not disclose the reason for the return.
   """
   UNDISCLOSED
+  """
+  This enum value indicates that the item is being returned because the buyer is exercising their right of withdrawal.
+  """
+  WITHDRAW_FROM_PURCHASE_CONTRACT
   """
   This enum value indicates that the item is being returned as the wrong item was received instead of the one that was purchased.
   """
@@ -27833,7 +28039,7 @@ input SellerListingsInput {
   """
   This array is used to pass in the unique identifiers of the listings to retrieve.
 
-  **Note**: With the initial release, only one eBay listing may be retrieved with this query.
+  **Note**: Only one listing ID may be provided per **sellerListings** call. If more than one listing ID is submitted, a **ListingIdsMaxLimitError** (`LSTNG_LISTING_IDS_TOO_MANY`) is returned with a `maxAllowed` value of `1`.
   """
   listings: [SellerListingInput!]!
 }
@@ -27975,7 +28181,7 @@ This type is used for a successful **sellerNegotiationHistory** query. This type
 """
 type SellerNegotiationHistorySuccess {
   """
-  This object returns item-level buckets, with each element representing one negotiated item and its matching negotiations (latest offer per thread). This includes list of negotiation threads associated with the item and the offers exchanged within each negotiation.
+  This object returns item-level buckets, with each element representing one negotiated item and its matching negotiations (latest offer per thread). This includes the list of negotiation threads associated with the item. Each thread returns only its latest offer, not the full history of offers and counter-offers exchanged within the negotiation.
   """
   itemNegotiations: [ItemNegotiation!]!
   """
@@ -28347,7 +28553,7 @@ type SellerReturnPreferences {
   This object indicates the seller's automation preferences.
   """
   returnAutomationPreference: ReturnAutomationPreference
-    @authorize(scopes: ["https://api.ebay.com/oauth/api_scope/sell.return"])
+    @authorize(scopes: ["https://api.ebay.com/oauth/api_scope/sell.return.preference"])
   """
   This optional field indicates whether a Return Merchandise Authorization (RMA) number must be included on the return label. It is returned only when the seller's RMA preference applies to the specified marketplace:
   - `true`: The RMA number is required on the return label
@@ -29558,6 +29764,11 @@ type ShippingPackageSpec {
 This type provides details about a planned shipping step prior to execution.
 """
 type ShippingPlan {
+  """
+  This timestamp shows the latest acceptable time by which the seller should ship (hand the package off to the carrier for) this
+  line item. This field is returned if applicable and available.
+  """
+  shipBy: DateTime
   """
   This object is returned if there is a hold on the shipping step, and indicates when the hold is expected to be released
   """
@@ -30877,7 +31088,7 @@ input UpdateListingFulfillmentTermsInput {
   """
   digitalDeliverySupported: Boolean
   """
-  This field can be included if the seller wishes to enable or disable eBay's Global Shipping Program (GSP) to ship items internationally. With GSP, the seller ships the item to eBay's shipping partner, and that shipping partner handles all logistics of the international shipping leg. GSP is only available for listings on the eBay GB (EBAY_GB) marketplace. eBay US (EBAY_US) has a similar program called eBay International Shipping, but there is currently no boolean field associated with this feature.
+  This field is deprecated along with eBay's Global Shipping Program (GSP) and should not be used. The eBay International Shipping (eIS) program has replaced GSP as eBay's intermediated international shipping program. eIS is an account-level setting that is available to eligible sellers on the eBay US, UK, Germany, and Canada marketplaces. If the seller's account is opted into this feature, no boolean flag needs to be set in the listing or in the shipping business policy. eIS will automatically be a shipping option if that seller ships internationally.
   """
   globalShippingSupported: Boolean
   """
@@ -31404,7 +31615,7 @@ input UpdateListingPackageWeightInput {
 }
 
 """
-This type is used to modify various payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing.
+This type is used to modify various payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing.
 """
 input UpdateListingPaymentTermsInput {
   """
@@ -31412,7 +31623,9 @@ input UpdateListingPaymentTermsInput {
   """
   businessPolicyId: ID
   """
-  This field is included to enable or disable the immediate payment requirement for fixed price listings and auction listings where the 'Buy it Now' option is used.
+  **Deprecated**: Immediate payment is no longer a seller setting, and this field no longer controls payment routing. eBay now determines whether immediate payment is required for each transaction type. For example, standard fixed-price listings and Motors listings with a deposit route buyers directly to checkout, while valid Commit to Buy cases (such as Freight, or Motors listings without a deposit request) continue to route to Commit to Buy. Any value submitted in this field is ignored.
+
+  If this field is submitted, the call still succeeds, and a warning is returned in the **warnings** array with the warning code `LSTNG_IMMEDIATE_PAY_DEPRECATED` and the message "Immediate pay is deprecated. eBay automatically determines whether immediate payment is required, and any provided value is ignored." This field will be retired in a future release and applications should stop sending this field.
 
   **Note**: This field is not applicable if the seller is using business policies.
   """
@@ -32071,7 +32284,7 @@ input UpdateListingTermsInput {
   """
   mappingReferenceId: String
   """
-  This object is used to modify payment terms and information for the listing, including immediate payment requirement, offline payment methods, and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies.
+  This object is used to modify payment terms and information for the listing, including offline payment methods and motor vehicle deposit information. This object also has a **businessPolicyId** field that is used to associate a payment business policy with the listing, and that must be used instead of the other fields in this object if the seller's account is opted into business policies. This object is optional for sellers not opted into business policies.
   """
   paymentTerms: UpdateListingPaymentTermsInput
   """
@@ -32177,6 +32390,14 @@ input UpdateListingVariationsInput {
   """
   imagesVaryByTrait: UpdateListingVariationImagesVaryByTraitInput
   """
+  This array is used to rename existing variation traits (such as `Size`) in place, without having to delete and recreate the variations or resend the full set of variation traits and values. Each array member identifies an existing trait through the **name** field and provides the new trait name through the **newName** field. For example, a trait named `Size` can be renamed to `EU Size`.
+
+  **Note**: This field cannot be used in the same request as `variationTraits`.
+
+  **Maximum number of trait renames**: 5
+  """
+  variationTraitRenames: [UpdateListingVariationTraitRenameInput!]
+  """
   This array provides the names of the varying traits and the available values for each of these traits. For example, one trait might be 'Color', and all of the available colors would be specified in the corresponding **values** array. Another trait might be 'Size', and all of the available sizes would be specified in the corresponding **values** array. If the multiple-SKU listing has two varying traits such as 'Color' and 'Size', each variation would have a different combination of each of these traits, such as a 'Large, Red' shirt.
   The [getItemAspectsForCategory](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/getItemAspectsForCategory) method of the **Taxonomy API** can be used to retrieve aspects that are optional, recommended or required for a specific category. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method in the **Taxonomy API** works similarly but is processed asynchronously and provides optional, recommended or required aspects every leaf category on an eBay marketplace. The [fetchItemAspects](https://developer.ebay.com/api-docs/commerce/taxonomy/resources/category_tree/methods/fetchItemAspects) method can be paired up with the **Taxonomy SDK** to help maintain an up-to-date list of aspects for each leaf category.
 
@@ -32187,6 +32408,26 @@ input UpdateListingVariationsInput {
   **Maximum length of each trait name and value**: 65 characters
   """
   variationTraits: [NameValuesPairInput!]
+}
+
+"""
+This type is used to identify an existing variation trait by its name and rename it through the **newName** field.
+"""
+input UpdateListingVariationTraitRenameInput {
+  """
+  Existing variation trait name to match on the listing.
+
+  **Maximum length**: 65 characters
+  """
+  name: String!
+  """
+  The new name for the trait. For example, if the existing trait **name** is `Size`, this value could be `EU Size`.
+
+  **Note**: Specify this field to rename the trait. If it is omitted, the trait name is not changed.
+
+  **Maximum length**: 65 characters
+  """
+  newName: String
 }
 
 """
@@ -32652,6 +32893,10 @@ type User {
       ]
     )
   """
+  This field returns feedback information for the user, such as the overall feedback score and the percentage of positive feedback received.
+  """
+  feedback: UserFeedback
+  """
   This array returns a list of the authenticated user's active memberships across all eBay programs.
 
   **Note**: An empty array will be returned if the user does not have any active membership subscriptions.
@@ -33043,6 +33288,64 @@ type UserCustomListsSuccess {
   The total number of custom Watchlists retrieved. If no specific lists were specified, this returns all custom lists owned by the user.
   """
   totalCount: Int!
+}
+
+"""
+This type is used to return feedback information for a user, such as the overall feedback rating summary for a specified period of time.
+"""
+type UserFeedback {
+  """
+  This field returns the overall feedback rating summary for the user, including the feedback score and the percentage of positive feedback received. The period of time used to calculate the summary is specified in the **userFeedbackTimeDuration** field of the **ratingSummaryInput** input.
+  """
+  overallRatingSummaryDistribution(
+    ratingSummaryInput: UserFeedbackRatingSummaryInput!
+  ): OverallUserFeedbackRatingSummary
+  """
+  This field returns the user that the feedback information belongs to.
+  """
+  user: User!
+}
+
+"""
+This input type is used to specify the period of time used to calculate a user's overall feedback rating summary.
+"""
+input UserFeedbackRatingSummaryInput {
+  """
+  This enumeration value specifies the period of time for which the user's feedback metrics are calculated.
+
+  **Default**: `DAYS_30`
+  """
+  userFeedbackTimeDuration: UserFeedbackTimeDuration! = DAYS_30
+}
+
+"""
+This enumerated type defines the periods of time for which a user's feedback metrics can be calculated.
+"""
+enum UserFeedbackTimeDuration {
+  """
+  This enumeration value indicates that feedback on the user will be gathered for the last 180 days.
+  """
+  DAYS_180
+  """
+  This enumeration value indicates that feedback on the user will be gathered for the last 30 days.
+  """
+  DAYS_30
+  """
+  This enumeration value indicates that feedback on the user will be gathered for the last 365 days.
+  """
+  DAYS_365
+  """
+  This enumeration value indicates that feedback on the user will be gathered for the last 7 days.
+  """
+  DAYS_7
+  """
+  This enumeration value indicates that feedback on the user will be gathered for the last 90 days.
+  """
+  DAYS_90
+  """
+  This enumeration value indicates that feedback on the user will be gathered for the lifetime of the user's account.
+  """
+  LIFETIME
 }
 
 """
@@ -33560,7 +33863,7 @@ type Video {
   """
   The size of the video file in bytes.
   """
-  size: Int!
+  size: BigIntAsString!
   """
   The current status of the video processing.
   """

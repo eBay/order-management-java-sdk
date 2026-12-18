@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used to store the unique identifier of an evidence file. Evidence files are used by seller to contest a payment dispute.
+ * This type is used to store the unique identifier of an evidence file. Evidence files are used by seller to contest or address a payment dispute.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class FileEvidence implements AdditionalDataHolder, Parsable {

@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the orderLevelRefundAmount container to specify the amount of the refund for the entire order.
+ * This type is used if the seller is issuing a refund for one or more individual order line items in a multiple line item order. Otherwise, the seller just uses the &lt;strong&gt;orderLevelRefundAmount&lt;/strong&gt; container to specify the amount of the refund for the entire order.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class RefundItem implements AdditionalDataHolder, Parsable {
@@ -31,7 +31,7 @@ public class RefundItem implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.&lt;br&gt;&lt;br&gt;Either this container or the &lt;strong&gt;lineItemId&lt;/strong&gt; field is needed to identify an individual order line item that will receive a refund. &lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; This container should &lt;strong&gt;only&lt;/strong&gt; be used if a seller is using the&lt;a href=&quot;https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html&quot; target=&quot;_blank&quot;&gt;getOrders&lt;/a&gt; method of the &lt;strong&gt;Trading API&lt;/strong&gt;.&lt;/span&gt;
+     * This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.&lt;br&gt;&lt;br&gt;Either this container or the &lt;strong&gt;lineItemId&lt;/strong&gt; field is needed to identify an individual order line item that will receive a refund. &lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; This container should &lt;strong&gt;only&lt;/strong&gt; be used if a user is still using the legacy &lt;a href=&quot;https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html&quot; target=&quot;_blank&quot;&gt;GetOrders&lt;/a&gt; call of the &lt;strong&gt;Trading API&lt;/strong&gt;.&lt;/span&gt;
      */
     private LegacyReference legacyReference;
     /**
@@ -79,7 +79,7 @@ public class RefundItem implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the legacyReference property value. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.&lt;br&gt;&lt;br&gt;Either this container or the &lt;strong&gt;lineItemId&lt;/strong&gt; field is needed to identify an individual order line item that will receive a refund. &lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; This container should &lt;strong&gt;only&lt;/strong&gt; be used if a seller is using the&lt;a href=&quot;https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html&quot; target=&quot;_blank&quot;&gt;getOrders&lt;/a&gt; method of the &lt;strong&gt;Trading API&lt;/strong&gt;.&lt;/span&gt;
+     * Gets the legacyReference property value. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.&lt;br&gt;&lt;br&gt;Either this container or the &lt;strong&gt;lineItemId&lt;/strong&gt; field is needed to identify an individual order line item that will receive a refund. &lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; This container should &lt;strong&gt;only&lt;/strong&gt; be used if a user is still using the legacy &lt;a href=&quot;https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html&quot; target=&quot;_blank&quot;&gt;GetOrders&lt;/a&gt; call of the &lt;strong&gt;Trading API&lt;/strong&gt;.&lt;/span&gt;
      * @return a {@link LegacyReference}
      */
     @jakarta.annotation.Nullable
@@ -121,7 +121,7 @@ public class RefundItem implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the legacyReference property value. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.&lt;br&gt;&lt;br&gt;Either this container or the &lt;strong&gt;lineItemId&lt;/strong&gt; field is needed to identify an individual order line item that will receive a refund. &lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; This container should &lt;strong&gt;only&lt;/strong&gt; be used if a seller is using the&lt;a href=&quot;https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html&quot; target=&quot;_blank&quot;&gt;getOrders&lt;/a&gt; method of the &lt;strong&gt;Trading API&lt;/strong&gt;.&lt;/span&gt;
+     * Sets the legacyReference property value. This container is needed if the seller is issuing a refund for an individual order line item, and wishes to use an item ID/transaction ID pair to identify the order line item.&lt;br&gt;&lt;br&gt;Either this container or the &lt;strong&gt;lineItemId&lt;/strong&gt; field is needed to identify an individual order line item that will receive a refund. &lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; This container should &lt;strong&gt;only&lt;/strong&gt; be used if a user is still using the legacy &lt;a href=&quot;https://developer.ebay.com/devzone/xml/docs/reference/ebay/getorders.html&quot; target=&quot;_blank&quot;&gt;GetOrders&lt;/a&gt; call of the &lt;strong&gt;Trading API&lt;/strong&gt;.&lt;/span&gt;
      * @param value Value to set for the legacyReference property.
      */
     public void setLegacyReference(@jakarta.annotation.Nullable final LegacyReference value) {

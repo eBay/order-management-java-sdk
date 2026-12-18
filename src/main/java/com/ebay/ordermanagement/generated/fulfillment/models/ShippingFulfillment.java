@@ -23,7 +23,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type contains the complete details of an existing fulfillment for an order.
+ * This type contains the complete details of an existing fulfillment for an order. An order can have multiple fulfillments; each one represents a separately created fulfillment/package.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class ShippingFulfillment implements AdditionalDataHolder, Parsable {
@@ -32,7 +32,7 @@ public class ShippingFulfillment implements AdditionalDataHolder, Parsable {
      */
     private Map<String, Object> additionalData;
     /**
-     * The unique identifier of the fulfillment; for example, &lt;code&gt;9405509699937003457459&lt;/code&gt;. This eBay-generated value is created with a successful &lt;strong&gt;createShippingFulfillment&lt;/strong&gt; call.
+     * The unique identifier of the fulfillment. This eBay-generated value is created with a successful &lt;strong&gt;createShippingFulfillment&lt;/strong&gt; or &lt;strong&gt;createAdditionalShippingFulfillment&lt;/strong&gt; call. An order can have multiple fulfillment IDs, and each fulfillment ID represents a separately created fulfillment/package.
      */
     private String fulfillmentId;
     /**
@@ -90,7 +90,7 @@ public class ShippingFulfillment implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the fulfillmentId property value. The unique identifier of the fulfillment; for example, &lt;code&gt;9405509699937003457459&lt;/code&gt;. This eBay-generated value is created with a successful &lt;strong&gt;createShippingFulfillment&lt;/strong&gt; call.
+     * Gets the fulfillmentId property value. The unique identifier of the fulfillment. This eBay-generated value is created with a successful &lt;strong&gt;createShippingFulfillment&lt;/strong&gt; or &lt;strong&gt;createAdditionalShippingFulfillment&lt;/strong&gt; call. An order can have multiple fulfillment IDs, and each fulfillment ID represents a separately created fulfillment/package.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -150,7 +150,7 @@ public class ShippingFulfillment implements AdditionalDataHolder, Parsable {
         this.additionalData = value;
     }
     /**
-     * Sets the fulfillmentId property value. The unique identifier of the fulfillment; for example, &lt;code&gt;9405509699937003457459&lt;/code&gt;. This eBay-generated value is created with a successful &lt;strong&gt;createShippingFulfillment&lt;/strong&gt; call.
+     * Sets the fulfillmentId property value. The unique identifier of the fulfillment. This eBay-generated value is created with a successful &lt;strong&gt;createShippingFulfillment&lt;/strong&gt; or &lt;strong&gt;createAdditionalShippingFulfillment&lt;/strong&gt; call. An order can have multiple fulfillment IDs, and each fulfillment ID represents a separately created fulfillment/package.
      * @param value Value to set for the fulfillmentId property.
      */
     public void setFulfillmentId(@jakarta.annotation.Nullable final String value) {

@@ -51,8 +51,8 @@ public class IssueRefundRequestBuilder extends BaseRequestBuilder {
         super(requestAdapter, "{+baseurl}/order/{order%2Did}/issue_refund", rawUrl);
     }
     /**
-     * This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level. The refunds issued through this method are processed asynchronously, so the refund will not show as &apos;Refunded&apos; right away. A seller will have to make a subsequent getOrder call to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response.
-     * @param body The base type used by the request payload of the issueRefund method.
+     * This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level. The refunds issued through this method are processed asynchronously, so the refund will not show as &apos;Refunded&apos; right away. A seller will have to make a subsequent &lt;strong&gt;getOrder&lt;/strong&gt; method to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response.
+     * @param body The base type used by the request payload of the &lt;strong&gt;issueRefund&lt;/strong&gt; method.
      * @return a {@link Refund}
      * @throws ErrorResponse When receiving a 400 status code
      * @throws ErrorResponse When receiving a 401 status code
@@ -66,8 +66,8 @@ public class IssueRefundRequestBuilder extends BaseRequestBuilder {
         return post(body, null);
     }
     /**
-     * This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level. The refunds issued through this method are processed asynchronously, so the refund will not show as &apos;Refunded&apos; right away. A seller will have to make a subsequent getOrder call to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response.
-     * @param body The base type used by the request payload of the issueRefund method.
+     * This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level. The refunds issued through this method are processed asynchronously, so the refund will not show as &apos;Refunded&apos; right away. A seller will have to make a subsequent &lt;strong&gt;getOrder&lt;/strong&gt; method to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response.
+     * @param body The base type used by the request payload of the &lt;strong&gt;issueRefund&lt;/strong&gt; method.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link Refund}
      * @throws ErrorResponse When receiving a 400 status code
@@ -91,8 +91,8 @@ public class IssueRefundRequestBuilder extends BaseRequestBuilder {
         return this.requestAdapter.send(requestInfo, errorMapping, Refund::createFromDiscriminatorValue);
     }
     /**
-     * This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level. The refunds issued through this method are processed asynchronously, so the refund will not show as &apos;Refunded&apos; right away. A seller will have to make a subsequent getOrder call to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response.
-     * @param body The base type used by the request payload of the issueRefund method.
+     * This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level. The refunds issued through this method are processed asynchronously, so the refund will not show as &apos;Refunded&apos; right away. A seller will have to make a subsequent &lt;strong&gt;getOrder&lt;/strong&gt; method to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response.
+     * @param body The base type used by the request payload of the &lt;strong&gt;issueRefund&lt;/strong&gt; method.
      * @return a {@link RequestInformation}
      */
     @jakarta.annotation.Nonnull
@@ -100,8 +100,8 @@ public class IssueRefundRequestBuilder extends BaseRequestBuilder {
         return toPostRequestInformation(body, null);
     }
     /**
-     * This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level. The refunds issued through this method are processed asynchronously, so the refund will not show as &apos;Refunded&apos; right away. A seller will have to make a subsequent getOrder call to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response.
-     * @param body The base type used by the request payload of the issueRefund method.
+     * This method allows a seller to issue a full or partial refund to a buyer for an order. Full or partial refunds can be issued at the order level or line item level. The refunds issued through this method are processed asynchronously, so the refund will not show as &apos;Refunded&apos; right away. A seller will have to make a subsequent &lt;strong&gt;getOrder&lt;/strong&gt; method to check the status of the refund. The status of an order refund can be found in the paymentSummary.refunds.refundStatus field of the getOrder response.
+     * @param body The base type used by the request payload of the &lt;strong&gt;issueRefund&lt;/strong&gt; method.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @return a {@link RequestInformation}
      */

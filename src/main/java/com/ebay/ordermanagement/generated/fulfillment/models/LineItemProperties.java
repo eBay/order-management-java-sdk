@@ -35,7 +35,7 @@ public class LineItemProperties implements AdditionalDataHolder, Parsable {
      */
     private Boolean buyerProtection;
     /**
-     * This field is only returned if &lt;code&gt;true&lt;/code&gt; and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount. The Best Offer feature can be set up for any listing type, but if this feature is set up for an auction listing, it will no longer be available once a bid has been placed on the listing.
+     * This field is only returned if &lt;code&gt;true&lt;/code&gt; and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount.
      */
     private Boolean fromBestOffer;
     /**
@@ -87,7 +87,7 @@ public class LineItemProperties implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the fromBestOffer property value. This field is only returned if &lt;code&gt;true&lt;/code&gt; and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount. The Best Offer feature can be set up for any listing type, but if this feature is set up for an auction listing, it will no longer be available once a bid has been placed on the listing.
+     * Gets the fromBestOffer property value. This field is only returned if &lt;code&gt;true&lt;/code&gt; and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount.
      * @return a {@link Boolean}
      */
     @jakarta.annotation.Nullable
@@ -128,7 +128,7 @@ public class LineItemProperties implements AdditionalDataHolder, Parsable {
         this.buyerProtection = value;
     }
     /**
-     * Sets the fromBestOffer property value. This field is only returned if &lt;code&gt;true&lt;/code&gt; and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount. The Best Offer feature can be set up for any listing type, but if this feature is set up for an auction listing, it will no longer be available once a bid has been placed on the listing.
+     * Sets the fromBestOffer property value. This field is only returned if &lt;code&gt;true&lt;/code&gt; and indicates that the purchase occurred by the buyer and seller mutually agreeing on a Best Offer amount.
      * @param value Value to set for the fromBestOffer property.
      */
     public void setFromBestOffer(@jakarta.annotation.Nullable final Boolean value) {
