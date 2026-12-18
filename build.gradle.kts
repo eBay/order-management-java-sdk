@@ -10,7 +10,7 @@ plugins {
 }
 
 group = "com.ebay"
-version = "0.4.0"
+version = "0.4.1"
 
 java {
     toolchain { languageVersion.set(JavaLanguageVersion.of(17)) }
@@ -38,7 +38,7 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
 
     // JSON for DynamicGraphQLClient escape hatch
-    implementation("com.fasterxml.jackson.core:jackson-databind:2.22.4")
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
 
     // Kotlin coroutines for Future integration (matches eBay Android)
     api(platform("org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.11.0"))
@@ -51,8 +51,11 @@ dependencies {
     errorprone("com.uber.nullaway:nullaway:0.12.10")
 
     constraints {
-        errorprone("com.google.guava:guava:33.7.2-jre") {
+        errorprone("com.google.guava:guava:33.8.0-jre") {
             because("Upgrade transitive Guava to address the reported vulnerability")
+        }
+        implementation("io.opentelemetry:opentelemetry-api:1.67.0") {
+            because("Upgrade transitive OpenTelemetry API from Kiota to fix a ReDoS vulnerability")
         }
     }
 
@@ -104,7 +107,7 @@ publishing {
             from(components["java"])
             groupId = "com.ebay"
             artifactId = "order-management-java-sdk"
-            version = "0.4.0"
+            version = "0.4.1"
         }
     }
 }
