@@ -47,7 +47,7 @@ public class CreateShipmentFromQuoteRequest implements AdditionalDataHolder, Par
      */
     private String rateId;
     /**
-     * The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the &lt;strong&gt;shipFrom&lt;/strong&gt; address returned in shipping quote. 
+     * The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the &lt;strong&gt;shipFrom&lt;/strong&gt; address returned in the shipping quote. 
      */
     private Contact returnTo;
     /**
@@ -126,7 +126,7 @@ public class CreateShipmentFromQuoteRequest implements AdditionalDataHolder, Par
         return this.rateId;
     }
     /**
-     * Gets the returnTo property value. The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the &lt;strong&gt;shipFrom&lt;/strong&gt; address returned in shipping quote. 
+     * Gets the returnTo property value. The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the &lt;strong&gt;shipFrom&lt;/strong&gt; address returned in the shipping quote. 
      * @return a {@link Contact}
      */
     @jakarta.annotation.Nullable
@@ -191,7 +191,7 @@ public class CreateShipmentFromQuoteRequest implements AdditionalDataHolder, Par
         this.rateId = value;
     }
     /**
-     * Sets the returnTo property value. The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the &lt;strong&gt;shipFrom&lt;/strong&gt; address returned in shipping quote. 
+     * Sets the returnTo property value. The optional return address and contact details for the shipment. The return address is printed on the shipping label. If not specified, the return address defaults to the &lt;strong&gt;shipFrom&lt;/strong&gt; address returned in the shipping quote. 
      * @param value Value to set for the returnTo property.
      */
     public void setReturnTo(@jakarta.annotation.Nullable final Contact value) {

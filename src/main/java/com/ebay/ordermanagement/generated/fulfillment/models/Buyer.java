@@ -35,7 +35,7 @@ public class Buyer implements AdditionalDataHolder, Parsable {
      */
     private ExtendedContact buyerRegistrationAddress;
     /**
-     * This container consists of address information that can be used by sellers for tax purpose.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.&lt;/span&gt;
+     * This container consists of address information that can be used by sellers for tax purposes.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.&lt;/span&gt;
      */
     private TaxAddress taxAddress;
     /**
@@ -92,7 +92,7 @@ public class Buyer implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the taxAddress property value. This container consists of address information that can be used by sellers for tax purpose.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.&lt;/span&gt;
+     * Gets the taxAddress property value. This container consists of address information that can be used by sellers for tax purposes.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.&lt;/span&gt;
      * @return a {@link TaxAddress}
      */
     @jakarta.annotation.Nullable
@@ -142,7 +142,7 @@ public class Buyer implements AdditionalDataHolder, Parsable {
         this.buyerRegistrationAddress = value;
     }
     /**
-     * Sets the taxAddress property value. This container consists of address information that can be used by sellers for tax purpose.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.&lt;/span&gt;
+     * Sets the taxAddress property value. This container consists of address information that can be used by sellers for tax purposes.&lt;br&gt;&lt;br&gt;&lt;span class=&quot;tablenote&quot;&gt;&lt;strong&gt;Note:&lt;/strong&gt; If an item is shipped to the PSA Vault, the tax address will be the address of the PSA Vault.&lt;/span&gt;
      * @param value Value to set for the taxAddress property.
      */
     public void setTaxAddress(@jakarta.annotation.Nullable final TaxAddress value) {

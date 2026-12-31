@@ -9670,6 +9670,10 @@ type Item {
   """
   itemTerms: ItemTerms
   """
+  The start DateTime and end DateTime of the promotion associated with the item
+  """
+  markdownDiscountDuration: ItemMarkdownDiscountDuration
+  """
   The seller-defined Stock-Keeping Unit (SKU) value that is used to uniquely identify a purchasable item in the listing. This field is mandatory for each variation defined for a multiple-variation listing, but it is optional for a single-SKU listing. If a seller would like the option to perform an action against a single-SKU listing using its SKU value instead of its listing ID, then they must include this value for the item.
   """
   sku: String
@@ -10706,6 +10710,24 @@ type ItemLocation {
   Other regions follow local postal service standards.
   """
   postalCode: String
+}
+
+"""
+The start DateTime and end DateTime of the promotion associated with the item
+"""
+type ItemMarkdownDiscountDuration {
+  """
+  The end DateTime of the markdown promotion, in UTC. The markdown discount ends at this instant, so it is not applied at or after this time.
+  """
+  endsAt: DateTime!
+  """
+  id: A unique id identifying a markdown promotion
+  """
+  id: ID!
+  """
+  The start DateTime of the markdown promotion, in UTC. The markdown discount starts at this instant.
+  """
+  startsAt: DateTime!
 }
 
 """
@@ -12818,6 +12840,12 @@ interface ListingV2 {
   This object is returned if there are unanswered questions for a listing.
   """
   unansweredQuestions: UnansweredQuestions
+  """
+  This boolean indicates whether the listing is tracked by SKU.
+  - If `true`, the SKU is used for inventory tracking and can be used in place of the eBay Item ID in other API calls that support SKU as an input field. The SKU must be unique across active listings and cannot be reused until the existing listing has ended.
+  - If `false`, the listing is tracked by eBay Item ID, even when a SKU is provided. This allows the same SKU to be used for multiple listings.
+  """
+  inventoryTrackingBySku: Boolean
   """
   This object is returned if the listing is on hold, and provides the details on one or more policy violations for which the listing is on hold for.
   """
@@ -16057,6 +16085,13 @@ type OrderInquiryLineItem {
   """
   inquiryLineItemId: ID!
   """
+  The note that the requester provided when the inquiry was created for this line item. This field is returned only if the requester provided a note.
+
+  **Format**: Alphanumeric and special characters allowed
+  **Maximum length**: 4000 characters
+  """
+  inquiryNote: String
+  """
   The unique identifier of the order line item that was purchased.
   """
   orderLineItem: OrderLineItem!
@@ -16448,6 +16483,19 @@ type OrderLineItem {
   Do not use this field to determine privacy or visibility behavior.
   """
   finalDestinationAddress: OrderDestinationAddress
+    @deprecated(reason: "Use finalDestinationLocation")
+  """
+  The final destination location for multi-leg shipments. This object shows the user-friendly name, the functional role (**type**), and the **address** of the location to which the order line item is ultimately delivered.
+
+  Multi-leg shipments are orders in which at least one line item is not shipped directly to the buyer, such as international orders shipped through eBay International Shipping, or orders subject to the Authenticity Guarantee program.
+
+  This field is only populated for multi-leg shipment use cases, and is returned as `null` for all other orders.
+
+  This field replaces the deprecated **finalDestinationAddress** field and returns the same destination information along with additional destination details.
+
+  **Note**: Do not use this field to determine privacy or visibility behavior.
+  """
+  finalDestinationLocation: LogisticsPoint
   """
   The fulfillment execution related to this line item.
   """
@@ -18394,6 +18442,11 @@ This type indicates that the payment process is currently in progress through a 
 """
 type PaymentsInProgress implements Labeled {
   """
+  The date and time when the payment is expected to occur.
+  Returns null if no estimate is available.
+  """
+  expectedAt: DateTime
+  """
   The human-readable label representing this state.
   """
   label: String!
@@ -18403,6 +18456,11 @@ type PaymentsInProgress implements Labeled {
 This type indicates that the payment process has not yet started through a human-readable label.
 """
 type PaymentsNotStarted implements Labeled {
+  """
+  The date and time when the payment is expected to occur.
+  Returns null if no estimate is available.
+  """
+  expectedAt: DateTime
   """
   The human-readable label representing this state.
   """
@@ -27452,6 +27510,15 @@ input SellerActiveListingSearchFilterInput {
   """
   modifiedAtRange: SellerListingDateTimeRangeInput
   """
+  Filter active listings by whether the listing is considered On Hold. When a listing is removed due to
+  a policy or legal violation, the listing is placed into an on-hold state for the duration of the
+  appeals window.
+  - `true` — return only active listings that are currently on hold.
+  - `false` — return only active listings that are not on hold.
+  - `null` / omitted — no hold-status filtering is applied; listings in both states are returned.
+  """
+  onHold: Boolean
+  """
   Filter seller listings by their current listing price.
   Both `minPrice` and `maxPrice` are optional — omitting one creates an open-ended range.
 
@@ -27717,6 +27784,15 @@ input SellerEndedListingSearchFilterInput {
   - If both `startAt` and `endAt` values are omitted, no date-range filtering is applied.
   """
   modifiedAtRange: SellerListingDateTimeRangeInput
+  """
+  Filter ended listings by whether the listing is considered On Hold. When a listing is removed due to
+  a policy or legal violation, the listing is placed into an on-hold state for the duration of the
+  appeals window.
+  - `true` — return only ended listings that are currently on hold.
+  - `false` — return only ended listings that are not on hold.
+  - `null` / omitted — no hold-status filtering is applied; listings in both states are returned.
+  """
+  onHold: Boolean
   """
   Filter seller listings by their primary category ID. When multiple category ids are provided, they are combined using a logical `OR` operation.
 
@@ -28616,6 +28692,15 @@ input SellerScheduledListingSearchFilterInput {
   - If both `startAt` and `endAt` values are omitted, no date range filtering is applied.
   """
   modifiedAtRange: SellerListingDateTimeRangeInput
+  """
+  Filter scheduled listings by whether the listing is considered On Hold. When a listing is removed due to
+  a policy or legal violation, the listing is placed into an on-hold state for the duration of the
+  appeals window.
+  - `true` — return only scheduled listings that are currently on hold.
+  - `false` — return only scheduled listings that are not on hold.
+  - `null` / omitted — no hold-status filtering is applied; listings in both states are returned.
+  """
+  onHold: Boolean
   """
   Filter seller listings by their primary category ID. When multiple category ids are provided, they are combined using a logical `OR` operation.
 
@@ -30146,6 +30231,12 @@ type SingleSkuListing implements ListingV2 {
         "https://api.ebay.com/oauth/api_scope/sell.purchase.quote"
       ]
     )
+  """
+  This boolean indicates whether the listing is tracked by SKU.
+  - If `true`, the SKU is used for inventory tracking and can be used in place of the eBay Item ID in other API calls that support SKU as an input field. The SKU must be unique across active listings and cannot be reused until the existing listing has ended.
+  - If `false`, the listing is tracked by eBay Item ID, even when a SKU is provided. This allows the same SKU to be used for multiple listings.
+  """
+  inventoryTrackingBySku: Boolean
   """
   This object is returned if the listing is on hold, and provides the details on one or more policy violations for which the listing is on hold for.
   """
@@ -33746,6 +33837,12 @@ type VariationListing implements ListingV2 {
         "https://api.ebay.com/oauth/api_scope/sell.purchase.quote"
       ]
     )
+  """
+  This boolean indicates whether the listing is tracked by SKU.
+  - If `true`, the SKU is used for inventory tracking and can be used in place of the eBay Item ID in other API calls that support SKU as an input field. The SKU must be unique across active listings and cannot be reused until the existing listing has ended.
+  - If `false`, the listing is tracked by eBay Item ID, even when a SKU is provided. This allows the same SKU to be used for multiple listings.
+  """
+  inventoryTrackingBySku: Boolean
   """
   This object is returned if the listing is on hold, and provides the details on one or more policy violations for which the listing is on hold for.
   """

@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type is used by base request of the &lt;strong&gt;acceptPaymentDispute&lt;/strong&gt; method.
+ * This type is used by the base request of the &lt;strong&gt;acceptPaymentDispute&lt;/strong&gt; method.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AcceptPaymentDisputeRequest implements AdditionalDataHolder, Parsable {

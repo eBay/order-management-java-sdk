@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type contains information about an seller-created discount that is applied to a line item.
+ * This type contains information about a seller-created discount that is applied to a line item.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class AppliedPromotion implements AdditionalDataHolder, Parsable {

@@ -43,7 +43,7 @@ public class ShippingStep implements AdditionalDataHolder, Parsable {
      */
     private ExtendedContact shipTo;
     /**
-     * This is the unique identifer that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the &lt;strong&gt;fulfillmentStartInstructions.ebaySupportedFulfillment&lt;/strong&gt; field is returned as &lt;code&gt;true&lt;/code&gt;. The international shipping provider uses the &lt;strong&gt;shipToReferenceId&lt;/strong&gt; value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. &lt;br&gt;&lt;br&gt;Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
+     * This is the unique identifier that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the &lt;strong&gt;fulfillmentStartInstructions.ebaySupportedFulfillment&lt;/strong&gt; field is returned as &lt;code&gt;true&lt;/code&gt;. The international shipping provider uses the &lt;strong&gt;shipToReferenceId&lt;/strong&gt; value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. &lt;br&gt;&lt;br&gt;Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
      */
     private String shipToReferenceId;
     /**
@@ -108,7 +108,7 @@ public class ShippingStep implements AdditionalDataHolder, Parsable {
         return this.shipTo;
     }
     /**
-     * Gets the shipToReferenceId property value. This is the unique identifer that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the &lt;strong&gt;fulfillmentStartInstructions.ebaySupportedFulfillment&lt;/strong&gt; field is returned as &lt;code&gt;true&lt;/code&gt;. The international shipping provider uses the &lt;strong&gt;shipToReferenceId&lt;/strong&gt; value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. &lt;br&gt;&lt;br&gt;Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
+     * Gets the shipToReferenceId property value. This is the unique identifier that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the &lt;strong&gt;fulfillmentStartInstructions.ebaySupportedFulfillment&lt;/strong&gt; field is returned as &lt;code&gt;true&lt;/code&gt;. The international shipping provider uses the &lt;strong&gt;shipToReferenceId&lt;/strong&gt; value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. &lt;br&gt;&lt;br&gt;Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -156,7 +156,7 @@ public class ShippingStep implements AdditionalDataHolder, Parsable {
         this.shipTo = value;
     }
     /**
-     * Sets the shipToReferenceId property value. This is the unique identifer that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the &lt;strong&gt;fulfillmentStartInstructions.ebaySupportedFulfillment&lt;/strong&gt; field is returned as &lt;code&gt;true&lt;/code&gt;. The international shipping provider uses the &lt;strong&gt;shipToReferenceId&lt;/strong&gt; value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. &lt;br&gt;&lt;br&gt;Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
+     * Sets the shipToReferenceId property value. This is the unique identifier that may be needed for the shipping label if the order is going through an eBay-intermediated international shipping program. This field is generally returned if the &lt;strong&gt;fulfillmentStartInstructions.ebaySupportedFulfillment&lt;/strong&gt; field is returned as &lt;code&gt;true&lt;/code&gt;. The international shipping provider uses the &lt;strong&gt;shipToReferenceId&lt;/strong&gt; value as the primary reference number to retrieve the relevant details about the buyer, the order, and the fulfillment, so the shipment can be completed. &lt;br&gt;&lt;br&gt;Sellers must include this value on the shipping label immediately above the street address of the international shipping provider.
      * @param value Value to set for the shipToReferenceId property.
      */
     public void setShipToReferenceId(@jakarta.annotation.Nullable final String value) {

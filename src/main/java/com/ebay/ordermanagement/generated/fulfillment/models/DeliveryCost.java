@@ -35,7 +35,7 @@ public class DeliveryCost implements AdditionalDataHolder, Parsable {
      */
     private Amount discountAmount;
     /**
-     * The amount of any handing cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
+     * The amount of any handling cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
      */
     private Amount handlingCost;
     /**
@@ -97,7 +97,7 @@ public class DeliveryCost implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the handlingCost property value. The amount of any handing cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
+     * Gets the handlingCost property value. The amount of any handling cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
      * @return a {@link Amount}
      */
     @jakarta.annotation.Nullable
@@ -156,7 +156,7 @@ public class DeliveryCost implements AdditionalDataHolder, Parsable {
         this.discountAmount = value;
     }
     /**
-     * Sets the handlingCost property value. The amount of any handing cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
+     * Sets the handlingCost property value. The amount of any handling cost that has been applied to the line item. This container is returned only if a handling cost applies to the line item.
      * @param value Value to set for the handlingCost property.
      */
     public void setHandlingCost(@jakarta.annotation.Nullable final Amount value) {

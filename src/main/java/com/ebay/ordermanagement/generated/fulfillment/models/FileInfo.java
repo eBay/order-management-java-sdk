@@ -35,7 +35,7 @@ public class FileInfo implements AdditionalDataHolder, Parsable {
      */
     private String fileId;
     /**
-     * The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG., and maximum file size allowed is 1.5 MB.
+     * The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG, and the maximum file size allowed is 1.5 MB.
      */
     private String fileType;
     /**
@@ -92,7 +92,7 @@ public class FileInfo implements AdditionalDataHolder, Parsable {
         return this.fileId;
     }
     /**
-     * Gets the fileType property value. The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG., and maximum file size allowed is 1.5 MB.
+     * Gets the fileType property value. The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG, and the maximum file size allowed is 1.5 MB.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -142,7 +142,7 @@ public class FileInfo implements AdditionalDataHolder, Parsable {
         this.fileId = value;
     }
     /**
-     * Sets the fileType property value. The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG., and maximum file size allowed is 1.5 MB.
+     * Sets the fileType property value. The type of file uploaded. Supported file extensions are .JPEG, .JPG, and .PNG, and the maximum file size allowed is 1.5 MB.
      * @param value Value to set for the fileType property.
      */
     public void setFileType(@jakarta.annotation.Nullable final String value) {

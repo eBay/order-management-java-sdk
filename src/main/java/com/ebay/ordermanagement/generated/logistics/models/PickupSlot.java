@@ -43,7 +43,7 @@ public class PickupSlot implements AdditionalDataHolder, Parsable {
      */
     private String pickupSlotStartTime;
     /**
-     * The time zone of the pickup location, returned as &lt;a href=&quot;https://www.iana.org/time-zones &quot; target=&quot;_blank&quot;&gt;Time Zone Database&lt;/a&gt; ID (also known as an Olson time zone ID).
+     * The time zone of the pickup location, returned as a &lt;a href=&quot;https://www.iana.org/time-zones &quot; target=&quot;_blank&quot;&gt;Time Zone Database&lt;/a&gt; ID (also known as an Olson time zone ID).
      */
     private String pickupSlotTimeZone;
     /**
@@ -108,7 +108,7 @@ public class PickupSlot implements AdditionalDataHolder, Parsable {
         return this.pickupSlotStartTime;
     }
     /**
-     * Gets the pickupSlotTimeZone property value. The time zone of the pickup location, returned as &lt;a href=&quot;https://www.iana.org/time-zones &quot; target=&quot;_blank&quot;&gt;Time Zone Database&lt;/a&gt; ID (also known as an Olson time zone ID).
+     * Gets the pickupSlotTimeZone property value. The time zone of the pickup location, returned as a &lt;a href=&quot;https://www.iana.org/time-zones &quot; target=&quot;_blank&quot;&gt;Time Zone Database&lt;/a&gt; ID (also known as an Olson time zone ID).
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -156,7 +156,7 @@ public class PickupSlot implements AdditionalDataHolder, Parsable {
         this.pickupSlotStartTime = value;
     }
     /**
-     * Sets the pickupSlotTimeZone property value. The time zone of the pickup location, returned as &lt;a href=&quot;https://www.iana.org/time-zones &quot; target=&quot;_blank&quot;&gt;Time Zone Database&lt;/a&gt; ID (also known as an Olson time zone ID).
+     * Sets the pickupSlotTimeZone property value. The time zone of the pickup location, returned as a &lt;a href=&quot;https://www.iana.org/time-zones &quot; target=&quot;_blank&quot;&gt;Time Zone Database&lt;/a&gt; ID (also known as an Olson time zone ID).
      * @param value Value to set for the pickupSlotTimeZone property.
      */
     public void setPickupSlotTimeZone(@jakarta.annotation.Nullable final String value) {

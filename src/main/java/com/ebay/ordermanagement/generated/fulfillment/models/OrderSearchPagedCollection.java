@@ -22,7 +22,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 /**
- * This type contains the specifications for the collection of orders that match the search or filter criteria of a &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders&quot; target=&quot;_blank&quot;&gt;getOrders&lt;/a&gt; method. The collection is grouped into a result set, and based on the query parameters that are set (including the &lt;strong&gt;limit&lt;/strong&gt; and &lt;strong&gt;offset&lt;/strong&gt; parameters), the result set may included multiple pages, but only one page of the result set can be viewed at a time.
+ * This type contains the specifications for the collection of orders that match the search or filter criteria of a &lt;a href=&quot;/develop/api/sell/fulfillment_api#sell-fulfillment_api-order-getorders&quot; target=&quot;_blank&quot;&gt;getOrders&lt;/a&gt; method. The collection is grouped into a result set, and based on the query parameters that are set (including the &lt;strong&gt;limit&lt;/strong&gt; and &lt;strong&gt;offset&lt;/strong&gt; parameters), the result set may include multiple pages, but only one page of the result set can be viewed at a time.
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class OrderSearchPagedCollection implements AdditionalDataHolder, Parsable {
@@ -47,7 +47,7 @@ public class OrderSearchPagedCollection implements AdditionalDataHolder, Parsabl
      */
     private Integer offset;
     /**
-     * This array contains one or more orders that are part of the current result set, that is controlled by the input criteria. The details of each order include information about the buyer, order history, shipping fulfillments, line items, costs, payments, and order fulfillment status. &lt;br&gt;&lt;br&gt;By default, orders are returned according to creation date (oldest to newest), but the order will vary according to any filter that is set in request.
+     * This array contains one or more orders that are part of the current result set, that is controlled by the input criteria. The details of each order include information about the buyer, order history, shipping fulfillments, line items, costs, payments, and order fulfillment status. &lt;br&gt;&lt;br&gt;By default, orders are returned according to creation date (oldest to newest), but the order will vary according to any filter that is set in the request.
      */
     private java.util.List<Order> orders;
     /**
@@ -136,7 +136,7 @@ public class OrderSearchPagedCollection implements AdditionalDataHolder, Parsabl
         return this.offset;
     }
     /**
-     * Gets the orders property value. This array contains one or more orders that are part of the current result set, that is controlled by the input criteria. The details of each order include information about the buyer, order history, shipping fulfillments, line items, costs, payments, and order fulfillment status. &lt;br&gt;&lt;br&gt;By default, orders are returned according to creation date (oldest to newest), but the order will vary according to any filter that is set in request.
+     * Gets the orders property value. This array contains one or more orders that are part of the current result set, that is controlled by the input criteria. The details of each order include information about the buyer, order history, shipping fulfillments, line items, costs, payments, and order fulfillment status. &lt;br&gt;&lt;br&gt;By default, orders are returned according to creation date (oldest to newest), but the order will vary according to any filter that is set in the request.
      * @return a {@link java.util.List<Order>}
      */
     @jakarta.annotation.Nullable
@@ -219,7 +219,7 @@ public class OrderSearchPagedCollection implements AdditionalDataHolder, Parsabl
         this.offset = value;
     }
     /**
-     * Sets the orders property value. This array contains one or more orders that are part of the current result set, that is controlled by the input criteria. The details of each order include information about the buyer, order history, shipping fulfillments, line items, costs, payments, and order fulfillment status. &lt;br&gt;&lt;br&gt;By default, orders are returned according to creation date (oldest to newest), but the order will vary according to any filter that is set in request.
+     * Sets the orders property value. This array contains one or more orders that are part of the current result set, that is controlled by the input criteria. The details of each order include information about the buyer, order history, shipping fulfillments, line items, costs, payments, and order fulfillment status. &lt;br&gt;&lt;br&gt;By default, orders are returned according to creation date (oldest to newest), but the order will vary according to any filter that is set in the request.
      * @param value Value to set for the orders property.
      */
     public void setOrders(@jakarta.annotation.Nullable final java.util.List<Order> value) {
