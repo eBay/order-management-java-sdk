@@ -35,7 +35,7 @@ public class ReturnAddress implements AdditionalDataHolder, Parsable {
      */
     private String addressLine1;
     /**
-     * The second line of the street address. This line is not always necessarily, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
+     * The second line of the street address. This line is not always necessary, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
      */
     private String addressLine2;
     /**
@@ -51,7 +51,7 @@ public class ReturnAddress implements AdditionalDataHolder, Parsable {
      */
     private String county;
     /**
-     * The full name of return address owner.
+     * The full name of the return address owner.
      */
     private String fullName;
     /**
@@ -99,7 +99,7 @@ public class ReturnAddress implements AdditionalDataHolder, Parsable {
         return this.addressLine1;
     }
     /**
-     * Gets the addressLine2 property value. The second line of the street address. This line is not always necessarily, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
+     * Gets the addressLine2 property value. The second line of the street address. This line is not always necessary, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -149,7 +149,7 @@ public class ReturnAddress implements AdditionalDataHolder, Parsable {
         return deserializerMap;
     }
     /**
-     * Gets the fullName property value. The full name of return address owner.
+     * Gets the fullName property value. The full name of the return address owner.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -212,7 +212,7 @@ public class ReturnAddress implements AdditionalDataHolder, Parsable {
         this.addressLine1 = value;
     }
     /**
-     * Sets the addressLine2 property value. The second line of the street address. This line is not always necessarily, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
+     * Sets the addressLine2 property value. The second line of the street address. This line is not always necessary, but is often used for apartment number or suite number, or other relevant information that can not fit on the first line.
      * @param value Value to set for the addressLine2 property.
      */
     public void setAddressLine2(@jakarta.annotation.Nullable final String value) {
@@ -240,7 +240,7 @@ public class ReturnAddress implements AdditionalDataHolder, Parsable {
         this.county = value;
     }
     /**
-     * Sets the fullName property value. The full name of return address owner.
+     * Sets the fullName property value. The full name of the return address owner.
      * @param value Value to set for the fullName property.
      */
     public void setFullName(@jakarta.annotation.Nullable final String value) {

@@ -60,7 +60,7 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
      */
     private java.util.List<String> outputRefIds;
     /**
-     * An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      */
     private java.util.List<ErrorParameter> parameters;
     /**
@@ -175,7 +175,7 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
         return this.outputRefIds;
     }
     /**
-     * Gets the parameters property value. An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * Gets the parameters property value. An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      * @return a {@link java.util.List<ErrorParameter>}
      */
     @jakarta.annotation.Nullable
@@ -264,7 +264,7 @@ public class Error extends ApiException implements AdditionalDataHolder, Parsabl
         this.outputRefIds = value;
     }
     /**
-     * Sets the parameters property value. An array of name/value pairs that describe details the error condition. These are useful when multiple errors are returned.
+     * Sets the parameters property value. An array of name/value pairs that describe details of the error condition. These are useful when multiple errors are returned.
      * @param value Value to set for the parameters property.
      */
     public void setParameters(@jakarta.annotation.Nullable final java.util.List<ErrorParameter> value) {

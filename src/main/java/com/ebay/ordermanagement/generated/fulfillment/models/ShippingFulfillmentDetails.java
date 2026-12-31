@@ -32,7 +32,7 @@ public class ShippingFulfillmentDetails implements AdditionalDataHolder, Parsabl
      */
     private Map<String, Object> additionalData;
     /**
-     * This array contains a list of or more line items and the quantity that will be shipped in the same package.
+     * This array contains a list of one or more line items and the quantity that will be shipped in the same package.
      */
     private java.util.List<LineItemReference> lineItems;
     /**
@@ -85,7 +85,7 @@ public class ShippingFulfillmentDetails implements AdditionalDataHolder, Parsabl
         return deserializerMap;
     }
     /**
-     * Gets the lineItems property value. This array contains a list of or more line items and the quantity that will be shipped in the same package.
+     * Gets the lineItems property value. This array contains a list of one or more line items and the quantity that will be shipped in the same package.
      * @return a {@link java.util.List<LineItemReference>}
      */
     @jakarta.annotation.Nullable
@@ -136,7 +136,7 @@ public class ShippingFulfillmentDetails implements AdditionalDataHolder, Parsabl
         this.additionalData = value;
     }
     /**
-     * Sets the lineItems property value. This array contains a list of or more line items and the quantity that will be shipped in the same package.
+     * Sets the lineItems property value. This array contains a list of one or more line items and the quantity that will be shipped in the same package.
      * @param value Value to set for the lineItems property.
      */
     public void setLineItems(@jakarta.annotation.Nullable final java.util.List<LineItemReference> value) {

@@ -48,7 +48,7 @@ public class CancelRequest implements AdditionalDataHolder, Parsable {
      */
     private OffsetDateTime cancelRequestedDate;
     /**
-     * This string vlaue is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
+     * This string value is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
      */
     private String cancelRequestId;
     /**
@@ -112,7 +112,7 @@ public class CancelRequest implements AdditionalDataHolder, Parsable {
         return this.cancelRequestedDate;
     }
     /**
-     * Gets the cancelRequestId property value. This string vlaue is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
+     * Gets the cancelRequestId property value. This string value is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
      * @return a {@link String}
      */
     @jakarta.annotation.Nullable
@@ -192,7 +192,7 @@ public class CancelRequest implements AdditionalDataHolder, Parsable {
         this.cancelRequestedDate = value;
     }
     /**
-     * Sets the cancelRequestId property value. This string vlaue is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
+     * Sets the cancelRequestId property value. This string value is the unique identifier of the order cancellation request. This field is returned for each cancellation request.
      * @param value Value to set for the cancelRequestId property.
      */
     public void setCancelRequestId(@jakarta.annotation.Nullable final String value) {

@@ -27,7 +27,7 @@ import java.util.Objects;
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class PaymentDisputeActivityHistory implements AdditionalDataHolder, Parsable {
     /**
-     * This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp is shown. The &lt;strong&gt;getActivities&lt;/strong&gt; response is dynamic, and grows with each recorded activity.
+     * This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp are shown. The &lt;strong&gt;getActivities&lt;/strong&gt; response is dynamic, and grows with each recorded activity.
      */
     private java.util.List<PaymentDisputeActivity> activity;
     /**
@@ -51,7 +51,7 @@ public class PaymentDisputeActivityHistory implements AdditionalDataHolder, Pars
         return new PaymentDisputeActivityHistory();
     }
     /**
-     * Gets the activity property value. This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp is shown. The &lt;strong&gt;getActivities&lt;/strong&gt; response is dynamic, and grows with each recorded activity.
+     * Gets the activity property value. This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp are shown. The &lt;strong&gt;getActivities&lt;/strong&gt; response is dynamic, and grows with each recorded activity.
      * @return a {@link java.util.List<PaymentDisputeActivity>}
      */
     @jakarta.annotation.Nullable
@@ -86,7 +86,7 @@ public class PaymentDisputeActivityHistory implements AdditionalDataHolder, Pars
         writer.writeAdditionalData(this.getAdditionalData());
     }
     /**
-     * Sets the activity property value. This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp is shown. The &lt;strong&gt;getActivities&lt;/strong&gt; response is dynamic, and grows with each recorded activity.
+     * Sets the activity property value. This array holds all activities of a payment dispute, from creation to resolution. For each activity, the activity type, the actor, and a timestamp are shown. The &lt;strong&gt;getActivities&lt;/strong&gt; response is dynamic, and grows with each recorded activity.
      * @param value Value to set for the activity property.
      */
     public void setActivity(@jakarta.annotation.Nullable final java.util.List<PaymentDisputeActivity> value) {
